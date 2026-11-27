@@ -10,6 +10,7 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['three', 'framer-motion', '@react-three/fiber', '@react-three/drei'],
+    agentUpgrade: 'security',
   },
 };
 
