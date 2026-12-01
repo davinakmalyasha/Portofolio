@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">DFD Agency, Centrum and Stark on one shared runtime</title>
+  <desc id="desc">DFD's Next.js frontend calls the single-tenant agency plane at /api/v1. Centrum's Next.js frontend calls the isolated project tenant at /v1/p/centrum. Stark's dfd_bridge calls the scoped agent API and MCP surface. All three share one Go/Postgres/Redis runtime. The agency tables live in public without project RLS; project_centrum uses tenant_id and FORCE RLS.</desc>
+  <rect width="1600" height="900" fill="#f4f2ed" />
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0e0e0e" />
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="852" fill="none" stroke="#0e0e0e" stroke-opacity="0.16" />
+
+  <text x="40" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / ONE RUNTIME, TWO TENANCY MODELS</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="-1.4" fill="#0e0e0e">DFD agency plane, Centrum project tenant, Stark operator.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="0.4" fill="#5f5d58">Same Go binary, Postgres and Redis. Different routes, schemas and access rules.</text>
+
+  <!-- DFD frontend -->
+  <rect x="40" y="200" width="310" height="250" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="58" y="230" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">DFD NEXT.JS FRONTEND</text>
+  <text x="58" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.1" fill="#5f5d58">PUBLIC + CLIENT + ADMIN</text>
+  <line x1="58" y1="264" x2="332" y2="264" stroke="#0e0e0e" stroke-opacity="0.18" />
+  <text x="58" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bilingual /en + /id</text>
+  <text x="58" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">order flow + client portal</text>
+  <text x="58" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">SUPERADMIN / EDITOR admin</text>
+  <text x="58" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">same-origin /api/v1 rewrite</text>
+  <text x="58" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">preview target fails closed</text>
+  <text x="58" y="404" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">e963761 LIVE</text>
+  <text x="58" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">64 commits · 25 page files · 12 tests</text>
+
+  <line x1="350" y1="325" x2="386" y2="325" stroke="#0e0e0e" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="352" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">/api/v1</text>
+
+  <!-- Centrum frontend -->
+  <rect x="1210" y="200" width="350" height="210" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1228" y="230" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">CENTRUM FRONTEND</text>
+  <text x="1228" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.1" fill="#5f5d58">PUBLIC + STAFF PWA</text>
+  <line x1="1228" y1="264" x2="1542" y2="264" stroke="#0e0e0e" stroke-opacity="0.18" />
+  <text x="1228" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bilingual landing + availability</text>
+  <text x="1228" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">18 protected staff pages</text>
+  <text x="1228" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bookings · payments · kantin</text>
+  <text x="1228" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">reports · push · ADK chat</text>
+  <text x="1228" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">LIVE VERCEL PWA</text>
+  <text x="1228" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">first client · first project tenant</text>
+
+  <line x1="1210" y1="325" x2="1174" y2="325" stroke="#0e0e0e" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="1120" y="311" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">/v1/p/centrum</text>
+
+  <!-- shared runtime -->
+  <rect x="390" y="180" width="780" height="410" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.72" />
+  <text x="410" y="210" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" fill="#0e0e0e">AGENTSPROXY / GO + CHI</text>
+  <text x="410" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.1" fill="#5f5d58">ONE BINARY · ONE POSTGRES · ONE REDIS</text>
+
+  <!-- agency plane -->
+  <rect x="410" y="250" width="340" height="300" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="426" y="278" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">AGENCY PLANE</text>
+  <text x="426" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#5f5d58">SINGLE TENANT · NO PROJECT RLS</text>
+  <line x1="426" y1="308" x2="734" y2="308" stroke="#0e0e0e" stroke-opacity="0.18" />
+  <text x="426" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/api/v1/* · 121 route patterns</text>
+  <text x="426" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">public catalog · orders · clients</text>
+  <text x="426" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">portal · admin · content · hosting</text>
+  <text x="426" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">JWT / OTP / Google / API keys</text>
+  <text x="426" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">26 public agency tables</text>
+  <text x="426" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">AGENT REST + 22 MCP TOOLS</text>
+  <text x="426" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">scopes · non-money · approval</text>
+  <text x="426" y="482" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">dfd-agency row: paused CORS only</text>
+
+  <!-- project tenant -->
+  <rect x="780" y="250" width="370" height="300" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="796" y="278" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">CENTRUM PROJECT TENANT</text>
+  <text x="796" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1" fill="#5f5d58">TENANT_ID · FORCE RLS</text>
+  <line x1="796" y1="308" x2="1134" y2="308" stroke="#0e0e0e" stroke-opacity="0.18" />
+  <text x="796" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/v1/p/centrum/* · 71 endpoints</text>
+  <text x="796" y="352" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">project_centrum · 18 tables</text>
+  <text x="796" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bookings · payments · kantin</text>
+  <text x="796" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">members · pricing · series · reports</text>
+  <text x="796" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">staff sessions · ADK assistant</text>
+  <text x="796" y="438" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">FIRST LIVE CLIENT</text>
+  <text x="796" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">same Go binary · separate schema</text>
+  <text x="796" y="482" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">route + project pinning on every request</text>
+
+  <text x="410" y="578" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#5f5d58">SHARED AUTH, RATE LIMITS, USAGE, DEPLOY — SEPARATE DATA BOUNDARIES</text>
+
+  <!-- Stark -->
+  <rect x="40" y="480" width="310" height="110" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="58" y="508" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">STARK / dfd_bridge</text>
+  <text x="58" y="530" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">20 REST actions · 22 MCP tools</text>
+  <text x="58" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">DFD_API_URL · DFD_API_KEY</text>
+  <text x="58" y="570" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">scoped · non-money · approval</text>
+
+  <line x1="350" y1="535" x2="406" y2="535" stroke="#0e0e0e" stroke-width="1.5" marker-end="url(#arrow)" />
+  <text x="352" y="521" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">bearer key</text>
+
+  <!-- infrastructure -->
+  <path d="M780 610V650" fill="none" stroke="#0e0e0e" stroke-width="1.2" marker-end="url(#arrow)" />
+  <path d="M780 650H300V680" fill="none" stroke="#0e0e0e" stroke-width="1.2" marker-end="url(#arrow)" />
+  <path d="M780 650H720V680" fill="none" stroke="#0e0e0e" stroke-width="1.2" marker-end="url(#arrow)" />
+  <path d="M780 650H1030V680" fill="none" stroke="#0e0e0e" stroke-width="1.2" marker-end="url(#arrow)" />
+
+  <rect x="40" y="684" width="520" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="58" y="712" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">POSTGRESQL</text>
+  <text x="58" y="736" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">public agency domain: single tenant, no project RLS</text>
+  <text x="58" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">project_centrum: tenant_id, FORCE RLS, project pinning</text>
+  <text x="58" y="774" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">ONE INSTANCE · TWO BOUNDARIES</text>
+
+  <rect x="580" y="684" width="280" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="598" y="712" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">REDIS</text>
+  <text x="598" y="736" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">rate limits · cache</text>
+  <text x="598" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">report tickets · queues</text>
+
+  <rect x="880" y="684" width="300" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="898" y="712" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">VERCEL</text>
+  <text x="898" y="736" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">DFD frontend e963761</text>
+  <text x="898" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Centrum frontend + Go API</text>
+
+  <rect x="1200" y="684" width="360" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="1218" y="712" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">PROVIDER EDGES</text>
+  <text x="1218" y="736" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Supabase Storage · Resend · WhatsApp CTA</text>
+  <text x="1218" y="756" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">ADK provider · pg_cron / Edge jobs</text>
+
+  <!-- boundary panel -->
+  <rect x="40" y="806" width="1520" height="52" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="828" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">LIVE: frontend e963761 · API 7114283 · 0 projects / 0 packages / 0 articles. origin/main ea35267 adds #178 restore-grants; live is one merge behind.</text>
+  <text x="58" y="846" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">DFD agency tables are single-tenant/no RLS. Centrum is the first real project tenant. The paused dfd-agency clients row is a CORS entry, not a customer.</text>
+</svg>

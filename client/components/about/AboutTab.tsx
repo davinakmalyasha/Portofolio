@@ -9,13 +9,13 @@ export default function AboutTab(): React.JSX.Element {
 
       <div className="about-header-group">
         <h2 className="about-title">Software Engineer</h2>
-        <h4 className="about-subtitle-text">with a Focus on AI Orchestration</h4>
+        <h4 className="about-subtitle-text">Building autonomous agents &amp; multi-agent systems</h4>
       </div>
 
       <div className="about-tags-row">
         <span>SOFTWARE ENGINEERING</span>
         <span className="separator">/</span>
-        <span>AI ORCHESTRATION</span>
+        <span>MULTI-AGENT SYSTEMS</span>
         <span className="separator">/</span>
         <span>FULL-STACK DEVELOPMENT</span>
       </div>
@@ -31,18 +31,22 @@ export default function AboutTab(): React.JSX.Element {
         </div>
         <div className="meta-item">
           <span className="meta-label">Focus</span>
-          <span className="meta-value">AI orchestration</span>
+          <span className="meta-value">Multi-agent systems</span>
         </div>
       </div>
 
       <div className="about-description">
         <p>
-          I&apos;m <strong>Davin Akmal Yasha</strong>, a Software Engineer who likes to build 
-          solutions by product and system through AI orchestration.
+          I&apos;m <strong>Davin Akmal Yasha</strong>, a software engineer who builds agentic
+          software — autonomous agents and multi-agent systems that automate real operational work,
+          not chat demos.
         </p>
         <p>
-          I specialize in full-stack development, AI orchestration, and software engineering, 
-          focusing on designing scalable system architectures and building high-performance digital products.
+          I engineer the parts that make agentic software dependable: sandboxed tool execution,
+          provider-agnostic runtimes, stateful LangGraph workflows, MCP integrations, policy
+          boundaries, and human approval gates around consequential decisions. Across Rust, Python,
+          and TypeScript, I ship the full product — from the agent core to the control plane people
+          actually use.
         </p>
       </div>
 
@@ -51,15 +55,15 @@ export default function AboutTab(): React.JSX.Element {
         <div className="focus-cards-grid activity-logs-grid">
           <div className="focus-card">
             <span className="focus-card-title">STARK</span>
-            <span className="focus-card-meta">Agentic desktop · 2026</span>
+            <span className="focus-card-meta">Multi-agent desktop · 2026</span>
           </div>
           <div className="focus-card">
             <span className="focus-card-title">4C</span>
-            <span className="focus-card-meta">Construction ecosystem · 2026</span>
+            <span className="focus-card-meta">Construction suite · 2026</span>
           </div>
           <div className="focus-card">
-            <span className="focus-card-title">MINDEASE</span>
-            <span className="focus-card-meta">Health platform · 2026</span>
+            <span className="focus-card-title">HR AGENTS</span>
+            <span className="focus-card-meta">Autonomous HR team · 2026</span>
           </div>
           <div className="focus-card more-card">
             <span className="focus-card-title">+7</span>

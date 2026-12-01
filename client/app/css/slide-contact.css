@@ -20,6 +20,13 @@
   margin-top: 10px;
 }
 
+/* Live availability chip: green pulsing dot instead of the static dot */
+.contact-status-row .status-chip--live::before {
+  background-color: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: pulse 2s infinite;
+}
+
 .contact-right-col {
 }
 

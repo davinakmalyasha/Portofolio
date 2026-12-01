@@ -15,6 +15,7 @@ export interface GitHubRepo {
   description: string | null;
   htmlUrl: string;
   language: string | null;
+  languageColor: string | null;
   size: number;
   stargazersCount: number;
   forksCount: number;
@@ -28,9 +29,18 @@ export interface LanguageStat {
   color: string;
 }
 
+export interface ContributionsSnapshot {
+  displayTotal: string;
+  preciseTotal: number;
+  period: string;
+  asOf: string;
+  profileUrl: string;
+}
+
 export interface GitHubStatsResponse {
   profile: GitHubProfile;
   repos: GitHubRepo[];
   languages: LanguageStat[];
   totalStars: number;
+  contributions: ContributionsSnapshot;
 }

@@ -1,18 +1,19 @@
 "use client";
 
 import React from "react";
+import ProgressiveImage from "../ProgressiveImage";
 import { motion } from "framer-motion";
 
 const MINDSETS = [
   { title: "SOFTWARE", subtitle: "ENGINEERING" },
-  { title: "AI", subtitle: "ORCHESTRATION" },
+  { title: "MULTI-AGENT", subtitle: "SYSTEMS" },
   { title: "FULL-STACK", subtitle: "DEVELOPMENT" },
 ];
 
 const ACTIVITY_LOGS = [
   { index: "A1", name: "STARK" },
   { index: "A2", name: "4C" },
-  { index: "A3", name: "DFD AGENCY" },
+  { index: "A3", name: "HR AGENTS" },
   { index: "A4", name: "+1 IN PROGRESS" },
 ];
 
@@ -35,8 +36,16 @@ export default function About2D(): React.JSX.Element {
           transition={{ duration: 0.6 }}
         >
           <div className="p2d-photo-frame">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/imgOrIcon/d.avif" alt="Davin Akmal Yasha" className="p2d-photo" />
+            <ProgressiveImage
+              src="/imgOrIcon/d.avif"
+              alt="Davin Akmal Yasha"
+              className="p2d-photo"
+              width={422}
+              height={750}
+              sizes="(max-width: 768px) 90vw, 420px"
+              quality={85}
+              loading="lazy"
+            />
             <span className="p2d-photo-caption">FIG.01 — PORTRAIT</span>
           </div>
 
@@ -45,8 +54,15 @@ export default function About2D(): React.JSX.Element {
               <span className="p2d-ledger-k">UNIVERSITY</span>
               <span className="p2d-ledger-dots" />
               <span className="p2d-ledger-v">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/imgOrIcon/logoTelkom.jpg" alt="Telkom University" className="p2d-university-logo" />
+                <ProgressiveImage
+                  src="/imgOrIcon/logoTelkom.jpg"
+                  alt="Telkom University"
+                  className="p2d-university-logo"
+                  width={72}
+                  height={54}
+                  quality={80}
+                  loading="lazy"
+                />
                 Telkom University
               </span>
             </div>
@@ -75,26 +91,29 @@ export default function About2D(): React.JSX.Element {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <h3 className="p2d-about-heading">
-            Software Engineer <em>with a focus on</em> AI Orchestration
+            Software Engineer <em>building</em> autonomous agents &amp; multi-agent systems
           </h3>
 
           <div className="p2d-about-tags">
             <span>SOFTWARE ENGINEERING</span>
             <span>/</span>
-            <span>AI ORCHESTRATION</span>
+            <span>MULTI-AGENT SYSTEMS</span>
             <span>/</span>
             <span>FULL-STACK DEVELOPMENT</span>
           </div>
 
           <div className="p2d-about-text">
             <p>
-              I&apos;m <strong>Davin Akmal Yasha</strong>, a Software Engineer who likes to build
-              solutions by product and system through AI orchestration.
+              I&apos;m <strong>Davin Akmal Yasha</strong>, a software engineer who builds agentic
+              software — autonomous agents and multi-agent systems that automate real operational
+              work, not chat demos.
             </p>
             <p>
-              I specialize in full-stack development, AI orchestration, and software engineering,
-              focusing on designing scalable system architectures and building high-performance
-              digital products.
+              I engineer the parts that make agentic software dependable: sandboxed tool execution,
+              provider-agnostic runtimes, stateful LangGraph workflows, MCP integrations, policy
+              boundaries, and human approval gates around consequential decisions. Across Rust,
+              Python, and TypeScript, I ship the full product — from the agent core to the control
+              plane people actually use.
             </p>
           </div>
 

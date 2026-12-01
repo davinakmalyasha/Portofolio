@@ -33,6 +33,7 @@ const SectionGitHub = memo(function SectionGitHub(): React.JSX.Element {
           profile={data.profile}
           languages={data.languages}
           totalStars={data.totalStars}
+          contributions={data.contributions}
         />
         <RepoGrid repos={data.repos} />
       </div>

@@ -29,11 +29,14 @@
   object-fit: cover;
   object-position: 100% 85%;
   transform: scale(1.15);
-  transition: transform 0.4s ease;
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.5s ease;
+  will-change: transform;
 }
 
 .profile-photo-container:hover .profile-photo {
-  transform: scale(1.20);
+  transform: scale(1.22);
 }
 
 .hud-corner {
@@ -49,32 +52,6 @@
   left: 6px;
   border-right: none;
   border-bottom: none;
-}
-
-.profile-photo-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 8px 12px;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-  text-align: left;
-}
-
-.overlay-label {
-  font-size: 0.55rem;
-  color: rgba(255, 255, 255, 0.45);
-  letter-spacing: 1.5px;
-  font-weight: 800;
-  display: block;
-}
-
-.overlay-name {
-  font-size: 0.9rem;
-  font-weight: 900;
-  color: #ffffff;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
 }
 
 .profile-details-grid {
@@ -288,7 +265,8 @@
 
 .about-tags-row {
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   align-items: center;
   font-size: 0.6rem;
   font-weight: 800;
@@ -338,6 +316,8 @@
 }
 
 .focus-card {
+  position: relative;
+  overflow: hidden;
   border: 1.5px solid var(--border-color);
   padding: 9px 8px;
   flex-direction: column;
@@ -349,7 +329,25 @@
   min-height: 56px;
   text-align: center;
   border-radius: 4px;
-  transition: transform 0.3s ease, background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease,
+    opacity 0.3s ease;
+}
+
+.focus-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .focus-card.more-card {
@@ -363,21 +361,25 @@
 }
 
 .focus-card:hover {
-  transform: translateY(-2px);
-  background-color: var(--foreground);
-  color: var(--background);
+  transform: translateY(-3px);
+  background-color: color-mix(in srgb, var(--foreground) 4%, var(--background));
   border-color: var(--foreground);
+  box-shadow: 0 10px 26px color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.focus-card:hover::after {
+  transform: scaleX(1);
 }
 
 .focus-card:hover .focus-card-meta {
-  color: var(--background);
-  opacity: 0.72;
+  color: var(--text-muted);
+  opacity: 1;
 }
 
 .focus-card-meta {
   display: block;
   margin-top: 3px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.48rem;
   font-weight: 600;
   letter-spacing: 0.4px;

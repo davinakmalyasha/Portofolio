@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">VinCommerce role surfaces</title>
+  <desc id="desc">Buyer, seller and admin each have a dedicated shell, but all three use the same identity, catalogue, cart, order, payment, ledger, notification and support services.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">PRODUCT MAP / CURRENT</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">Three roles. One transaction graph.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="0.6" fill="#5f5d58">Buyer, seller and admin see different surfaces. Orders, payments, ledger and notifications share one backend.</text>
+
+  <!-- buyer -->
+  <rect x="40" y="200" width="400" height="360" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="60" y="236" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">BUYER</text>
+  <text x="60" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">DISCOVER → PAY → RECEIVE</text>
+  <text x="60" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">search / filters / compare</text>
+  <text x="60" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">cart / coupons / multi-store checkout</text>
+  <text x="60" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">QRIS / VA / wallet / COD</text>
+  <text x="60" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">orders / tracking / invoice</text>
+  <text x="60" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">returns / refunds / disputes</text>
+  <text x="60" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">live / reviews / support</text>
+  <text x="60" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">guest cart + account merge</text>
+  <text x="60" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">loyalty / vouchers / history</text>
+  <text x="60" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">device sessions / 2FA</text>
+  <text x="60" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">PWA / offline shell</text>
+
+  <!-- seller -->
+  <rect x="500" y="200" width="400" height="360" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="520" y="236" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">SELLER</text>
+  <text x="520" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">VERIFY → LIST → FULFIL → PAID</text>
+  <text x="520" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">store / KYC / verification</text>
+  <text x="520" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">catalogue / variants / stock</text>
+  <text x="520" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">orders / packing / parcels</text>
+  <text x="520" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">returns / evidence / disputes</text>
+  <text x="520" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">live studio / pinned products</text>
+  <text x="520" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">wallet / payouts / analytics</text>
+  <text x="520" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bulk upload / low-stock alerts</text>
+  <text x="520" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">coupons / bundles</text>
+  <text x="520" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bank-ready payout batches</text>
+  <text x="520" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no automatic bank transfer</text>
+
+  <!-- admin -->
+  <rect x="960" y="200" width="400" height="360" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="980" y="236" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">ADMIN</text>
+  <text x="980" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">VERIFY → MODERATE → RECONCILE</text>
+  <text x="980" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">store / user verification</text>
+  <text x="980" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">payments / refunds / disputes</text>
+  <text x="980" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">commission / ledger reconcile</text>
+  <text x="980" y="368" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">users / roles / impersonation</text>
+  <text x="980" y="390" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">support tickets / SLA / CSAT</text>
+  <text x="980" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">catalogue / flash sales / flags</text>
+  <text x="980" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">sales / payout / risk analytics</text>
+  <text x="980" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">audit trail / feature flags</text>
+  <text x="980" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">2FA / scoped actions</text>
+  <text x="980" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no direct database access</text>
+
+  <!-- arrows to shared services -->
+  <line x1="240" y1="560" x2="240" y2="616" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M240 616l-5-9h10z" fill="#0e0e0e" />
+  <line x1="700" y1="560" x2="700" y2="616" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M700 616l-5-9h10z" fill="#0e0e0e" />
+  <line x1="1160" y1="560" x2="1160" y2="616" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M1160 616l-5-9h10z" fill="#0e0e0e" />
+
+  <text x="40" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">SHARED SERVICES</text>
+  <rect x="40" y="660" width="1320" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+
+  <rect x="60" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="76" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">IDENTITY</text>
+  <text x="76" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">JWT / refresh</text>
+  <text x="76" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">RBAC / 2FA</text>
+  <text x="76" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">sessions / audit</text>
+
+  <rect x="240" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="256" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">CATALOGUE</text>
+  <text x="256" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">products / variants</text>
+  <text x="256" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">search / bundles</text>
+  <text x="256" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">reviews / Q&amp;A</text>
+
+  <rect x="420" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="436" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">CART + ORDER</text>
+  <text x="436" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">quote / checkout</text>
+  <text x="436" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">state machine</text>
+  <text x="436" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">idempotency</text>
+
+  <rect x="600" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="616" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">PAYMENTS</text>
+  <text x="616" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Midtrans / COD</text>
+  <text x="616" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">escrow / refunds</text>
+  <text x="616" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">wallet / payouts</text>
+
+  <rect x="780" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="796" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">LEDGER</text>
+  <text x="796" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">double-entry</text>
+  <text x="796" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">zero-sum trigger</text>
+  <text x="796" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">reconcile</text>
+
+  <rect x="960" y="680" width="160" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="976" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">REALTIME</text>
+  <text x="976" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">SSE / Redis</text>
+  <text x="976" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">orders / chat / live</text>
+  <text x="976" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">notifications</text>
+
+  <rect x="1140" y="680" width="200" height="110" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="1156" y="708" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">SUPPORT + OPS</text>
+  <text x="1156" y="730" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">tickets / SLA / CSAT</text>
+  <text x="1156" y="748" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">help / notifications</text>
+  <text x="1156" y="766" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">jobs / media / flags</text>
+
+  <text x="42" y="846" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">One identity model · one order state machine · one payment boundary · one ledger · one notification stream</text>
+  <text x="42" y="872" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">The role changes the surface and the permission. It does not create a second version of the truth.</text>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">4Ceria architecture</title>
+  <desc id="desc">A browser and PWA talk only to Next.js, which proxies server-side requests with an httpOnly token to a Go gateway. The gateway owns the route manifest, gates, handlers, escrow, AI and scheduler, and uses PostgreSQL as the only database. External boundaries are the model, object storage, mail and push, and MCP clients.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / CURRENT</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">One contract. One ledger.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="0.6" fill="#5f5d58">The browser only knows Next.js. Go owns the API, the money and the agent. PostgreSQL owns the state.</text>
+
+  <!-- browser -->
+  <rect x="40" y="225" width="260" height="330" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="60" y="260" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">BROWSER / PWA</text>
+  <text x="60" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">THE ONLY PUBLIC ORIGIN</text>
+  <text x="60" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">HTML / RSC / forms</text>
+  <text x="60" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">same-origin /api/*</text>
+  <text x="60" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">same-origin /storage/*</text>
+  <text x="60" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">install / update prompt</text>
+  <text x="60" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">offline shell / push</text>
+  <text x="60" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no API token in JS</text>
+  <text x="60" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no direct database access</text>
+  <text x="60" y="506" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">one cookie: 4ceria_session</text>
+
+  <!-- arrow browser -> next -->
+  <line x1="300" y1="390" x2="346" y2="390" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M346 390l-10-5v10z" fill="#0e0e0e" />
+  <text x="300" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">same origin</text>
+
+  <!-- next -->
+  <rect x="350" y="225" width="300" height="360" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="370" y="260" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">NEXT.JS 16</text>
+  <text x="370" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">THE BROWSER ORIGIN</text>
+  <text x="370" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">server components</text>
+  <text x="370" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">server actions</text>
+  <text x="370" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">/api/[...path] proxy</text>
+  <text x="370" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">/storage/[...path] proxy</text>
+  <text x="370" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">httpOnly cookie</text>
+  <text x="370" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">server-side Bearer token</text>
+  <text x="370" y="476" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">API_ORIGIN is server-only</text>
+  <text x="370" y="494" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">401 → /auth/expire → /login</text>
+  <text x="370" y="530" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">standalone build</text>
+  <text x="370" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">self-hosted font / CSP</text>
+
+  <!-- arrow next -> go -->
+  <line x1="650" y1="390" x2="696" y2="390" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M696 390l-10-5v10z" fill="#0e0e0e" />
+  <text x="650" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Bearer</text>
+
+  <!-- go gateway -->
+  <rect x="700" y="195" width="400" height="500" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="720" y="230" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">GO GATEWAY</text>
+  <text x="720" y="251" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">NET/HTTP / API-ONLY / SSE</text>
+
+  <rect x="720" y="270" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="734" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">MANIFEST ROUTER</text>
+  <text x="734" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">325 routes</text>
+  <text x="734" y="333" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">20 public / 18 admin</text>
+  <text x="734" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">manifest = contract</text>
+
+  <rect x="905" y="270" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="919" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">GATES</text>
+  <text x="919" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">auth / admin</text>
+  <text x="919" y="333" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">freeze_termination</text>
+  <text x="919" y="350" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">route + API throttle</text>
+
+  <rect x="720" y="370" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="734" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">HANDLERS</text>
+  <text x="734" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">pgx v5 / JSON v2</text>
+  <text x="734" y="433" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">gzip / request IDs</text>
+  <text x="734" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no-store / weak ETag</text>
+
+  <rect x="905" y="370" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="919" y="396" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">ESCROW</text>
+  <text x="919" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">integer minor units</text>
+  <text x="919" y="433" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">ceiling / available</text>
+  <text x="919" y="450" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">FreezeGate / retention</text>
+
+  <rect x="720" y="470" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="734" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">CERIA AI</text>
+  <text x="734" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Google ADK v2</text>
+  <text x="734" y="533" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">12 read-only tools</text>
+  <text x="734" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">memory / skills / MCP</text>
+
+  <rect x="905" y="470" width="175" height="88" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="919" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">SCHEDULER</text>
+  <text x="919" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">advisory locks</text>
+  <text x="919" y="533" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">retention / orders</text>
+  <text x="919" y="550" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">snags / mail / push</text>
+
+  <text x="720" y="606" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">one process · one binary · no ORM · no PHP · no MySQL</text>
+  <text x="720" y="626" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">money writes only through internal/domain/escrow</text>
+  <text x="720" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">AI tools cannot move money, bid, sign or file a dispute</text>
+  <text x="720" y="672" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/readyz reports every unenforced gate</text>
+
+  <!-- arrow go -> pg -->
+  <line x1="1100" y1="390" x2="1136" y2="390" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M1136 390l-10-5v10z" fill="#0e0e0e" />
+  <text x="1100" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">pgx</text>
+
+  <!-- postgres -->
+  <rect x="1140" y="225" width="220" height="380" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1160" y="260" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">POSTGRESQL</text>
+  <text x="1160" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">THE ONLY DATABASE</text>
+  <text x="1160" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">94 tables</text>
+  <text x="1160" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">32 migrations</text>
+  <text x="1160" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">identity + token hashes</text>
+  <text x="1160" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">project graph</text>
+  <text x="1160" y="404" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">escrow ledger</text>
+  <text x="1160" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">AI memory + FTS</text>
+  <text x="1160" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">mail outbox</text>
+  <text x="1160" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">rate limits / push</text>
+  <text x="1160" y="506" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">C collation</text>
+  <text x="1160" y="524" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">UTC sessions</text>
+  <text x="1160" y="542" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">partial unique indexes</text>
+  <text x="1160" y="560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">advisory locks</text>
+
+  <!-- external boundary band -->
+  <line x1="900" y1="695" x2="900" y2="728" stroke="#0e0e0e" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path d="M900 728l-5-9h10z" fill="#0e0e0e" />
+  <text x="912" y="718" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">outbound / inbound</text>
+
+  <text x="40" y="740" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">EXTERNAL BOUNDARIES</text>
+  <rect x="40" y="755" width="300" height="96" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="782" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">DEEPSEEK</text>
+  <text x="58" y="802" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">OpenAI-compatible</text>
+  <text x="58" y="820" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">streaming tool calls</text>
+  <text x="58" y="838" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">key optional at boot</text>
+
+  <rect x="350" y="755" width="300" height="96" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="368" y="782" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">OBJECT STORAGE</text>
+  <text x="368" y="802" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">local disk or S3</text>
+  <text x="368" y="820" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">HMAC / presigned GET</text>
+  <text x="368" y="838" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">15-minute private links</text>
+
+  <rect x="660" y="755" width="300" height="96" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="678" y="782" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">MAIL + PUSH</text>
+  <text x="678" y="802" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Resend / log driver</text>
+  <text x="678" y="820" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">VAPID web push</text>
+  <text x="678" y="838" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">outbox + 30s sweep</text>
+
+  <rect x="970" y="755" width="390" height="96" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="988" y="782" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">MCP CLIENTS</text>
+  <text x="988" y="802" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">POST /api/mcp · stdio ceria-mcp</text>
+  <text x="988" y="820" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">same read-only catalog · bearer identity</text>
+  <text x="988" y="838" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no write tools · 120 requests/minute</text>
+
+  <text x="42" y="884" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">One route manifest · one PostgreSQL database · one escrow service · the browser never holds the API token</text>
+</svg>

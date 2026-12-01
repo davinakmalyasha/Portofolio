@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.55rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -32,7 +32,7 @@
 }
 
 .meta-label {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -54,7 +54,7 @@
   padding: 3px 6px;
   border: 1px solid var(--border-color);
   border-radius: 3px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.5rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -73,7 +73,7 @@
 
 .detail-caption {
   display: block;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.52rem;
   font-weight: 700;
   letter-spacing: 1.4px;
@@ -116,7 +116,7 @@
 }
 
 .ph-figure-caption {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.45rem;
   font-weight: 700;
   letter-spacing: 1.4px;

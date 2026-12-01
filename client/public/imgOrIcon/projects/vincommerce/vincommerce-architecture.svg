@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">VinCommerce architecture</title>
+  <desc id="desc">A React storefront serves buyer, seller and admin shells. A Go API owns identity, orders, payments, escrow, ledger and SSE. A separate Go worker drains Redis queues and scheduled jobs. PostgreSQL is the record; Redis is queue, cache and pub/sub. Midtrans, carrier webhooks, SMTP, local media and YouTube Live are external edges.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / CURRENT</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">One marketplace. Two Go processes.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="0.6" fill="#5f5d58">React serves three role shells. The API owns the transaction graph; the worker owns async work. PostgreSQL is the record.</text>
+
+  <!-- web -->
+  <rect x="40" y="210" width="300" height="330" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="60" y="246" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">REACT 19 WEB</text>
+  <text x="60" y="267" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">BUYER / SELLER / ADMIN</text>
+  <text x="60" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">storefront / search / cart</text>
+  <text x="60" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">seller center / admin console</text>
+  <text x="60" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">live / support / account</text>
+  <text x="60" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">TanStack Query / Zustand</text>
+  <text x="60" y="400" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">SSE orders / chat / live</text>
+  <text x="60" y="418" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">PWA / offline shell</text>
+  <text x="60" y="454" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">access token in memory</text>
+  <text x="60" y="472" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">refresh cookie + rotation</text>
+  <text x="60" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no private API cache</text>
+  <text x="60" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Bahasa Indonesia UI</text>
+
+  <!-- arrow web -> api -->
+  <line x1="340" y1="375" x2="376" y2="375" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M376 375l-10-5v10z" fill="#0e0e0e" />
+  <text x="340" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">REST + SSE</text>
+
+  <!-- API -->
+  <rect x="380" y="190" width="460" height="430" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="400" y="226" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">GO API</text>
+  <text x="400" y="247" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">CHI / 263 METHODS / 30 SERVICE FILES</text>
+
+  <rect x="400" y="265" width="420" height="70" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="414" y="288" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">IDENTITY + EDGE</text>
+  <text x="414" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">JWT / refresh family / RBAC / 2FA</text>
+  <text x="414" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">rate limits / request ids / audit / body caps</text>
+
+  <rect x="400" y="350" width="420" height="75" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="414" y="373" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">DOMAIN + MONEY</text>
+  <text x="414" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">orders / cart / catalogue / returns</text>
+  <text x="414" y="409" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">payments / escrow / double-entry ledger</text>
+
+  <rect x="400" y="440" width="420" height="80" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="414" y="463" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">REALTIME + CONTENT</text>
+  <text x="414" y="482" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">SSE orders / chat / live</text>
+  <text x="414" y="499" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">media / support / notifications</text>
+  <text x="414" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">idempotency keys / guarded transitions</text>
+
+  <rect x="400" y="535" width="420" height="60" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="414" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">WHOLE-RUPIAH IDR</text>
+  <text x="414" y="577" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">core int64 / exact checks / float boundaries remain</text>
+
+  <text x="400" y="612" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">mostly handler → service → repository · domain imports no I/O</text>
+
+  <!-- arrow api -> postgres -->
+  <line x1="840" y1="300" x2="876" y2="300" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M876 300l-10-5v10z" fill="#0e0e0e" />
+  <text x="842" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">SQL / tx</text>
+
+  <!-- postgres -->
+  <rect x="880" y="190" width="440" height="260" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="900" y="226" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#0e0e0e">POSTGRESQL 18</text>
+  <text x="900" y="247" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">THE RECORD</text>
+  <text x="900" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">83 app + goose tables / 69 migrations</text>
+  <text x="900" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">posted journals + zero-sum trigger</text>
+  <text x="900" y="326" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">order + payment state machines</text>
+  <text x="900" y="348" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">unique refund / dispute / wallet events</text>
+  <text x="900" y="370" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">whole-rupiah CHECKs</text>
+  <text x="900" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">goose history adoption + dry-run</text>
+  <text x="900" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">backup / restore / PITR drills</text>
+  <text x="900" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">no card data stored</text>
+
+  <!-- api <-> redis -->
+  <line x1="840" y1="540" x2="876" y2="540" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M876 540l-10-5v10z" fill="#0e0e0e" />
+  <path d="M840 540l10-5v10z" fill="#0e0e0e" />
+  <text x="842" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">queue</text>
+
+  <!-- redis -->
+  <rect x="880" y="480" width="210" height="140" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="900" y="514" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">REDIS 8</text>
+  <text x="900" y="535" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#5f5d58">QUEUE + BUS</text>
+  <text x="900" y="562" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">asynq jobs</text>
+  <text x="900" y="580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">cache / singleflight</text>
+  <text x="900" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">SSE pub/sub</text>
+  <text x="900" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">rate limits</text>
+
+  <!-- redis <-> worker -->
+  <line x1="1090" y1="550" x2="1116" y2="550" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M1116 550l-10-5v10z" fill="#0e0e0e" />
+  <path d="M1090 550l10-5v10z" fill="#0e0e0e" />
+
+  <!-- worker -->
+  <rect x="1120" y="480" width="200" height="140" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1140" y="514" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">WORKER</text>
+  <text x="1140" y="535" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="0.8" fill="#5f5d58">ASYNQ</text>
+  <text x="1140" y="562" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">email / payouts</text>
+  <text x="1140" y="580" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">timeouts / sweeps</text>
+  <text x="1140" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">refund + ledger reconcile</text>
+  <text x="1140" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">session purge</text>
+
+  <!-- worker -> postgres -->
+  <path d="M1220 480V456" fill="none" stroke="#0e0e0e" stroke-width="1.2" />
+  <path d="M1220 456l-5 9h10z" fill="#0e0e0e" />
+  <text x="1232" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">jobs</text>
+
+  <!-- providers -->
+  <text x="40" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">PROVIDER EDGES</text>
+
+  <rect x="40" y="660" width="300" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="686" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">MIDTRANS SNAP</text>
+  <text x="58" y="706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">QRIS / e-wallet / VA / card</text>
+  <text x="58" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">SHA512 webhook / amount recheck</text>
+  <text x="58" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">internal simulator refused in prod</text>
+
+  <rect x="350" y="660" width="300" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="368" y="686" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">CARRIER TRACKING</text>
+  <text x="368" y="706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">signed tracking webhook</text>
+  <text x="368" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">manual label + rate today</text>
+  <text x="368" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">return parcels + ownership gates</text>
+
+  <rect x="660" y="660" width="300" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="678" y="686" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">SMTP / MAILPIT</text>
+  <text x="678" y="706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">verification / orders / support</text>
+  <text x="678" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">asynq retries</text>
+  <text x="678" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">dev inbox / prod SMTP</text>
+
+  <rect x="970" y="660" width="390" height="100" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="988" y="686" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">LOCAL MEDIA + YOUTUBE LIVE</text>
+  <text x="988" y="706" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">uploads on disk / no object store</text>
+  <text x="988" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">live embed / pinned products / replay</text>
+  <text x="988" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">likes + viewers over SSE</text>
+
+  <text x="42" y="846" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">Access token memory-only · refresh rotation · checkout Redis exception · webhook SHA512 · no card data stored</text>
+  <text x="42" y="872" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">Core money is whole-rupiah IDR · posted journals sum to zero · strict and best-effort paths remain distinct</text>
+</svg>

@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">VinCommerce verification pipeline</title>
+  <desc id="desc">A commit runs through secret scanning, backend tests and mutation witnesses, web checks, Playwright, container checks and operations drills including worker health, backup restore, TLS and PITR. The repository is explicit that coverage is reported rather than gated and that partner-bound rails remain open.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">VERIFICATION / CURRENT</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">The gate is part of the product.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="0.6" fill="#5f5d58">Nine CI jobs, 65 mutation witnesses and real database drills. A green run means the guards were attacked and the restore paths ran.</text>
+
+  <!-- pipeline boxes -->
+  <rect x="40" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="56" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">COMMIT / PR</text>
+  <text x="56" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">main / pull request</text>
+  <text x="56" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">concurrency cancel</text>
+  <text x="56" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">least privilege</text>
+  <text x="56" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">bounded timeouts</text>
+  <text x="56" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">history for secret/backend scans</text>
+
+  <line x1="210" y1="295" x2="226" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M226 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="230" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="246" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">SECRETS</text>
+  <text x="246" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">gitleaks full history</text>
+  <text x="246" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">token supplied</text>
+  <text x="246" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no diff-only scan</text>
+  <text x="246" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">fail in seconds</text>
+  <text x="246" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">fast-fail job; others parallel</text>
+
+  <line x1="400" y1="295" x2="416" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M416 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="420" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="436" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">BACKEND</text>
+  <text x="436" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">fmt / vet / build</text>
+  <text x="436" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">import boundaries</text>
+  <text x="436" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">race + coverage</text>
+  <text x="436" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">65 mutations</text>
+  <text x="436" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">13 real-DB tests</text>
+
+  <line x1="590" y1="295" x2="606" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M606 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="610" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="626" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">WEB</text>
+  <text x="626" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">oxlint / tsc</text>
+  <text x="626" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">154 unit tests</text>
+  <text x="626" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">production build</text>
+  <text x="626" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">bundle report</text>
+  <text x="626" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">migration + nginx checks</text>
+
+  <line x1="780" y1="295" x2="796" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M796 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="800" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="816" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">PLAYWRIGHT</text>
+  <text x="816" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">46 browser tests</text>
+  <text x="816" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">seeded real stack</text>
+  <text x="816" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">SSE / checkout / PDP</text>
+  <text x="816" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">authz / cart / errors</text>
+  <text x="816" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">API logs on failure</text>
+
+  <line x1="970" y1="295" x2="986" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M986 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="990" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="1006" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">DOCKER</text>
+  <text x="1006" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">compose config</text>
+  <text x="1006" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">API / worker / web images</text>
+  <text x="1006" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">nginx -t</text>
+  <text x="1006" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">non-root healthcheck</text>
+  <text x="1006" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">hardened headers</text>
+
+  <line x1="1160" y1="295" x2="1176" y2="295" stroke="#0e0e0e" stroke-width="1.4" />
+  <path d="M1176 295l-9-5v10z" fill="#0e0e0e" />
+
+  <rect x="1180" y="220" width="170" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1196" y="248" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">OPS DRILLS</text>
+  <text x="1196" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">worker health</text>
+  <text x="1196" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">backup + restore</text>
+  <text x="1196" y="310" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">TLS 1.2 floor + HSTS</text>
+  <text x="1196" y="328" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">PITR WAL replay</text>
+  <text x="1196" y="346" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">row-count witness</text>
+
+  <!-- stats -->
+  <text x="40" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">THE CURRENT WITNESSES</text>
+  <rect x="40" y="450" width="1320" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+
+  <text x="60" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">473</text>
+  <text x="60" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Go test functions</text>
+  <text x="60" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">90 test files</text>
+  <text x="60" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">race-enabled in CI</text>
+
+  <text x="280" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">154</text>
+  <text x="280" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">web unit tests</text>
+  <text x="280" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">24 test files</text>
+  <text x="280" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">sanitizer + state</text>
+
+  <text x="500" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">46</text>
+  <text x="500" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Playwright tests</text>
+  <text x="500" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">real seeded stack</text>
+  <text x="500" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Postgres 18 + Redis 8</text>
+
+  <text x="720" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">65</text>
+  <text x="720" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">mutation witnesses</text>
+  <text x="720" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">injected defects</text>
+  <text x="720" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">tests must catch each</text>
+
+  <text x="940" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">13</text>
+  <text x="940" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">real-DB tests</text>
+  <text x="940" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">money + search + carrier</text>
+  <text x="940" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">invoice + refunds</text>
+
+  <text x="1160" y="492" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="900" fill="#0e0e0e">9</text>
+  <text x="1160" y="518" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">CI jobs</text>
+  <text x="1160" y="540" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">secrets → ops drills</text>
+  <text x="1160" y="558" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">all bounded</text>
+
+  <!-- honesty -->
+  <text x="40" y="646" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">WHAT THE BADGE DOES NOT PROVE</text>
+  <rect x="40" y="660" width="1320" height="120" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="60" y="690" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">Coverage is reported, not gated.</text>
+  <text x="60" y="714" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">8.7% overall; the money paths rely on schema constraints, real-DB tests and mutation witnesses rather than a percentage.</text>
+  <text x="60" y="742" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Carrier label/rate adapters and automatic bank payout rails remain partner-bound. PITR retention and off-host WAL storage remain operator decisions.</text>
+  <text x="60" y="764" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">The mobile bottom bar is class/state proven; no small-viewport visual run exists in CI.</text>
+
+  <text x="42" y="846" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">A green run means the refund guards were mutated, the database was exercised, the browser suite ran and the backup restored.</text>
+  <text x="42" y="872" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="0.4" fill="#5f5d58">It does not mean a live carrier, bank or payment provider has been integrated.</text>
+</svg>

@@ -34,10 +34,10 @@ const SectionCertificates = memo(function SectionCertificates(): React.JSX.Eleme
               }
             }}
           >
-            <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} />
-            <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} />
-            <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} />
-            <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} />
+            <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} aria-hidden="true" />
 
             <div className="certificate-card-header">
               <span className="certificate-index">FIG. {String(index + 1).padStart(2, "0")}</span>
@@ -63,6 +63,7 @@ const SectionCertificates = memo(function SectionCertificates(): React.JSX.Eleme
                   rel="noopener noreferrer"
                   className="certificate-link cursor-target"
                   data-cursor="VERIFY"
+                  aria-label={`Verify ${cert.title} credential`}
                   onClick={(event) => event.stopPropagation()}
                 >
                   VERIFY CREDENTIAL ↗
@@ -70,7 +71,9 @@ const SectionCertificates = memo(function SectionCertificates(): React.JSX.Eleme
               ) : (
                 <span className="certificate-status">CREDENTIAL ON FILE</span>
               )}
-              <span className="certificate-open-hint">OPEN DOCUMENT</span>
+              <span className="certificate-open-hint" aria-hidden="true">
+                View credential <span aria-hidden="true">→</span>
+              </span>
             </div>
           </article>
         ))}

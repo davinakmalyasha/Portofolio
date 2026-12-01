@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Centrum Badminton two-repository architecture</title>
+  <desc id="desc">A Next.js frontend serves the public landing and staff PWA. Server components, actions and six same-origin API shims call AgentsProxy. The Go chi backend mounts Centrum project routes, staff auth, agent and report endpoints. PostgreSQL holds project_centrum and staff/ADK session data; Redis holds agent history, quota, cache and tickets; an OpenAI-compatible provider runs the ADK agent; Supabase Edge and pg_cron drive reminders and report jobs. The local committed backend safety layer is explicitly outside the deployed frontend contract.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / TWO REPOSITORIES</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">The frontend is the desk. AgentsProxy owns the record.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="0.5" fill="#5f5d58">Next.js keeps the session cookie and owns the UI contract. Go owns tenant data, authorization, booking rules, money writes and the agent runtime.</text>
+
+  <!-- browser -->
+  <rect x="40" y="220" width="250" height="250" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="58" y="248" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">BROWSER</text>
+  <text x="58" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">PUBLIC + STAFF</text>
+  <text x="58" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bilingual landing</text>
+  <text x="58" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">management PWA</text>
+  <text x="58" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">5s availability polling</text>
+  <text x="58" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">pauses when hidden</text>
+  <text x="58" y="384" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">WhatsApp deep link</text>
+  <text x="58" y="404" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no WebSocket data path</text>
+  <text x="58" y="434" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0e0e0e">httpOnly session cookie</text>
+  <text x="58" y="452" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">__Host- in production</text>
+
+  <!-- next -->
+  <line x1="290" y1="345" x2="326" y2="345" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M326 345l-10-5v10z" fill="#0e0e0e" />
+  <text x="292" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">same origin</text>
+
+  <rect x="330" y="200" width="300" height="290" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="350" y="228" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">NEXT.JS 16</text>
+  <text x="350" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">CENTRUM FRONTEND REPO</text>
+  <text x="350" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">server components + actions</text>
+  <text x="350" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">6 same-origin API shims</text>
+  <text x="350" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">availability / chat / push</text>
+  <text x="350" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">report export / download</text>
+  <text x="350" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">CSP nonce + security headers</text>
+  <text x="350" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/app private, no-store</text>
+  <text x="350" y="412" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">session token stays server-side</text>
+  <text x="350" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0e0e0e">21 pages / 159 tests</text>
+  <text x="350" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">production: Vercel</text>
+
+  <!-- proxy -->
+  <line x1="630" y1="345" x2="666" y2="345" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M666 345l-10-5v10z" fill="#0e0e0e" />
+  <text x="632" y="329" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">HTTPS</text>
+
+  <rect x="670" y="180" width="690" height="330" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="690" y="208" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#0e0e0e">AGENTSPROXY / GO + CHI</text>
+  <text x="690" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">PROJECT TENANT: centrum / project_centrum</text>
+
+  <rect x="690" y="250" width="310" height="105" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.24" />
+  <text x="704" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">PROJECT ROUTES</text>
+  <text x="704" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/v1/p/centrum · 71 endpoints</text>
+  <text x="704" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">bookings / payments / kantin</text>
+  <text x="704" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">pricing / series / customers</text>
+
+  <rect x="1020" y="250" width="320" height="105" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.24" />
+  <text x="1034" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">SHARED ROUTES</text>
+  <text x="1034" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/v1/auth · staff sessions</text>
+  <text x="1034" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/v1/agent · ADK + 19 tools</text>
+  <text x="1034" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/v1/reports · export tickets</text>
+
+  <text x="690" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">RBAC + feature gates + per-route rate limits</text>
+  <text x="690" y="406" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">tenant context + FORCE RLS + explicit tenant predicates</text>
+  <text x="690" y="426" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">server-priced bookings + GiST no-overlap constraint</text>
+  <text x="690" y="446" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">transactional payments + kantin stock/sale writes</text>
+  <text x="690" y="476" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#0e0e0e">92 Centrum Go tests / 17 test files</text>
+  <text x="690" y="496" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">local 6ad765b · origin ea35267 · live 7114283</text>
+
+  <!-- data connectors -->
+  <path d="M760 510V548H245V574" fill="none" stroke="#0e0e0e" stroke-width="1.2" />
+  <path d="M245 574l-5-9h10z" fill="#0e0e0e" />
+  <path d="M900 510V548H625V574" fill="none" stroke="#0e0e0e" stroke-width="1.2" />
+  <path d="M625 574l-5-9h10z" fill="#0e0e0e" />
+  <path d="M1080 510V548H935V574" fill="none" stroke="#0e0e0e" stroke-width="1.2" />
+  <path d="M935 574l-5-9h10z" fill="#0e0e0e" />
+  <path d="M1240 510V548H1240V574" fill="none" stroke="#0e0e0e" stroke-width="1.2" />
+  <path d="M1240 574l-5-9h10z" fill="#0e0e0e" />
+
+  <!-- postgres -->
+  <rect x="40" y="580" width="410" height="160" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="58" y="608" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">POSTGRESQL</text>
+  <text x="58" y="632" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">project_centrum · 18 tables</text>
+  <text x="58" y="652" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">public.staff_sessions / clients / usage</text>
+  <text x="58" y="672" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">GiST overlap exclusion + RLS</text>
+  <text x="58" y="692" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">payment status + stock/sale triggers</text>
+  <text x="58" y="718" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">system of record</text>
+
+  <!-- redis -->
+  <rect x="500" y="580" width="250" height="160" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="518" y="608" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">REDIS 8</text>
+  <text x="518" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">agent history + quota</text>
+  <text x="518" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">rate limits</text>
+  <text x="518" y="680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">cache / singleflight</text>
+  <text x="518" y="702" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">report tickets</text>
+  <text x="518" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">ephemeral coordination</text>
+
+  <!-- adk -->
+  <rect x="800" y="580" width="270" height="160" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="818" y="608" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">ADK + LLM</text>
+  <text x="818" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">OpenAI-compatible provider</text>
+  <text x="818" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">role-tiered tool registry</text>
+  <text x="818" y="680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">80s turn / 5 model calls</text>
+  <text x="818" y="702" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">daily caps 20 / 80 / 150</text>
+  <text x="818" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">data-grounded assistant</text>
+
+  <!-- edge -->
+  <rect x="1120" y="580" width="240" height="160" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="1138" y="608" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">EDGE / CRON</text>
+  <text x="1138" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">reminders 2m / reports 1m</text>
+  <text x="1138" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">push reminders</text>
+  <text x="1138" y="680" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">deferred report jobs</text>
+  <text x="1138" y="702" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">private report storage</text>
+  <text x="1138" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#0e0e0e">WhatsApp queue ≠ delivery</text>
+
+  <!-- boundaries -->
+  <text x="40" y="780" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">CURRENT BOUNDARIES</text>
+  <rect x="40" y="794" width="1320" height="76" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="818" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Live API 7114283; local 6ad765b / origin ea35267. Live includes #166; #178 is not live. MFA frontend is committed at 4843d1c but its deployment is unverified; the current 209-test run has one appnav failure.</text>
+  <text x="58" y="840" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Frontend cookie max-age is 30 days; backend session TTL is 7. Pegawai payment access, voided-kantin totals, agent block/stock mismatches and public-chat cookie forwarding remain open.</text>
+  <text x="58" y="862" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Availability is polling with bounded caches, not a five-second freshness guarantee. No live WhatsApp provider, carrier integration or payment gateway is claimed.</text>
+</svg>

@@ -58,7 +58,7 @@
 }
 
 .mode-transition-label {
-  font-family: var(--font-heading);
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: clamp(1.6rem, 4vw, 3rem);
   font-weight: 900;
   letter-spacing: 6px;
@@ -68,6 +68,7 @@
 }
 
 .mode-transition-sub {
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 3px;
@@ -108,14 +109,14 @@
 .portfolio-2d a,
 .portfolio-2d button,
 .portfolio-2d article {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
 }
 
 .portfolio-2d h1,
 .portfolio-2d h2,
 .portfolio-2d h3,
 .portfolio-2d h4 {
-  font-family: var(--font-instrument-serif), serif;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-weight: 400;
 }
 
@@ -129,7 +130,7 @@
   top: 52%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: var(--font-instrument-serif), serif;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-style: italic;
   font-size: 34vw;
   line-height: 1;
@@ -180,7 +181,7 @@
 }
 
 .p2d-head-index {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -195,7 +196,7 @@
 }
 
 .p2d-head-meta {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 3px;
@@ -222,7 +223,7 @@
   align-items: baseline;
   gap: 10px;
   padding: 8px 0;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.7rem;
 }
 
@@ -272,7 +273,7 @@
 }
 
 .p2d-kicker {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 3px;
@@ -295,7 +296,7 @@
 }
 
 .p2d-hero-lede {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.72rem;
   line-height: 1.8;
   letter-spacing: 1px;
@@ -319,7 +320,7 @@
   align-items: baseline;
   gap: 10px;
   padding: 6px 0;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.68rem;
 }
 
@@ -362,7 +363,7 @@
 }
 
 .p2d-marquee-track span {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 4px;
@@ -410,7 +411,7 @@
 
 .p2d-photo-caption {
   display: block;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.55rem;
   letter-spacing: 2px;
   color: var(--text-muted);
@@ -443,7 +444,7 @@
 }
 
 .p2d-mindset-title {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.66rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -451,7 +452,7 @@
 }
 
 .p2d-mindset-subtitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.5rem;
   font-weight: 400;
   letter-spacing: 1.5px;
@@ -480,7 +481,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -499,7 +500,7 @@
 }
 
 .p2d-about-text p {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.78rem;
   line-height: 1.9;
   color: var(--text-muted);
@@ -511,7 +512,7 @@
 
 .p2d-focus-label,
 .p2d-contact-subtitle {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 3px;
@@ -531,7 +532,7 @@
   gap: 14px;
   padding: 13px 0;
   border-bottom: 1px solid var(--border-color);
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.64rem;
   transition: background-color 0.3s ease, padding 0.3s ease;
 }
@@ -590,7 +591,7 @@
 }
 
 .p2d-work-index {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -615,7 +616,7 @@
 }
 
 .p2d-work-desc {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.68rem;
   line-height: 1.7;
   color: var(--text-muted);
@@ -629,7 +630,7 @@
 }
 
 .p2d-work-tech {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.56rem;
   letter-spacing: 1.5px;
   color: var(--text-muted);
@@ -646,7 +647,7 @@
   flex-direction: column;
   gap: 6px;
   align-items: flex-end;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   text-align: right;
 }
 
@@ -715,7 +716,7 @@
 }
 
 .p2d-timeline-date {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.6rem;
   letter-spacing: 1px;
   line-height: 1.6;
@@ -757,7 +758,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
 }
 
 .p2d-timeline-num {
@@ -788,7 +789,7 @@
 }
 
 .p2d-timeline-desc {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.72rem;
   line-height: 1.8;
   color: var(--text-muted);
@@ -796,7 +797,7 @@
 }
 
 .p2d-timeline-tech {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   letter-spacing: 1.5px;
   color: var(--text-muted);
@@ -811,7 +812,7 @@
   border-bottom: 1px solid var(--foreground);
   padding: 0 0 4px;
   cursor: pointer;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.6rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -878,13 +879,13 @@
 }
 
 .p2d-github-login {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.64rem;
   color: var(--text-muted);
 }
 
 .p2d-github-bio {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.68rem;
   line-height: 1.8;
   color: var(--text-muted);
@@ -899,7 +900,7 @@
 }
 
 .p2d-github-lang-title {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 3px;
@@ -912,7 +913,7 @@
   grid-template-columns: 90px 1fr 52px;
   gap: 10px;
   align-items: center;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
 }
 
@@ -965,7 +966,7 @@
 }
 
 .p2d-repo-index {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   color: var(--text-muted);
@@ -979,7 +980,7 @@
 }
 
 .p2d-repo-name {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -990,7 +991,7 @@
 }
 
 .p2d-repo-desc {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   line-height: 1.5;
   color: var(--text-muted);
@@ -1005,7 +1006,7 @@
   flex-direction: column;
   gap: 4px;
   align-items: flex-end;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   color: var(--text-muted);
   white-space: nowrap;
@@ -1081,7 +1082,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-github-error {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.72rem;
   color: var(--text-muted);
 }
@@ -1111,6 +1112,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-cert-thumb {
+  position: relative;
   width: 104px;
   height: 76px;
   border: 1px solid var(--border-color);
@@ -1124,7 +1126,7 @@ html.dark .p2d-shimmer {
   object-fit: cover;
   object-position: top center;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.4s ease, opacity 0.55s ease;
 }
 
 .p2d-cert-thumb--empty {
@@ -1146,7 +1148,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-cert-thumb--empty .certificate-thumb-caption {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.38rem;
   font-weight: 700;
   letter-spacing: 0.6px;
@@ -1170,14 +1172,14 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-cert-index {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   color: var(--text-muted);
 }
 
 .p2d-cert-tag {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.54rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -1201,7 +1203,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-cert-desc {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   line-height: 1.6;
   color: var(--text-muted);
@@ -1216,7 +1218,7 @@ html.dark .p2d-shimmer {
   flex-direction: column;
   gap: 4px;
   align-items: flex-end;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.6rem;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -1229,7 +1231,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-cert-link {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.58rem;
   font-weight: 700;
   letter-spacing: 1.5px;
@@ -1270,7 +1272,7 @@ html.dark .p2d-shimmer {
   border: none;
   padding: 0;
   cursor: pointer;
-  font-family: var(--font-instrument-serif), serif;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: clamp(1.9rem, 4.2vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -0.5px;
@@ -1297,7 +1299,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-copy-status {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.6rem;
   letter-spacing: 2px;
   color: var(--text-muted);
@@ -1324,7 +1326,7 @@ html.dark .p2d-shimmer {
   border: 1px solid var(--border-color);
   border-radius: 2px;
   text-decoration: none;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.62rem;
   font-weight: 700;
   letter-spacing: 2px;
@@ -1366,7 +1368,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-time-display {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--foreground);
@@ -1374,13 +1376,13 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-time-global {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.66rem;
   color: var(--text-muted);
 }
 
 .p2d-timezone-label {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.56rem;
   letter-spacing: 2px;
   color: var(--text-muted);
@@ -1388,7 +1390,7 @@ html.dark .p2d-shimmer {
 }
 
 .p2d-contact-note p {
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.72rem;
   line-height: 1.8;
   color: var(--text-muted);
@@ -1404,7 +1406,7 @@ html.dark .p2d-shimmer {
   align-items: center;
   gap: 16px;
   flex-wrap: wrap;
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.56rem;
   font-weight: 700;
   letter-spacing: 2px;

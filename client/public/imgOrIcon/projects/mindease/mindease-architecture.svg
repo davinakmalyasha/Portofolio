@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">MindEase architecture</title>
+  <desc id="desc">A Next.js browser origin talks to a Go API over REST with CSRF and to a Go realtime hub over a purpose-scoped WebSocket ticket. MySQL is the record; Redis carries pub/sub events and shared rate limits. The model, LiveKit, S3 and mail/push are external boundaries. Clinical disclosures from PHQ-9, SOS, messages and mood decline land in one risk queue where a clinician acknowledges and resolves.</desc>
+  <rect width="1400" height="900" fill="#f4f2ed" />
+  <g stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / CURRENT</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1.5" fill="#0e0e0e">Three services. One safety loop.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="0.6" fill="#5f5d58">Next.js is the browser origin. Go owns the API and the socket. The model is a dependency, not the source of truth.</text>
+
+  <!-- top websocket path -->
+  <path d="M175 300V170H905V184" fill="none" stroke="#0e0e0e" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path d="M905 184l-5-9h10z" fill="#0e0e0e" />
+
+  <!-- Next.js -->
+  <rect x="40" y="300" width="270" height="300" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="60" y="336" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">NEXT.JS 16</text>
+  <text x="60" y="357" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">THE BROWSER ORIGIN</text>
+  <text x="60" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">App Router / React 19</text>
+  <text x="60" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">proxy.ts role gate</text>
+  <text x="60" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">TanStack Query</text>
+  <text x="60" y="458" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">one shared WebSocket</text>
+  <text x="60" y="480" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">PWA / offline / push</text>
+  <text x="60" y="516" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">access 15 min / refresh 7 days</text>
+  <text x="60" y="534" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">CSRF double-submit on writes</text>
+  <text x="60" y="552" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">single-flight refresh + generation</text>
+  <text x="60" y="586" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no token in localStorage</text>
+
+  <!-- arrow next -> api -->
+  <line x1="310" y1="450" x2="336" y2="450" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M336 450l-10-5v10z" fill="#0e0e0e" />
+  <text x="310" y="432" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">REST</text>
+  <text x="310" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">CSRF</text>
+
+  <!-- Go API -->
+  <rect x="340" y="280" width="400" height="440" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="360" y="316" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0e0e0e">GO API</text>
+  <text x="360" y="337" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.2" fill="#5f5d58">CHI / MYSQL / REDIS</text>
+
+  <rect x="360" y="355" width="175" height="76" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="374" y="379" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">AUTH</text>
+  <text x="374" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">JWT purpose / Argon2</text>
+  <text x="374" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">TOTP / lockout</text>
+
+  <rect x="545" y="355" width="175" height="76" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="559" y="379" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">SERVICES</text>
+  <text x="559" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">authz in every service</text>
+  <text x="559" y="415" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">typed AppError</text>
+
+  <rect x="360" y="445" width="175" height="76" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="374" y="469" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">AI</text>
+  <text x="374" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">AiResult provenance</text>
+  <text x="374" y="505" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">ADK Ease / breaker</text>
+
+  <rect x="545" y="445" width="175" height="76" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="559" y="469" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">JOBS</text>
+  <text x="559" y="488" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">reminder / check-in</text>
+  <text x="559" y="505" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">weekly report / claims</text>
+
+  <rect x="360" y="535" width="175" height="60" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="374" y="559" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">OBSERVABILITY</text>
+  <text x="374" y="578" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">request id / metrics</text>
+
+  <rect x="545" y="535" width="175" height="60" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.26" />
+  <text x="559" y="559" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="700" fill="#0e0e0e">148 ROUTES</text>
+  <text x="559" y="578" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">152 Go tests / 5 ADRs</text>
+
+  <!-- safety subpanel -->
+  <rect x="360" y="610" width="360" height="78" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.35" stroke-dasharray="4 4" />
+  <text x="374" y="630" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8" fill="#0e0e0e">CLINICAL SAFETY</text>
+  <text x="374" y="649" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">PHQ-9 item 9 · SOS · message · mood decline</text>
+  <text x="374" y="666" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">→ one RiskAlert queue → ack ≠ resolve</text>
+  <text x="374" y="681" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">named clinician; admins if unassigned; audit</text>
+  <text x="374" y="704" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">a match prompts a human; nothing auto-escalates</text>
+
+  <!-- arrow api -> mysql -->
+  <line x1="740" y1="400" x2="1076" y2="400" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M1076 400l-10-5v10z" fill="#0e0e0e" />
+  <text x="760" y="386" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">SQL / transactions</text>
+
+  <!-- MySQL -->
+  <rect x="1080" y="200" width="280" height="250" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1100" y="236" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#0e0e0e">MYSQL 8.4</text>
+  <text x="1100" y="257" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">THE RECORD</text>
+  <text x="1100" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">32 tables</text>
+  <text x="1100" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">23 migrations</text>
+  <text x="1100" y="336" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">UUIDv7 only</text>
+  <text x="1100" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">RiskAlert / plans</text>
+  <text x="1100" y="380" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">hashed refresh tokens</text>
+  <text x="1100" y="402" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">audit log</text>
+  <text x="1100" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">one primary; replicas later</text>
+
+  <!-- arrow api -> redis -->
+  <line x1="740" y1="540" x2="1076" y2="540" stroke="#0e0e0e" stroke-width="1.5" />
+  <path d="M1076 540l-10-5v10z" fill="#0e0e0e" />
+  <text x="760" y="526" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">publish + limits</text>
+
+  <!-- Redis -->
+  <rect x="1080" y="490" width="280" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="1100" y="524" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#0e0e0e">REDIS 7</text>
+  <text x="1100" y="545" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">TRANSPORT + LIMITS</text>
+  <text x="1100" y="576" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">pub/sub events</text>
+  <text x="1100" y="598" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">shared rate limits</text>
+  <text x="1100" y="620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#5f5d58">directory cache</text>
+
+  <!-- redis -> realtime -->
+  <path d="M1220 490V460H1034V364" fill="none" stroke="#0e0e0e" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path d="M1034 364l-5 9h10z" fill="#0e0e0e" />
+  <text x="1050" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">fan-out</text>
+
+  <!-- realtime -->
+  <rect x="780" y="180" width="250" height="180" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.65" />
+  <text x="800" y="216" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="800" fill="#0e0e0e">GO REALTIME</text>
+  <text x="800" y="237" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">WEBSOCKET HUB</text>
+  <text x="800" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">auth before upgrade</text>
+  <text x="800" y="286" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">ws-ticket 30 s / purpose</text>
+  <text x="800" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Redis subscriber</text>
+  <text x="800" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">5/user · 10k total</text>
+  <text x="800" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">drop counters; 32 race tests</text>
+
+  <!-- external band -->
+  <line x1="540" y1="720" x2="540" y2="756" stroke="#0e0e0e" stroke-width="1.2" stroke-dasharray="4 4" />
+  <path d="M540 756l-5-9h10z" fill="#0e0e0e" />
+  <text x="552" y="744" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">outbound</text>
+  <text x="40" y="750" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">EXTERNAL BOUNDARIES</text>
+
+  <rect x="40" y="765" width="300" height="95" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="792" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">DEEPSEEK V4.1 FLASH</text>
+  <text x="58" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">OpenCode Go / OpenAI-compatible</text>
+  <text x="58" y="830" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">provenance / fallback / 5-60 breaker</text>
+  <text x="58" y="848" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">crisis text never reaches the model</text>
+
+  <rect x="350" y="765" width="300" height="95" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="368" y="792" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">LIVEKIT / JITSI</text>
+  <text x="368" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">room-scoped video token</text>
+  <text x="368" y="830" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">opens 15 min early / closes +1 h</text>
+  <text x="368" y="848" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">jitsi is a disclosed downgrade</text>
+
+  <rect x="660" y="765" width="300" height="95" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="678" y="792" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">S3 / LOCAL DISK</text>
+  <text x="678" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">avatars and attachments</text>
+  <text x="678" y="830" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">S3 required for multi-replica</text>
+  <text x="678" y="848" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">magic-byte and extension checks</text>
+
+  <rect x="970" y="765" width="390" height="95" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="988" y="792" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="800" fill="#0e0e0e">SMTP + WEB PUSH + SENTRY</text>
+  <text x="988" y="812" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">verification / reminders / payment mail</text>
+  <text x="988" y="830" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">VAPID push with dead-subscription prune</text>
+  <text x="988" y="848" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Sentry no-op when unset; failures isolated</text>
+
+  <text x="42" y="884" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="0.3" fill="#5f5d58">Every authorisation check lives in a service · websocket authenticated before upgrade · AI never sees crisis text · no auto-escalation</text>
+</svg>

@@ -262,8 +262,6 @@ export default function Home(): React.JSX.Element {
       <TargetCursor />
 
       <TopBar
-        onNavClick={handleNavClick}
-        activeSlide={activeSlide}
         ready={showContent}
         isMobile={isMobile}
         viewMode={viewMode}
@@ -271,7 +269,11 @@ export default function Home(): React.JSX.Element {
         onPrefetch2D={handlePrefetch2D}
       />
 
-      <SectionProgressRail activeSlide={activeSlide} viewMode={viewMode} />
+      <SectionProgressRail
+        activeSlide={activeSlide}
+        viewMode={viewMode}
+        onNavClick={handleNavClick}
+      />
 
       {isMobile && viewMode === "3d" && showContent && !selectedProject && !selectedExperience && (
         <div className="mobile-scroll-indicator-control">
@@ -312,7 +314,7 @@ export default function Home(): React.JSX.Element {
             <span className="mode-transition-label">
               {pendingMode === "2d" ? "ENTERING 2D MODE" : "ENTERING 3D MODE"}
             </span>
-            <span className="mode-transition-sub">MONOCHROME AI ORCHESTRATION</span>
+            <span className="mode-transition-sub">MONOCHROME AGENTIC SYSTEMS</span>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,0 +1,31 @@
+/* Pixel-first image reveal: a tiny pixelated preview settles and dissolves
+   as the full image fades in over it. Full-image opacity is gated inline by
+   the component; existing per-element transitions animate the fade. */
+
+.px-pixels {
+  object-fit: cover;
+  image-rendering: pixelated;
+  filter: saturate(0.8) brightness(1.04);
+  transform: scale(1.09);
+  opacity: 1;
+  pointer-events: none;
+  transition:
+    transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
+}
+
+/* Applied a beat after mount: the pixels visibly "grow" inward. */
+.px-pixels-settled {
+  transform: scale(1.01);
+}
+
+/* Applied when the full image arrives: pixels dissolve beneath it. */
+.px-pixels-hide {
+  opacity: 0;
+}
+
+/* Sized-mode full images (avatars, photos, scans): fade owners. None of
+   these elements carry their own transitions, so this composes cleanly. */
+.px-fade {
+  transition: opacity 0.55s ease;
+}

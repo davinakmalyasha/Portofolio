@@ -4,10 +4,13 @@ import React from "react";
 import { useCopyToClipboard } from "../../hooks/useCopyToClipboard";
 import { useJakartaTime } from "../../hooks/useJakartaTime";
 
-const NETWORKS = [
+const CV_PATH = "/cv/davinAkmalYashaCV.pdf";
+
+const NETWORKS: { name: string; href: string; download?: boolean }[] = [
   { name: "GITHUB", href: "https://github.com/davinakmalyasha" },
   { name: "LINKEDIN", href: "https://www.linkedin.com/in/davin-yasa-974ba82a1" },
   { name: "UPWORK", href: "https://www.upwork.com/freelancers/~01707125094176615a" },
+  { name: "DOWNLOAD CV", href: CV_PATH, download: true },
 ];
 
 export default function Contact2D(): React.JSX.Element {
@@ -43,19 +46,35 @@ export default function Contact2D(): React.JSX.Element {
           <div className="p2d-contact-networks">
             <span className="p2d-contact-subtitle">CONNECT DIRECTLY</span>
             <div className="p2d-network-grid">
-              {NETWORKS.map((n) => (
-                <a
-                  key={n.name}
-                  href={n.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p2d-network-link cursor-target"
-                  data-cursor="VISIT"
-                >
-                  <span>{n.name}</span>
-                  <span aria-hidden="true">↗</span>
-                </a>
-              ))}
+              {NETWORKS.map((n) =>
+                n.download ? (
+                  <a
+                    key={n.name}
+                    href={n.href}
+                    download="davinAkmalYashaCV.pdf"
+                    type="application/pdf"
+                    className="p2d-network-link cursor-target"
+                    data-cursor="SAVE"
+                    aria-label="Download CV as PDF"
+                  >
+                    <span>{n.name}</span>
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                ) : (
+                  <a
+                    key={n.name}
+                    href={n.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p2d-network-link cursor-target"
+                    data-cursor="VISIT"
+                    aria-label={`${n.name} profile — opens in a new tab`}
+                  >
+                    <span>{n.name}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )
+              )}
             </div>
           </div>
         </div>
@@ -74,8 +93,8 @@ export default function Contact2D(): React.JSX.Element {
           <div className="p2d-contact-note">
             <span className="p2d-contact-subtitle">AVAILABILITY</span>
             <p>
-              Open to internships, freelance work, and AI-orchestration driven
-              engineering projects. Response time: under 24 hours.
+              Open to internships, freelance work, and agentic systems or
+              automation projects. Response time: under 24 hours.
             </p>
           </div>
         </div>

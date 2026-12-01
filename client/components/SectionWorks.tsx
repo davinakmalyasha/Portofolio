@@ -15,6 +15,19 @@ const SectionWorks = memo(function SectionWorks({ onExploreProject, isNearActive
   const scrollRef = useRef<HTMLDivElement>(null);
   const [scrollOffset, setScrollOffset] = useState<number>(0);
   const [maxScroll, setMaxScroll] = useState<number>(0);
+  // Mount burst control: the pod opens with 3 cards and mounts the rest in
+  // small timeout-chained steps, so one frame never builds all ten cards at
+  // once. Entrance delays (idx * 0.1s) always outrun the mounting, so the
+  // choreography is unchanged — only the construction work spreads out.
+  const [mountedCount, setMountedCount] = useState<number>(3);
+
+  useEffect(() => {
+    if (mountedCount >= PROJECTS_DATA.length) return;
+    const timer = setTimeout(() => {
+      setMountedCount((c) => Math.min(PROJECTS_DATA.length, c + 3));
+    }, 120);
+    return () => clearTimeout(timer);
+  }, [mountedCount]);
   
   const checkScroll = (): void => {
     if (scrollRef.current) {
@@ -59,7 +72,7 @@ const SectionWorks = memo(function SectionWorks({ onExploreProject, isNearActive
 
       <div className="works-summary">
         <span className="detail-caption">
-          {String(PROJECTS_DATA.length).padStart(2, "0")} Projects · 2025—2026
+          {String(PROJECTS_DATA.length).padStart(2, "0")} Projects · 2026
         </span>
       </div>
 
@@ -97,7 +110,7 @@ const SectionWorks = memo(function SectionWorks({ onExploreProject, isNearActive
             transition: 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)'
           }}
         >
-          {PROJECTS_DATA.map((work, idx) => (
+          {PROJECTS_DATA.slice(0, mountedCount).map((work, idx) => (
             <WorkCard
               key={work.id}
               work={work}

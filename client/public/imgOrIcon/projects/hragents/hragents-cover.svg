@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">HRAgents — audit-grade HR cockpit</title>
+  <desc id="desc">The HRAgents mark on a paper grid with the product name, stack, timeline and case study number.</desc>
+  <rect width="1600" height="700" fill="#f4f2ed" />
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0H0V40" fill="none" stroke="#0e0e0e" stroke-opacity="0.055" stroke-width="1" />
+  </pattern>
+  <rect width="1600" height="700" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="652" fill="none" stroke="#0e0e0e" stroke-opacity="0.16" />
+  <rect x="24" y="24" width="94" height="8" fill="#e5842f" />
+  <path d="M24 96h190" stroke="#0e0e0e" stroke-opacity="0.5" stroke-width="2" />
+  <text x="32" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="4" fill="#0e0e0e">CASE STUDY / 04</text>
+
+  <text x="96" y="270" font-family="Arial, Helvetica, sans-serif" font-size="142" font-weight="900" letter-spacing="-7" fill="#0e0e0e">HRAGENTS</text>
+  <text x="100" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" letter-spacing="2.2" fill="#0e0e0e">AUDIT-GRADE HR COCKPIT / DEPARTMENT OF ONE</text>
+
+  <line x1="100" y1="366" x2="920" y2="366" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="100" y="406" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="1.8" fill="#5f5d58">RUST / TAURI 2.12 / SQLCIPHER / REACT 19</text>
+
+  <text x="100" y="532" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#5f5d58">SEP — NOV 2026</text>
+  <text x="100" y="562" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#5f5d58">449 COMMITS / 209 COMMANDS / 8 SURFACES</text>
+
+  <rect x="1040" y="120" width="440" height="440" fill="#242424" />
+  <text x="1260" y="438" font-family="Arial, Helvetica, sans-serif" font-size="320" font-weight="900" text-anchor="middle" fill="#ffffff">H</text>
+
+  <g fill="#0e0e0e" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4" opacity="0.55">
+    <text x="1350" y="584" text-anchor="end">v0.1.0 / WINDOWS</text>
+    <text x="1350" y="606" text-anchor="end">NO SERVER / NO TELEMETRY</text>
+  </g>
+</svg>

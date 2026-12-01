@@ -15,13 +15,14 @@
   justify-content: flex-start;
 }
 
-/* Styled horizontal scrollbar */
 .works-scroll-container::-webkit-scrollbar {
   height: 4px;
 }
+
 .works-scroll-container::-webkit-scrollbar-track {
   background: transparent;
 }
+
 .works-scroll-container::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 2px;
@@ -36,114 +37,224 @@
   min-width: max-content;
 }
 
+/* ── Case study card ─────────────────────────────────────────── */
 .work-slide-card {
   width: 370px;
   height: 470px;
   flex-shrink: 0;
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
-  padding: 20px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  border-radius: 12px;
-  /* backdrop-filter removed: cards have opaque bg, blur was invisible but GPU-expensive */
-  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.4s;
+  gap: 12px;
+  padding: 18px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   cursor: pointer;
   pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.35s ease;
+  /* The browser skips render work for cards outside the viewport until
+     they approach. Intrinsic size matches the fixed card geometry exactly,
+     so the horizontal scroller never shifts. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 370px 470px;
 }
 
 .work-slide-card:hover {
-  transform: translateY(-8px) scale(1.01);
+  transform: translateY(-6px);
   border-color: var(--foreground);
+}
+
+.work-slide-card:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+
+.work-slide-card h3,
+.work-slide-card p,
+.work-slide-card span,
+.work-slide-card a {
+  font-family: inherit;
 }
 
 .work-card-header {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  gap: 10px;
   color: var(--text-muted);
-  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.work-card-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .work-number {
-  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 .work-card-visual {
+  position: relative;
   width: 100%;
-  height: 160px;
-  border-radius: 6px;
-  margin: 10px 0;
+  height: 150px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  margin: 0;
   border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background-color: color-mix(in srgb, var(--foreground) 4%, transparent);
+}
+
+.work-card-image {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.work-slide-card:hover .work-card-image {
+  transform: scale(1.035);
+}
+
+.work-card-placeholder {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease;
+}
+
+.work-card-category {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  z-index: 3;
+  max-width: calc(100% - 18px);
+  overflow: hidden;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background-color: rgba(8, 8, 8, 0.74);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .work-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
 }
 
 .work-card-body h3 {
-  font-size: 1.12rem;
+  margin: 0;
+  color: var(--foreground);
+  font-size: 1.05rem;
   font-weight: 800;
-  letter-spacing: -0.5px;
-  margin-bottom: 3px;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  text-wrap: balance;
 }
 
 .work-role {
-  display: block;
-  margin: 2px 0 5px;
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.5rem;
-  font-weight: 700;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
+  margin: 0;
   color: var(--text-muted);
-}
-
-.work-category {
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  font-weight: 700;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  line-height: 1.4;
   text-transform: uppercase;
-  margin-bottom: 5px;
 }
 
 .work-details {
-  font-size: 0.77rem;
-  line-height: 1.4;
-  color: var(--text-muted);
-  margin-bottom: 10px;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
   overflow: hidden;
+  margin: 3px 0 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
 }
 
 .work-tech-badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 5px;
+  margin-top: 6px;
 }
 
 .tech-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 4px 8px;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
   border: 1px solid var(--border-color);
-  border-radius: 4px;
-  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 5px;
+  background-color: color-mix(in srgb, var(--foreground) 3%, transparent);
   color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tech-badge--more {
+  border-style: dashed;
+  opacity: 0.72;
 }
 
 .work-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color);
+}
+
+.work-card-proof {
+  color: var(--text-muted);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .work-explore-link {
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--foreground);
-  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.work-slide-card:hover .work-explore-link span {
+  transform: translateX(3px);
+}
+
+.work-explore-link span {
+  transition: transform 0.25s ease;
 }
 
 /* Glassmorphic floating scroll navigation buttons */
@@ -190,6 +301,12 @@
 }
 
 /* Capsule theme enforcement for high contrast monochrome styling */
+.capsule-opened .work-slide-card {
+  background-color: var(--background) !important;
+  border-color: var(--border-color) !important;
+  color: var(--foreground) !important;
+}
+
 .capsule-opened .works-scroll-btn {
   background-color: var(--card-bg) !important;
   border-color: var(--border-color) !important;
@@ -217,41 +334,43 @@
 
 /* Project card status badge styling */
 .work-status-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  font-family: var(--font-body);
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+  font-family: inherit;
   transition: color 0.4s ease;
 }
 
 .work-status-badge.status-development {
-  color: #c25e00; /* Rich orange/amber for high contrast on light bg */
+  color: #c25e00;
 }
 
 html.dark .work-status-badge.status-development {
-  color: #ffa726; /* Glowing orange/amber for dark mode */
+  color: #ffb74d;
 }
 
 .work-status-badge.status-deployed {
-  color: #0b8a8f; /* Sleek deep cyan/teal for light mode */
+  color: #0b8a8f;
 }
 
 html.dark .work-status-badge.status-deployed {
-  color: #00e5ff; /* Vibrant electric cyan for dark mode */
+  color: #4dd0e1;
 }
 
 .work-year {
-  font-family: var(--font-body);
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  font-family: inherit;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 768px) {
   .works-scroll-btn {
     display: none !important;
   }
+
   .works-scroll-container {
     overflow-x: auto !important;
     overflow-y: hidden !important;
@@ -260,31 +379,42 @@ html.dark .work-status-badge.status-deployed {
     -webkit-overflow-scrolling: touch !important;
     pointer-events: auto !important;
   }
+
   .works-cards-wrapper {
     transform: none !important;
     gap: 15px !important;
     padding: 10px !important;
   }
+
   .work-slide-card {
-    width: 270px !important;
-    height: 360px !important;
+    width: 280px !important;
+    height: 400px !important;
     padding: 15px !important;
     transform: none !important;
   }
+
   .work-slide-card:hover {
     transform: none !important;
   }
+
   .work-card-visual {
-    height: 110px !important;
-    margin: 5px 0 !important;
+    height: 108px !important;
   }
+
   .work-card-body h3 {
-    font-size: 1.1rem !important;
+    font-size: 0.98rem !important;
   }
+
   .work-details {
-    font-size: 0.75rem !important;
-    margin-bottom: 5px !important;
+    font-size: 0.74rem !important;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
   }
+
+  .work-card-footer {
+    padding-top: 8px;
+  }
+
   .section-title-wrap {
     position: relative !important;
     top: 0 !important;
@@ -294,4 +424,3 @@ html.dark .work-status-badge.status-deployed {
     width: 100% !important;
   }
 }
-

@@ -14,6 +14,7 @@ import SectionExperience from "./SectionExperience";
 import SectionGitHub from "./SectionGitHub";
 import SectionCertificates from "./SectionCertificates";
 import SectionContact from "./SectionContact";
+import { useSectionWarmup } from "../hooks/useSectionWarmup";
 import { Project, Experience } from "../types/portfolio.types";
 
 interface Canvas3DProps {
@@ -28,6 +29,10 @@ export default function Canvas3D({ showContent, activeSlide, onExploreProject, o
     (index: number): boolean => Math.abs(activeSlide - index) <= 1,
     [activeSlide]
   );
+
+  // Prefetch + pre-decode the Works card images during the flight toward
+  // them, so the pod opens paint-ready instead of fetching on arrival.
+  useSectionWarmup(activeSlide);
 
   const slides = useMemo(() => [
     { id: "home", component: <SectionHome ready={showContent} /> },

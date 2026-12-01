@@ -26,7 +26,32 @@ const LANGUAGE_COLORS: { [key: string]: string } = {
 
 const DEFAULT_COLOR = "#858585";
 
-// Static/offline fallback in case of rate limit or network error
+// Curated card order: mirrors the portfolio case studies and the profile's
+// pinned list, instead of raw push-date order (which surfaces mirrors like
+// Stark_Rune_Releases and undescribed repos first).
+const CURATED_ORDER = [
+  "Stark_PersonalAgents",
+  "HRAgents",
+  "4Ceria-4C-",
+  "AllStuff",
+  "MindEase",
+  "VinCommerce",
+];
+
+// Contributions are NOT available over the public REST API (they need
+// GraphQL + auth), so this stays an explicitly labeled snapshot taken from
+// the github.com profile page, never presented as live telemetry.
+const CONTRIBUTIONS_SNAPSHOT = {
+  displayTotal: "3200+",
+  preciseTotal: 3243,
+  period: "last year",
+  asOf: "Nov 2026",
+  profileUrl: "https://github.com/davinakmalyasha",
+};
+
+// Static/offline fallback in case of rate limit or network error.
+// Snapshot of live API values, Nov 2026. Served only when GitHub is
+// unreachable; the UI labels the snapshot explicitly.
 const OFFLINE_FALLBACK: GitHubStatsResponse = {
   profile: {
     login: "davinakmalyasha",
@@ -34,91 +59,98 @@ const OFFLINE_FALLBACK: GitHubStatsResponse = {
     avatarUrl: "https://avatars.githubusercontent.com/u/145950808?v=4",
     bio: "Passionate about Agentic Software Development | Automation",
     publicRepos: 16,
-    followers: 1,
-    following: 2,
+    followers: 3,
+    following: 3,
   },
   repos: [
     {
-      id: 1145271274,
-      name: "MindEase",
-      fullName: "davinakmalyasha/MindEase",
-      description: "Mental-health telehealth platform: Go API and WebSocket hub, Next.js 16 web app, MySQL and Redis.",
-      htmlUrl: "https://github.com/davinakmalyasha/MindEase",
-      language: "TypeScript",
-      size: 27441,
-      stargazersCount: 1,
-      forksCount: 0,
-      updatedAt: "2026-10-31T00:00:00Z",
-    },
-    {
-      id: 939176342,
-      name: "4Ceria-4C-",
-      fullName: "davinakmalyasha/4Ceria-4C-",
-      description: "Contract-bound payment coordination for Indonesian construction: seven licensed roles bid on one project, every payment moves through a milestone escrow ledger.",
-      htmlUrl: "https://github.com/davinakmalyasha/4Ceria-4C-",
-      language: "TypeScript",
-      size: 32549,
-      stargazersCount: 2,
-      forksCount: 0,
-      updatedAt: "2026-10-25T00:00:00Z",
-    },
-    {
-      id: 1366017621,
-      name: "HRAgents",
-      fullName: "davinakmalyasha/HRAgents",
-      description: "Open-source virtual HR team: LLM agents extract, deterministic code decides, humans gate every consequential decision.",
-      htmlUrl: "https://github.com/davinakmalyasha/HRAgents",
-      language: "Python",
-      size: 10283,
-      stargazersCount: 1,
-      forksCount: 0,
-      updatedAt: "2026-10-30T00:00:00Z",
-    },
-    {
-      id: 1333749294,
-      name: "AllStuff",
-      fullName: "davinakmalyasha/AllStuff",
-      description: "Self-hostable business directory and storefront platform with document-backed trust and a published ranking formula.",
-      htmlUrl: "https://github.com/davinakmalyasha/AllStuff",
-      language: "Go",
-      size: 2599,
-      stargazersCount: 1,
-      forksCount: 0,
-      updatedAt: "2026-10-31T00:00:00Z",
-    },
-    {
-      id: 1339420967,
-      name: "CentrumBadminton",
-      fullName: "davinakmalyasha/CentrumBadminton",
-      description: "Landing page plus management PWA for Centrum Badminton Arena (Next.js 16, AgentsProxy backend).",
-      htmlUrl: "https://github.com/davinakmalyasha/CentrumBadminton",
-      language: "TypeScript",
-      size: 8073,
-      stargazersCount: 0,
-      forksCount: 0,
-      updatedAt: "2026-10-31T00:00:00Z",
-    },
-    {
-      id: 1140354549,
+      id: 1260268200,
       name: "Stark_PersonalAgents",
       fullName: "davinakmalyasha/Stark_PersonalAgents",
-      description: "Multi-agent AI desktop workspace: Rust core of ten crates with Tauri 2, React 19 and sandboxed tool execution.",
+      description: "My Personal Agents for my daily use, help in Software Engineer stuff also daily computer and browser use",
       htmlUrl: "https://github.com/davinakmalyasha/Stark_PersonalAgents",
       language: "Rust",
+      languageColor: "#dea584",
       size: 6753,
       stargazersCount: 1,
       forksCount: 0,
       updatedAt: "2026-11-01T00:00:00Z",
     },
+    {
+      id: 1366017621,
+      name: "HRAgents",
+      fullName: "davinakmalyasha/HRAgents",
+      description: "Open-source HR cockpit for a one-person HR department: Tauri desktop, encrypted SQLite, agents draft while humans decide (Apache-2.0).",
+      htmlUrl: "https://github.com/davinakmalyasha/HRAgents",
+      language: "Rust",
+      languageColor: "#dea584",
+      size: 10283,
+      stargazersCount: 1,
+      forksCount: 0,
+      updatedAt: "2026-11-01T00:00:00Z",
+    },
+    {
+      id: 939176342,
+      name: "4Ceria-4C-",
+      fullName: "davinakmalyasha/4Ceria-4C-",
+      description: "Construction marketplace: seven professional roles bid on one project, every rupiah moves through a milestone escrow ledger. Go API + PostgreSQL + Next.js.",
+      htmlUrl: "https://github.com/davinakmalyasha/4Ceria-4C-",
+      language: "Go",
+      languageColor: "#00add8",
+      size: 32549,
+      stargazersCount: 2,
+      forksCount: 0,
+      updatedAt: "2026-11-01T00:00:00Z",
+    },
+    {
+      id: 1333749294,
+      name: "AllStuff",
+      fullName: "davinakmalyasha/AllStuff",
+      description: "Self-hostable business directory and storefront platform — search, map, rankings, bookings, chat, and owner dashboards. Go + Next.js + PostgreSQL.",
+      htmlUrl: "https://github.com/davinakmalyasha/AllStuff",
+      language: "Go",
+      languageColor: "#00add8",
+      size: 2599,
+      stargazersCount: 2,
+      forksCount: 0,
+      updatedAt: "2026-11-01T00:00:00Z",
+    },
+    {
+      id: 1145271274,
+      name: "MindEase",
+      fullName: "davinakmalyasha/MindEase",
+      description: "A mental-health telehealth platform: a Go API and WebSocket hub, a Next.js 16 web app, MySQL and Redis. A deeply tested portfolio project.",
+      htmlUrl: "https://github.com/davinakmalyasha/MindEase",
+      language: "Go",
+      languageColor: "#00add8",
+      size: 27441,
+      stargazersCount: 1,
+      forksCount: 0,
+      updatedAt: "2026-11-01T00:00:00Z",
+    },
+    {
+      id: 0,
+      name: "VinCommerce",
+      fullName: "davinakmalyasha/VinCommerce",
+      description: "Multi-vendor marketplace (Shopee-style) in Indonesian — Go API, Postgres escrow ledger, Midtrans payments, React storefront, seller live shopping.",
+      htmlUrl: "https://github.com/davinakmalyasha/VinCommerce",
+      language: "Go",
+      languageColor: "#00add8",
+      size: 0,
+      stargazersCount: 0,
+      forksCount: 0,
+      updatedAt: "2026-11-01T00:00:00Z",
+    },
   ],
   languages: [
-    { name: "TypeScript", size: 2860000, percentage: 38.0, color: "#3178c6" },
-    { name: "Go", size: 2100000, percentage: 28.0, color: "#00add8" },
-    { name: "Rust", size: 1508000, percentage: 20.0, color: "#dea584" },
-    { name: "Python", size: 900000, percentage: 12.0, color: "#3572A5" },
-    { name: "PHP", size: 150000, percentage: 2.0, color: "#4f5d95" },
+    { name: "TypeScript", size: 5360000, percentage: 53.6, color: "#3178c6" },
+    { name: "Go", size: 3390000, percentage: 33.9, color: "#00add8" },
+    { name: "Rust", size: 930000, percentage: 9.3, color: "#dea584" },
+    { name: "JavaScript", size: 320000, percentage: 3.2, color: "#f1e05a" },
+    { name: "PHP", size: 10000, percentage: 0.1, color: "#4f5d95" },
   ],
-  totalStars: 10,
+  totalStars: 11,
+  contributions: CONTRIBUTIONS_SNAPSHOT,
 };
 
 // Simple in-memory cache
@@ -180,16 +212,28 @@ export async function GET(): Promise<NextResponse> {
       throw new Error("Invalid repos payload from GitHub");
     }
 
-    // Filter out forks and map fields
+    // Filter out forks, then curated order first (portfolio case studies),
+    // remaining repos by push date. Slice keeps the 6 curated cards.
     const ownRepos = reposData.filter((r: any) => !r.fork);
-    
-    const repos: GitHubRepo[] = ownRepos.slice(0, 6).map((r: any) => ({
+    const curatedRank = (name: string): number => {
+      const i = CURATED_ORDER.indexOf(name);
+      return i === -1 ? CURATED_ORDER.length : i;
+    };
+    const ranked = [...ownRepos].sort((a: any, b: any) => {
+      const ra = curatedRank(a.name);
+      const rb = curatedRank(b.name);
+      if (ra !== rb) return ra - rb;
+      return new Date(b.pushed_at).getTime() - new Date(a.pushed_at).getTime();
+    });
+
+    const repos: GitHubRepo[] = ranked.slice(0, 6).map((r: any) => ({
       id: r.id,
       name: r.name,
       fullName: r.full_name,
       description: r.description || null,
       htmlUrl: r.html_url,
       language: r.language || null,
+      languageColor: r.language ? LANGUAGE_COLORS[r.language] || DEFAULT_COLOR : null,
       size: r.size,
       stargazersCount: r.stargazers_count,
       forksCount: r.forks_count,
@@ -227,23 +271,34 @@ export async function GET(): Promise<NextResponse> {
       repos,
       languages,
       totalStars,
+      contributions: CONTRIBUTIONS_SNAPSHOT,
     };
 
     // Update in-memory cache
     cachedData = responseData;
     lastFetchTime = now;
 
-    return NextResponse.json(responseData);
+    return NextResponse.json(responseData, {
+      headers: {
+        // Public, non-sensitive stats. CDN may serve for an hour; anyone
+        // stale gets revalidated in the background for up to a day.
+        "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
+      },
+    });
   } catch (error) {
     console.error("Error fetching live GitHub data:", error);
 
     // Resilient fallback: Return previous cache if exists, otherwise offline mock fallback
     if (cachedData) {
       console.warn("Serving stale cached data due to API error.");
-      return NextResponse.json(cachedData);
+      return NextResponse.json(cachedData, {
+        headers: { "Cache-Control": "public, s-maxage=300" },
+      });
     }
 
     console.warn("Serving static offline fallback data due to API error.");
-    return NextResponse.json(OFFLINE_FALLBACK);
+    return NextResponse.json(OFFLINE_FALLBACK, {
+      headers: { "Cache-Control": "public, s-maxage=300" },
+    });
   }
 }

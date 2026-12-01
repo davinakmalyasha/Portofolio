@@ -103,93 +103,26 @@ html.dark .slide-inner-3d::after {
   left: 0;
   width: 100%;
   padding: 30px 6%;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: flex-end;
   z-index: 100;
-  pointer-events: auto;
+  pointer-events: none;
 }
 
-.topbar-brand {
-  justify-self: start;
-  padding: 0;
-  border: none;
-  background: none;
-  color: var(--foreground);
-  font-family: var(--font-heading);
-  font-size: 0.95rem;
-  font-weight: 900;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: opacity 0.3s ease;
-}
-
-.topbar-brand:hover {
-  opacity: 0.7;
-}
-
-.topbar-nav {
-  justify-self: center;
-  min-width: 0;
+.topBar--minimal {
+  pointer-events: none;
 }
 
 .topbar-controls {
-  justify-self: end;
   display: flex;
   align-items: center;
   gap: 14px;
+  margin-left: auto;
+  pointer-events: auto;
 }
 
-.logoNama h2 {
-  font-size: 1.25rem;
-  letter-spacing: 2px;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-.navMenu {
-  display: flex;
-  gap: 28px;
-  list-style: none;
-}
-
-.navMenu li {
-  position: relative;
-  padding-bottom: 4px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  cursor: pointer;
-  opacity: 0.55;
-  transition: opacity 0.3s;
-}
-
-.navMenu li::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background-color: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.navMenu li:hover,
-.navMenu li.active {
-  opacity: 1;
-}
-
-.navMenu li.active::after {
-  transform: scaleX(1);
-}
-
-/* Minimal vertical section rail for the 3D journey */
+/* Interactive section rail — the only primary navigation. */
 .section-rail {
   position: fixed;
   right: 26px;
@@ -197,62 +130,170 @@ html.dark .slide-inner-3d::after {
   z-index: 90;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
+  align-items: flex-end;
+  gap: 1px;
   transform: translateY(-50%);
   pointer-events: none;
   user-select: none;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
 }
 
-.section-rail-index,
-.section-rail-name {
-  font-family: var(--font-space-mono), monospace;
-  font-size: 0.56rem;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  opacity: 0.5;
-}
-
-.section-rail-name {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-  letter-spacing: 3px;
-  opacity: 0.32;
-}
-
-.section-rail-track {
+.section-rail-item {
+  position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 9px;
+  justify-content: flex-end;
+  width: 64px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  pointer-events: auto;
 }
 
-.section-rail-tick {
-  width: 10px;
+.section-rail-item:focus-visible {
+  outline: 1px solid var(--foreground);
+  outline-offset: 4px;
+}
+
+.section-rail-line {
+  position: relative;
+  display: block;
+  width: 14px;
   height: 1px;
   background-color: var(--border-color);
-  opacity: 0.8;
   transition:
-    width 0.4s cubic-bezier(0.25, 1, 0.5, 1),
-    background-color 0.4s ease,
-    opacity 0.4s ease;
+    width 0.38s cubic-bezier(0.25, 1, 0.5, 1),
+    background-color 0.25s ease;
 }
 
-.section-rail-tick.is-past {
-  background-color: var(--foreground);
-  opacity: 0.32;
+.section-rail-item.is-past .section-rail-line {
+  background-color: color-mix(in srgb, var(--foreground) 34%, transparent);
 }
 
-.section-rail-tick.is-active {
-  width: 22px;
+.section-rail-item.is-active .section-rail-line {
+  width: 42px;
   background-color: var(--foreground);
+}
+
+.section-rail-item:hover .section-rail-line {
+  width: 64px;
+  background-color: var(--foreground);
+}
+
+.section-rail-number {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 1px 4px;
+  transform: translate(-50%, -50%) scale(0.86);
+  background-color: var(--background);
+  color: var(--foreground);
+  font-size: 0.56rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  opacity: 0;
+  white-space: nowrap;
+  transition:
+    opacity 0.2s ease,
+    transform 0.25s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.section-rail-item.is-active .section-rail-number,
+.section-rail-item:hover .section-rail-number {
   opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
 }
 
-@media (max-width: 1100px) {
+.section-rail-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%) translateX(5px);
+  color: var(--foreground);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    opacity 0.24s ease,
+    transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.section-rail-item.is-active .section-rail-label,
+.section-rail-item:hover .section-rail-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* The flowing 2D page already carries large section titles; keep the rail
+   quiet until the pointer asks for a label. */
+.section-rail--2d .section-rail-item.is-active .section-rail-label {
+  opacity: 0;
+  transform: translateY(-50%) translateX(5px);
+}
+
+.section-rail--2d .section-rail-item:hover .section-rail-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media (max-width: 1200px) {
   .section-rail {
+    right: 18px;
+  }
+
+  .section-rail-item {
+    width: 48px;
+  }
+
+  .section-rail-item.is-active .section-rail-line {
+    width: 32px;
+  }
+
+  .section-rail-item:hover .section-rail-line {
+    width: 48px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section-rail {
+    right: 10px;
+    gap: 0;
+  }
+
+  .section-rail-item {
+    width: 32px;
+    height: 30px;
+  }
+
+  .section-rail-label {
     display: none;
+  }
+
+  .section-rail-line {
+    width: 10px;
+  }
+
+  .section-rail-item.is-active .section-rail-line {
+    width: 24px;
+  }
+
+  .section-rail-item:hover .section-rail-line {
+    width: 32px;
+  }
+
+  .section-rail-number {
+    padding: 0 3px;
+    font-size: 0.5rem;
   }
 }
 
@@ -635,31 +676,6 @@ html.dark .fallback-2d .capsule-opened {
   height: 100%;
 }
 
-@media (max-width: 1100px) {
-  .topBar {
-    gap: 16px;
-  }
-  .navMenu {
-    gap: 18px;
-  }
-  .navMenu li {
-    font-size: 0.75rem;
-    letter-spacing: 1.2px;
-  }
-}
-
-@media (max-width: 900px) {
-  .topbar-brand {
-    display: none;
-  }
-  .topBar {
-    grid-template-columns: 1fr auto;
-  }
-  .topbar-nav {
-    justify-self: stretch;
-  }
-}
-
 /* Ensure nice inner-scroll for cards on mobile/tablet fallback mode */
 @media (max-width: 768px) {
   .fallback-2d .capsule-opened {
@@ -675,30 +691,9 @@ html.dark .fallback-2d .capsule-opened {
   }
   .topBar {
     padding: 15px 4% !important;
-    grid-template-columns: 1fr auto !important;
-    gap: 12px !important;
-  }
-  .topbar-brand {
-    display: none !important;
-  }
-  .topbar-nav {
-    justify-self: stretch !important;
-    min-width: 0 !important;
   }
   .topbar-controls {
     gap: 10px !important;
-  }
-  .navMenu {
-    gap: 12px !important;
-    overflow-x: auto !important;
-    max-width: 100% !important;
-    padding-bottom: 4px !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-  .navMenu li {
-    font-size: 0.72rem !important;
-    letter-spacing: 1px !important;
-    white-space: nowrap !important;
   }
 }
 

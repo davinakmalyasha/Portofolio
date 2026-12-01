@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title desc">
+  <title id="title">Faby Cion landing-page architecture</title>
+  <desc id="desc">A fully static Next.js App Router page renders typed content modules into nine sections. Small client islands handle navigation, scroll spy, gallery filtering and lightbox, FAQ accordion and reduced-motion reveals. Vercel serves static HTML with CSP and cache headers. SEO metadata, JSON-LD, Open Graph, sitemap and robots are generated from the same content. WhatsApp, Instagram and email are external conversion links; there is no CMS, backend, booking engine or database.</desc>
+  <rect width="1400" height="900" fill="#f7f3eb" />
+  <g stroke="#1b1a18" stroke-opacity="0.05" stroke-width="1">
+    <path d="M40 0V900M80 0V900M120 0V900M160 0V900M200 0V900M240 0V900M280 0V900M320 0V900M360 0V900M400 0V900M440 0V900M480 0V900M520 0V900M560 0V900M600 0V900M640 0V900M680 0V900M720 0V900M760 0V900M800 0V900M840 0V900M880 0V900M920 0V900M960 0V900M1000 0V900M1040 0V900M1080 0V900M1120 0V900M1160 0V900M1200 0V900M1240 0V900M1280 0V900M1320 0V900M1360 0V900" />
+    <path d="M0 40H1400M0 80H1400M0 120H1400M0 160H1400M0 200H1400M0 240H1400M0 280H1400M0 320H1400M0 360H1400M0 400H1400M0 440H1400M0 480H1400M0 520H1400M0 560H1400M0 600H1400M0 640H1400M0 680H1400M0 720H1400M0 760H1400M0 800H1400M0 840H1400M0 880H1400" />
+  </g>
+
+  <text x="40" y="48" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#1b1a18">ARCHITECTURE / STATIC ONE-PAGE</text>
+  <text x="40" y="118" font-family="Georgia, serif" font-size="50" font-weight="700" letter-spacing="-1.2" fill="#1b1a18">No CMS. No booking backend. One content layer.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="0.5" fill="#5f5d58">Typed content modules drive the page, JSON-LD and metadata. Client islands add only the interaction the page needs.</text>
+
+  <!-- browser -->
+  <rect x="40" y="220" width="250" height="250" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.6" />
+  <text x="58" y="248" font-family="Georgia, serif" font-size="24" font-weight="700" fill="#1b1a18">VISITOR</text>
+  <text x="58" y="270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">MOBILE-FIRST LANDING</text>
+  <text x="58" y="304" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">hero / about / rate card</text>
+  <text x="58" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">filterable 12-look gallery</text>
+  <text x="58" y="344" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">booking process / FAQ</text>
+  <text x="58" y="364" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">WhatsApp / Instagram / email</text>
+  <text x="58" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no account / no cart / no form DB</text>
+  <text x="58" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1b1a18">conversion = WhatsApp deep link</text>
+  <text x="58" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">pre-filled message + client number</text>
+
+  <!-- next static -->
+  <line x1="290" y1="345" x2="326" y2="345" stroke="#1b1a18" stroke-width="1.5" />
+  <path d="M326 345l-10-5v10z" fill="#1b1a18" />
+  <rect x="330" y="200" width="330" height="290" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.68" />
+  <text x="350" y="228" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#1b1a18">NEXT.JS 16 STATIC</text>
+  <text x="350" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">APP ROUTER / SERVER COMPONENTS</text>
+  <text x="350" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">page.tsx composes 9 sections</text>
+  <text x="350" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">header / mobile nav / footer</text>
+  <text x="350" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">motion reveals respect reduced motion</text>
+  <text x="350" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">next/image + explicit dimensions</text>
+  <text x="350" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1b1a18">prerendered to static HTML</text>
+  <text x="350" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no API route / no database</text>
+  <text x="350" y="422" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">F = geometric favicon + icons</text>
+  <text x="350" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Playfair Display / Plus Jakarta Sans</text>
+  <text x="350" y="462" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">ivory / charcoal / champagne / gold</text>
+
+  <!-- content -->
+  <line x1="660" y1="345" x2="696" y2="345" stroke="#1b1a18" stroke-width="1.5" />
+  <path d="M696 345l-10-5v10z" fill="#1b1a18" />
+  <rect x="700" y="180" width="300" height="330" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.65" />
+  <text x="720" y="208" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#1b1a18">TYPED CONTENT</text>
+  <text x="720" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1" fill="#5f5d58">src/content/*.ts</text>
+  <text x="720" y="262" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">site / brand / contact / socials</text>
+  <text x="720" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">6 services + rate card</text>
+  <text x="720" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">12 gallery looks + 4 filters</text>
+  <text x="720" y="322" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">5 booking steps + 8 FAQs</text>
+  <text x="720" y="342" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">stats + testimonials self-hide empty</text>
+  <text x="720" y="374" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#1b1a18">edit copy without touching JSX</text>
+  <text x="720" y="394" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">typed with satisfies + strict TS</text>
+  <text x="720" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">JSON-LD generated from same arrays</text>
+  <text x="720" y="444" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">BeautySalon / Person / OfferCatalog</text>
+  <text x="720" y="464" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">FAQPage / ImageGallery</text>
+  <text x="720" y="490" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no client-editable CMS</text>
+
+  <!-- client islands -->
+  <rect x="1040" y="180" width="320" height="160" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.6" />
+  <text x="1060" y="208" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#1b1a18">CLIENT ISLANDS</text>
+  <text x="1060" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">scroll spy + sticky header</text>
+  <text x="1060" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">mobile nav + body lock/focus</text>
+  <text x="1060" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">gallery filter + keyboard lightbox</text>
+  <text x="1060" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">FAQ accordion + reveal</text>
+  <text x="1060" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Esc / ← / →, focus return, reduced motion</text>
+
+  <!-- delivery -->
+  <rect x="1040" y="370" width="320" height="140" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.6" />
+  <text x="1060" y="398" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#1b1a18">VERCEL DELIVERY</text>
+  <text x="1060" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">static HTML + fingerprint assets</text>
+  <text x="1060" y="444" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">/ edge: 1h + 1d SWR</text>
+  <text x="1060" y="464" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">images: 1d + 7d SWR</text>
+  <text x="1060" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">CSP + frame/referrer/permissions</text>
+  <text x="1060" y="504" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">CSP allows inline bootstrap + styles</text>
+
+  <!-- external -->
+  <text x="40" y="548" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">CONVERSION EDGES</text>
+  <rect x="40" y="565" width="310" height="110" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.5" />
+  <text x="58" y="592" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#1b1a18">WHATSAPP</text>
+  <text x="58" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">wa.me/6285217787182</text>
+  <text x="58" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">pre-filled booking message</text>
+  <text x="58" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">platform handles the conversation</text>
+
+  <rect x="370" y="565" width="310" height="110" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.5" />
+  <text x="388" y="592" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#1b1a18">INSTAGRAM / EMAIL</text>
+  <text x="388" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">@fabycions</text>
+  <text x="388" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Fabycion@gmail.com</text>
+  <text x="388" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">no live feed / no mail form</text>
+
+  <rect x="700" y="565" width="660" height="110" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.5" />
+  <text x="718" y="592" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#1b1a18">SEO SURFACE</text>
+  <text x="718" y="616" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">canonical metadata · Open Graph · Twitter card · generated 1200×630 image</text>
+  <text x="718" y="636" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">sitemap · robots · manifest · one H1 · descriptive gallery alt text</text>
+  <text x="718" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">local-intent copy for Jakarta · FAQ and prices stay in structured data</text>
+
+  <!-- boundaries -->
+  <text x="40" y="726" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="2" fill="#5f5d58">CURRENT BOUNDARIES</text>
+  <rect x="40" y="742" width="1320" height="100" fill="#ffffff" stroke="#1b1a18" stroke-opacity="0.5" />
+  <text x="58" y="770" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">No CMS, live Instagram feed, booking/payment backend, analytics or tests. Stats and testimonials are intentionally empty until the client confirms real numbers and reviews.</text>
+  <text x="58" y="794" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">The rate card, service one-liners and formal-01/02 photos still need client sign-off/replacement. Wisuda and commercial gallery photos were not supplied.</text>
+  <text x="58" y="818" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">The CSP allows inline script/style to preserve the static prerender; the clean nonce alternative would force dynamic rendering for a one-page marketing site.</text>
+<text x="58" y="836" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Live: muafabycion.vercel.app · v0.1.0 · 5 commits · CI lint + typecheck + build</text>
+</svg>
