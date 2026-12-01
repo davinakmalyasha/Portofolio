@@ -838,1817 +838,11 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    id: 1,
-    title: "4Ceria — Construction Ecosystem",
-    category: "Construction & Proptech",
-    year: "2026",
-    num: "02",
-    status: "Deployed",
-    description:
-      "Construction coordination and property marketplace: seven roles bid, contracts gate milestones, every rupiah moves through a PostgreSQL escrow ledger.",
-    tagline:
-      "A Laravel marketplace became a contract-bound construction platform — then a contract-first rewrite put the API, the money and the agent on Go and PostgreSQL.",
-    techStack: [
-      "Golang",
-      "Next.js 16",
-      "React 19",
-      "TypeScript 7",
-      "PostgreSQL 17",
-      "pgx v5",
-      "Google ADK v2",
-      "DeepSeek",
-      "MCP",
-      "SSE",
-      "Tailwind CSS 4",
-      "PWA",
-      "Docker",
-      "GitHub Actions"
-    ],
-    images: [
-      "/imgOrIcon/projects/4ceria/4ceria-cover.svg",
-      "/imgOrIcon/projects/4ceria/4ceria-dashboard.png",
-      "/imgOrIcon/projects/4ceria/4ceria-project.png",
-      "/imgOrIcon/projects/4ceria/4ceria-marketplace.png",
-      "/imgOrIcon/projects/4ceria/4ceria-houses.png",
-      "/imgOrIcon/projects/4ceria/4ceria-admin.png",
-      "/imgOrIcon/projects/4ceria/4ceria-architecture.svg"
-    ],
-    imageCaptions: [
-      "The 4Ceria mark. Two application runtimes, one route contract and a PostgreSQL ledger behind every project.",
-      "The owner dashboard: active projects, open tenders, proposals and hire records in one view.",
-      "A project workspace: brief, proposals, budget, process, interviews, payments, files and the escrow summary.",
-      "The materials marketplace: supplier catalogue, quotes and orders. Delivery continues into the courier Job Radar.",
-      "The property marketplace: listings, rooms, questions and favourites share the same identity and storage rules.",
-      "The admin console: platform counts, the role breakdown and the account directory used for verification and moderation.",
-      "Seven roles, one escrow boundary. Next.js is the browser origin; Go owns the API; PostgreSQL owns identity, money and AI memory."
-    ],
-    galleryTitle: "Inside the workspace",
-    galleryDescription: "The product surface, the money boundary, and the system that connects them.",
-    linkGithub: "https://github.com/davinakmalyasha/4Ceria-4C-",
-    linkDemo: "https://4construction.vercel.app/",
-    demoLabel: "Vercel demo",
-    role: "Creator & Fullstack Engineer",
-    timeline: "Mar 2024 — Nov 2026",
-    overview:
-      "4Ceria is a construction-coordination and property marketplace in one workspace. An owner publishes a project, seven separately licensed roles — architect, contractor, MEP, structural, interior, notary and project manager — bid, negotiate their own contract and sign a milestone schedule. Materials move through suppliers and couriers, and every payment is recorded in a PostgreSQL escrow ledger. It is a contract-bound system, not a listing site.",
-    context: [
-      "4Ceria is a construction-coordination and property marketplace in one workspace. An owner publishes a project, seven separately licensed roles — architect, contractor, MEP, structural, interior, notary and project manager — bid, negotiate their own contract and sign a milestone schedule. Materials move through suppliers and couriers, and every payment is recorded in a PostgreSQL escrow ledger. It is a contract-bound system, not a listing site.",
-      "The project began in March 2024 as a plain HTML/CSS/JavaScript buy-and-sell site on a Laravel backend. It was formalized as a repository in February 2025: a Laravel/Blade house marketplace, 189 files and 31,386 lines in the first commit, with listings, rooms, photos, roles, authentication and a MySQL schema. It grew into 4C 2.0, then into a full construction platform: a seven-role tender, interviews, contracts, termins, daily logs, snags, change orders, disputes, handover and a supplier/courier marketplace. By August 2026 it was a Laravel 13 + MySQL + React 19 SPA. The route manifest exported in October captured 296 API routes.",
-      "A September 2026 audit changed the direction. The review found migration drift, money columns that disagreed, authorization bypasses and a client that could not test itself. I fixed the defects, moved money onto an exact integer value object, added SQL behaviour suites, and then rewrote the backend in Go and the frontend in Next.js 16. The Laravel route manifest and screenshots became the oracle: 296 route contracts and visual baselines were captured before the new system replaced the old one.",
-      "The current build is Go 1.27 + Next.js 16 + PostgreSQL 17. The route manifest declares 325 endpoints, PostgreSQL holds 94 tables across 32 forward-only migrations, and Ceria AI runs on Google ADK v2 with DeepSeek, 12 read-only tools, six embedded skills, two specialist agents, per-user memory and a read-only MCP boundary. The repository describes itself as a portfolio reference, not a hosted service; the public Vercel link is the pre-rewrite Vite SPA, while the Go + Next.js build runs from source."
-    ],
-    scope: [
-      "Domain: seven licensed roles, a per-role bidding board, interviews, negotiation, contracts, termins, milestones, change orders, daily logs, documents, snags, disputes, handover and warranty.",
-      "Money: integer minor units, project ceiling, available balance, retention, platform fee, refunds and reversals in one append-only ledger, with an open-dispute freeze.",
-      "Marketplace and logistics: supplier storefronts, catalogue, quotes, orders, payment proof, delivery jobs, courier status and reviews.",
-      "Platform: Go gateway, 325-route manifest, opaque token auth, role and project-party authorization, HMAC/S3 storage, notifications, web push, PWA shell and scheduler.",
-      "AI: ADK v2 assistant, 12 caller-scoped read-only tools, six skills, two specialists, PostgreSQL memory and a read-only MCP server.",
-      "Delivery: from-scratch PostgreSQL CI, SQL behaviour suites, Go and web tests, coverage ratchets, Docker image and rewritten documentation."
-    ],
-    constraints: [
-      "Solo build: product, schema, Go API, Next.js app, migration, tests, CI and documentation.",
-      "Seven roles with different bid shapes, fee models and phase permissions; authorization is per project and per role, not per page.",
-      "Money cannot be recomputed from a balance; every movement needs an audit row, an idempotency key and a freeze check.",
-      "The rewrite had to preserve 296 captured route contracts and the existing UI without a big-bang cutover.",
-      "PostgreSQL is the only database: identity, tokens, ledger, AI memory, outbox, rate limits and push subscriptions.",
-      "The assistant is read-only by design; money, bids, contracts and disputes stay in the normal API behind FreezeGate."
-    ],
-    challenges: [
-      "Coordinating seven separately licensed roles on one project without letting one role act for another.",
-      "Making every payment conditional: a milestone unlocks it, a dispute freezes it, retention withholds part of it, and handover closes it.",
-      "Replacing a WhatsApp-and-notebook workflow with a shared record that survives negotiation, change orders and termination.",
-      "Rewriting a working Laravel/MySQL app without losing route behaviour, UI state or money history.",
-      "Giving an LLM useful project context without giving it the ability to move money or sign a contract.",
-      "Keeping list endpoints fast when a page fans out across profiles, bids, ledger rows, reviews and delivery jobs."
-    ],
-    solutions: [
-      "Role-specific profile tables, one bidding board per role, project-party authorization and a state machine for bids and contracts.",
-      "An append-only escrow ledger with a ceiling, available balance, retention and platform-fee rows; FreezeGate checks an open dispute before every disbursement.",
-      "One project workspace covering brief, proposals, interviews, contract, termins, milestones, documents, daily logs, snags, change orders, disputes and handover.",
-      "Captured 296 Laravel route contracts and visual baselines, ported domain services to Go, loaded PostgreSQL through an ETL, then retired 275,494 lines of Laravel/Vite after parity.",
-      "A read-only tool catalog scoped to the caller, prompt-injection screening, output redaction, quotas and a separate MCP boundary; writes stay on the normal API.",
-      "Batched list loaders, one-query aggregates, a 100k-row index audit, JSON v2, gzip and per-response deadlines."
-    ],
-    highlights: [
-      { label: "Commits", value: "466", note: "Feb 2025 → Nov 2026" },
-      { label: "API routes", value: "325", note: "296 captured at cutover" },
-      { label: "PostgreSQL tables", value: "94", note: "32 forward migrations" },
-      { label: "Tests", value: "889", note: "792 Go + 97 web" }
-    ],
-    architecture: {
-      summary:
-        "4Ceria is two application runtimes and one contract. The browser talks only to Next.js 16, which renders server components, runs server actions and proxies /api/* and /storage/* with a server-held bearer token. The Go 1.27 gateway owns every API route declared in routing/routes.yaml: auth, gates, handlers, escrow, storage, SSE and the scheduler. PostgreSQL 17 is the only database — identity, tokens, the project graph, the ledger, AI memory, mail outbox and rate limits. Uploaded bytes live on local disk or S3. There is no PHP, MySQL, Redis or ORM in the runtime.",
-      diagram: "/imgOrIcon/projects/4ceria/4ceria-architecture.svg",
-      components: [
-        {
-          name: "Next.js 16 PWA",
-          tech: "web/ · App Router · React 19 · TypeScript 7",
-          role: "The only browser origin. Server components, server actions, the /api and /storage proxies, the installable PWA shell, push prompts and the 401 redirect flow."
-        },
-        {
-          name: "Go gateway",
-          tech: "cmd/gateway · internal/httpapi · routing/routes.yaml",
-          role: "Net/http server, manifest router, auth and admin gates, freeze gate, throttles, JSON wire, gzip, SSE, storage and request IDs. One static binary."
-        },
-        {
-          name: "Domain and escrow",
-          tech: "internal/domain/money · escrow · authz · terminplan",
-          role: "Exact integer money, ceiling/available arithmetic, retention, platform fee, idempotent ledger movements, the dispute freeze gate and project-party authorization."
-        },
-        {
-          name: "PostgreSQL",
-          tech: "db/postgres · 32 migrations · 94 tables",
-          role: "The only database. Identity and token hashes, the project graph, append-only ledger, AI memory with FTS, mail outbox, rate limits and push subscriptions."
-        },
-        {
-          name: "Ceria AI",
-          tech: "internal/ai · cmd/ceria-mcp · Google ADK v2 · DeepSeek",
-          role: "A read-only assistant over the caller's data: 12 tools, six embedded skills, two specialist agents, persistent memory, SSE streaming and an MCP boundary."
-        },
-        {
-          name: "Scheduler and delivery",
-          tech: "internal/httpapi/scheduler.go · Dockerfile · GitHub Actions",
-          role: "Retention, auto-complete, snag escalation, prune, mail and push under PostgreSQL advisory locks; a from-scratch database CI job and a standalone Next build."
-        }
-      ],
-      flow: [
-        "The browser requests a page from the Next.js origin. Server components call sessionToken() and apiFetch(); neither runs in the browser.",
-        "apiFetch() sends Authorization: Bearer <token> to API_ORIGIN with cache: no-store. The token is read from the httpOnly 4ceria_session cookie.",
-        "Next proxies /api/* and /storage/* so the browser stays same-origin and never learns the API host.",
-        "The Go router resolves the method and URI in routing/routes.yaml and applies the route's chain: auth, admin, freeze, route throttle and coarse API throttle.",
-        "The handler uses pgx. A money write goes through internal/domain/escrow; the service checks the freeze gate, the ceiling and the idempotency key before one ledger row is written.",
-        "Responses are encoded by internal/jsonwire on encoding/json/v2, set no-store, and pass through one gzip middleware. Public GETs opt into a weak ETag.",
-        "For AI, POST /api/ai/chat/stream resolves the session and quota, replays the last 20 stored turns into a fresh ADK session, runs read-only tools, and streams tool, delta, replace and done events.",
-        "The transcript and memory sync after the stream, detached from the request. The scheduler runs retention, auto-complete, snag escalation, prune, mail and push under PostgreSQL advisory locks."
-      ],
-      boundaries: [
-        "The browser never holds the API bearer token; only the Next server does.",
-        "The route manifest is the contract. A manifest route without a handler answers 501 and fails the contract test.",
-        "Money arithmetic lives only in internal/domain/money and internal/domain/escrow; handlers never do ad-hoc SQL arithmetic.",
-        "Every disbursement checks FreezeGate; a refund is the only exception because it is the arbitration outcome.",
-        "AI tools are read-only and caller-scoped. They cannot move money, bid, sign, terminate or file a dispute.",
-        "PostgreSQL is the only database. Uploaded bytes live on local disk or S3; there is no Redis, MySQL or second database.",
-        "The service worker never caches /api/*, authenticated HTML or /storage/*."
-      ],
-      recovery: [
-        "A 401 during a server render redirects to /auth/expire, clears the cookie and sends the visitor to /login; no stale-cookie loop.",
-        "A duplicate ledger movement is an idempotent success: the partial unique index returns the existing row instead of writing a second one.",
-        "An open dispute freezes every disbursement before the write; a refund stays available because it resolves the dispute.",
-        "If the model key is absent, the JSON turn returns 503 and the SSE stream returns a one-chunk notice; history and memory still work.",
-        "If the scheduler overlaps, the advisory lock elects one winner on one connection and every sweep logs counts and duration.",
-        "Expired tokens are rejected on every request; reset tokens are hashed and expire in 60 minutes; private storage links expire in 15 minutes."
-      ]
-    },
-    decisions: [
-      {
-        title: "Rewrite behind an oracle",
-        context:
-          "The Laravel app already had 296 routes and behaviour worth preserving. A big-bang replacement would have changed the API and the UI at the same time.",
-        options: ["Big-bang rewrite", "Keep patching Laravel", "Capture contracts, then port"],
-        chosen:
-          "Export the route manifest, capture 296 response contracts and visual baselines, build Go and Next beside the old app, and cut over only after parity.",
-        why:
-          "The old system became the specification. Every port had a diffable target, and the rewrite became measurable instead of aspirational.",
-        tradeoff:
-          "Two runtimes and a visual harness during the migration, plus the discipline of keeping the contract capture honest."
-      },
-      {
-        title: "Make PostgreSQL the only database",
-        context:
-          "The old stack used MySQL, Redis and a separate identity path. Every additional store is another place where a transaction can disagree with the ledger.",
-        options: ["Keep MySQL + Redis", "Add a new database", "Move everything into PostgreSQL"],
-        chosen:
-          "PostgreSQL for identity, tokens, projects, the ledger, AI memory, outbox, rate limits and push subscriptions.",
-        why:
-          "One transactional boundary and one backup. The ledger, the project row and the audit row can commit together.",
-        tradeoff:
-          "PostgreSQL carries more load, and features that were a Redis primitive become a table, an index and a sweep."
-      },
-      {
-        title: "Put money in a ledger, not a balance",
-        context:
-          "The audit found 37 migrations that claimed a change and did nothing, plus 63 money columns with inconsistent precision. A balance column cannot explain itself.",
-        options: ["Keep balance columns", "Add a second ledger", "One append-only movement ledger"],
-        chosen:
-          "An append-only project_budget_transactions ledger with a ceiling, available balance, retention, platform fee, refunds and voided duplicates.",
-        why:
-          "Every figure can be recomputed and reconciled. The partial unique index makes a duplicate payment idempotent instead of a second row.",
-        tradeoff:
-          "More rows and joins, and every money path has to know the movement type and reference."
-      },
-      {
-        title: "Freeze money inside the escrow service",
-        context:
-          "A dispute must stop payments, but a handler can forget a check. The rule has to live where the money moves.",
-        options: ["UI-only warning", "Per-handler checks", "A required FreezeGate"],
-        chosen:
-          "The escrow service requires a FreezeGate for every disbursement and fails closed when no gate is wired. Refunds are the explicit exception.",
-        why:
-          "A new payment path cannot quietly skip the freeze. The protection is part of the domain API, not a convention.",
-        tradeoff:
-          "The escrow package depends on a gate interface, and tests must provide one to exercise the money path."
-      },
-      {
-        title: "Keep the assistant read-only",
-        context:
-          "An LLM with write access to money, bids or contracts would create a second authorization path and a new audit problem.",
-        options: ["Full write tools", "Human-approved write tools", "Read-only tools only"],
-        chosen:
-          "Twelve read-only tools, caller-scoped queries, prompt-injection screening and a read-only MCP endpoint. Writes stay in the normal API behind FreezeGate.",
-        why:
-          "The assistant can explain, search, estimate and audit without becoming a payment actor. The existing authorization and audit rules remain the only write path.",
-        tradeoff:
-          "The assistant cannot complete a transaction for the user; it guides them to the form that can."
-      },
-      {
-        title: "Make Next.js the only browser origin",
-        context:
-          "A browser-held bearer token is exposed to JavaScript, extensions and any XSS. The API also needs a stable server-side origin.",
-        options: ["Browser calls Go directly", "Put the token in localStorage", "Proxy through Next"],
-        chosen:
-          "The browser sees only Next. An httpOnly cookie holds the opaque token; server components, actions and two proxy handlers attach it to Go requests.",
-        why:
-          "The API host and token stay server-side. The browser remains same-origin, and a 401 can clear the cookie before redirecting.",
-        tradeoff:
-          "Next is an extra network hop, and every new proxy route has to preserve the session and no-store semantics."
-      }
-    ],
-    roadmap: [
-      {
-        date: "26 FEB 2025",
-        phase: "Phase 00 · Origin",
-        title: "A Laravel house marketplace",
-        summary:
-          "The first commit is already a working Laravel house marketplace: 189 files, 31,386 insertions, Blade views, auth, roles, listing photos and a MySQL schema. The construction domain does not exist yet.",
-        actions: [
-          "013708a first commit: Laravel + Blade + MySQL",
-          "Listings, rooms, photos, profiles and admin",
-          "4c-builduy.sql carries the first schema"
-        ],
-        decision: "Start from the property marketplace; construction coordination comes later.",
-        evidence: [
-          {
-            label: "First commit",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/013708a"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "17 MAR 2025",
-        phase: "Phase 01 · 4C 2.0",
-        title: "Architects, roles and the professional side",
-        summary:
-          "The second commit adds architect profiles and the first professional surface. The app is now a marketplace with licensed roles, not only listings.",
-        actions: [
-          "0d2b388 60% 4C 2.0",
-          "Architect model, controller and profile",
-          "Admin and authentication updates"
-        ],
-        decision: "The professional side is the bridge from listings to projects.",
-        evidence: [
-          {
-            label: "4C 2.0",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/0d2b388"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "21 JAN 2026",
-        phase: "Phase 02 · Laravel base",
-        title: "Final Web: the monolith that becomes the oracle",
-        summary:
-          "Final Web consolidates the Laravel monolith: admin, architect and contractor dashboards, bids, projects, ratings and profiles. This is the base the 2026 construction build starts from.",
-        actions: [
-          "5905be9 Final Web",
-          "Admin, bids, projects and ratings",
-          "Blade + Laravel monolith"
-        ],
-        decision: "Keep the working Laravel product as the specification.",
-        evidence: [
-          {
-            label: "Final Web",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5905be9"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "31 MAR–2 APR 2026",
-        phase: "Phase 03 · Product UI",
-        title: "Dashboard, verification and the marketplace frontend",
-        summary:
-          "A premium dashboard, property comparison, notification center, professional verification and a redesigned landing/login flow land in four days. The UI becomes a product surface, not a set of CRUD screens.",
-        actions: [
-          "3bd634a Explore Houses comparison and stats",
-          "c930c3c projects dashboard redesign",
-          "0898303 Kanban, milestones, Q&A, vault, audit trail",
-          "e06da27 marketplace frontend and notification center",
-          "dfb7bbe professional verification; e81c30e landing/login redesign"
-        ],
-        decision: "Put the owner's decisions and the professional's evidence on the same screen.",
-        evidence: [
-          {
-            label: "Dashboard upgrade",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/0898303"
-          },
-          {
-            label: "Marketplace frontend",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/e06da27"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "3–6 APR 2026",
-        phase: "Phase 04 · Supply chain",
-        title: "Chat, maps, suppliers and couriers",
-        summary:
-          "In-app chat, interactive maps, supplier profiles, material inventory, quotes, orders, reviews and the first delivery-job tracker turn the marketplace into a supply chain.",
-        actions: [
-          "9ce0412 in-app chat",
-          "ed40553 interactive maps",
-          "cded2f7 supplier and profile foundation",
-          "727c9bd inventory; 69f1c8a orders and reviews",
-          "1dbe8f3 delivery jobs and courier tracking"
-        ],
-        decision: "The marketplace needs its own supply chain, not a link to one.",
-        evidence: [
-          {
-            label: "Material orders",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/69f1c8a"
-          },
-          {
-            label: "Delivery jobs",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1dbe8f3"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "8–30 APR 2026",
-        phase: "Phase 05 · Project domain",
-        title: "The seven-role project workspace",
-        summary:
-          "Core infrastructure, project controllers, migrations, notary and interior roles and the Commit 53–64/100 slices add lifecycle, financial infrastructure, engineering and PM bidding. The project workspace becomes the centre of the product.",
-        actions: [
-          "24a7fe8 core infrastructure",
-          "1ac3ea2 project migrations and services",
-          "5eab909 auth and notary/interior roles",
-          "2698983 specialized profiles and bidding",
-          "db64630–3e364a4 Commit 53–64/100"
-        ],
-        decision: "Model the project as a state machine with one workspace per role.",
-        evidence: [
-          {
-            label: "Project infrastructure",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1ac3ea2"
-          },
-          {
-            label: "Financial infrastructure",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/db64630"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "13–20 MAY 2026",
-        phase: "Phase 06 · Contract",
-        title: "Negotiation, termins and phase workspaces",
-        summary:
-          "Commit 65–73/100 add reports, schedules, structured bidding, multi-party negotiation, team management and phase workspaces. The termin builder turns a contract into a payable schedule.",
-        actions: [
-          "d8d8785 reports, schedules and milestones",
-          "f45b365 structured bidding",
-          "e264efc multi-party negotiation engine",
-          "f057c80 team management and kickoff gates",
-          "26a57bb interactive termin builder"
-        ],
-        decision: "A contract is a schedule of payable stages, not a PDF.",
-        evidence: [
-          {
-            label: "Negotiation engine",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/e264efc"
-          },
-          {
-            label: "Termin builder",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/26a57bb"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "18–20 MAY 2026",
-        phase: "Phase 07 · Firms and BOM",
-        title: "Firms, BOM, subcontractors and interviews",
-        summary:
-          "Commit 74–83/100 add the firm hub, BOM folders, sub-contractor hierarchies, addenda, procurement quantities, handover sign-off, payment gateways and interview scheduling. The same week ships a new landing page and phase authorization locks.",
-        actions: [
-          "5cf2d74 firm hub and join requests",
-          "a5a64e0 BOM folders and material logs",
-          "59b6614 sub-contractor hierarchies",
-          "b7e6ee6 interviews, payment gateways, PM collaboration",
-          "5c54443 landing page; ee73ac4 phase lock"
-        ],
-        decision: "Specialists need a firm/roster model; the owner needs one accountable team.",
-        evidence: [
-          {
-            label: "Interviews and gateways",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/b7e6ee6"
-          },
-          {
-            label: "Landing redesign",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5c54443"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "23 MAY–1 JUL 2026",
-        phase: "Phase 08 · Exit paths",
-        title: "Termination, legal gates and v1.5.x",
-        summary:
-          "Mutual termination, soft-delete gates, sub-professional activation and PBG gates land; tags v1.5 and v1.5.03 mark the Laravel release line.",
-        actions: [
-          "4ec83d2 mutual termination and workspace freeze",
-          "9255706 soft delete and multi-gate safety",
-          "b41e144 sub-professional activation and PBG gate",
-          "Tag v1.5 at 0898fad",
-          "Tag v1.5.03 at 48eea05"
-        ],
-        decision: "A project needs a legal exit, not only a happy path.",
-        evidence: [
-          {
-            label: "Mutual termination",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/4ec83d2"
-          },
-          {
-            label: "v1.5.03 release",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.5.03"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "24–25 AUG 2026",
-        phase: "Phase 09 · Hardening",
-        title: "Security pass and v1.6.01",
-        summary:
-          "A 20-commit pass adds IDOR gates, payment-verify authorization, token expiry and reset revocation, admin self-registration blocks, state-machine guards and 20+ indexes. v1.6.01 is the last Laravel GitHub release.",
-        actions: [
-          "1cf63df project-domain IDOR/authz sweep",
-          "5ae4332 payment verify and markPaid idempotency",
-          "5245402 auth hardening",
-          "3ff98ea OPcache, queue worker and scheduler",
-          "Release v1.6.01"
-        ],
-        decision: "Fix the security boundary before changing the runtime.",
-        evidence: [
-          {
-            label: "v1.6.01 release",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.6.01"
-          },
-          {
-            label: "Payment integrity",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5ae4332"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "28 SEP–1 OCT 2026",
-        phase: "Phase 10 · Audit",
-        title: "The audit: money becomes exact",
-        summary:
-          "A full audit finds 37 migrations that claimed a change and did nothing, 63 money columns to normalize, 46 conditional hook calls and a set of authorization bypasses. Money moves to an integer value object; escrow arithmetic gets its own package; the test suite gets a real database harness.",
-        actions: [
-          "dedb661 37 migrations that did nothing",
-          "3d40a58 exact integer Money",
-          "8328f18 normalize 63 money columns",
-          "e5ab728 escrow arithmetic on Money",
-          "7bf92de remove 46 conditional hooks"
-        ],
-        decision: "Stop patching a balance; make the ledger the source of truth.",
-        evidence: [
-          {
-            label: "Integer money",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3d40a58"
-          },
-          {
-            label: "Migration audit",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/dedb661"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "1–2 OCT 2026",
-        phase: "Phase 11 · Ledger proof",
-        title: "Retention, fees and SQL behaviour suites",
-        summary:
-          "Retention is actually withheld and released; the platform fee is itemised beside a payment; a reconcile command checks the ledger; four SQL suites drive the real PostgreSQL functions; the SPA gets its first test runner.",
-        actions: [
-          "d2a5533 retention withheld and released",
-          "208e1a0 platform fee itemised",
-          "5b94221 retention writes a release row",
-          "5144e5e money:reconcile",
-          "76e34db client test runner; 8c08e59 screenshots"
-        ],
-        decision: "Test the database function, not a Go mirror of it.",
-        evidence: [
-          {
-            label: "Retention release",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5b94221"
-          },
-          {
-            label: "Ledger reconcile",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5144e5e"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "25–26 OCT 2026",
-        phase: "Phase 12 · Contract capture",
-        title: "Freeze the contract before the rewrite",
-        summary:
-          "The Laravel app is instrumented to export its route manifest and capture 296 response contracts and visual baselines. The Go domain, PostgreSQL baseline and Next.js port are built beside it; CI gets a parity gate.",
-        actions: [
-          "a71f88d route manifest and 296 captured contracts",
-          "08c2ec7 fix live defects B20–B32",
-          "0824494 Go services",
-          "97f38be PostgreSQL baseline and ETL",
-          "ab00f05 Next.js port and visual harness",
-          "900a61b CI matrix and toolchain pins"
-        ],
-        decision: "The old system is the oracle; parity is measured, not assumed.",
-        evidence: [
-          {
-            label: "Contract capture",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/a71f88d"
-          },
-          {
-            label: "Next.js port",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/ab00f05"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "2 NOV 2026",
-        phase: "Phase 13 · Cutover",
-        title: "The cutover: Go + Next.js 16",
-        summary:
-          "The rewrite lands in one 700-file commit (+102,836 / −72,544), then the Laravel/Vite oracle is retired in another 1,451-file commit (−275,494). The tag laravel-final marks the last Laravel tree.",
-        actions: [
-          "72bdfb2 complete Go + Next.js rewrite",
-          "3484869 retire the Laravel/Vite oracle",
-          "Tag laravel-final at 72bdfb2",
-          "Branch rewrite/week-1-2",
-          "700 files +102,836 / −72,544; 1,451 files removed after cutover"
-        ],
-        decision: "Delete the fallback after parity; do not run two products forever.",
-        evidence: [
-          {
-            label: "Rewrite commit",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/72bdfb2"
-          },
-          {
-            label: "Laravel retired",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3484869"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "4–5 NOV 2026",
-        phase: "Phase 14 · Native runtime",
-        title: "PostgreSQL-native runtime and Ceria AI",
-        summary:
-          "Identity moves fully into PostgreSQL; list endpoints get batched; the marketplace money path is hardened; then the ADK v2 + DeepSeek assistant lands with tools, memory and guards.",
-        actions: [
-          "3e5fa3c PostgreSQL-native runtime and batched lists",
-          "b709050 houses pagination and my-houses",
-          "5bdfc6e admin routes and gofmt",
-          "1793293 Ceria AI: ADK v2 + DeepSeek tools, memory, guards"
-        ],
-        decision: "One database, one identity system, one assistant boundary.",
-        evidence: [
-          {
-            label: "PostgreSQL runtime",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3e5fa3c"
-          },
-          {
-            label: "Ceria AI",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1793293"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "23–24 NOV 2026",
-        phase: "Phase 15 · Product and proof",
-        title: "PWA, ADK memory, MCP and the performance pass",
-        summary:
-          "The product becomes a portfolio-ready PWA with resilient UI, offline/update flow and push. Ceria AI gains long-term memory, six embedded skills, two specialists and a read-only MCP server. The JSON, query and index pass lands.",
-        actions: [
-          "c8dad89 PWA, bid/contract/payment flows, docs",
-          "38d759c ADK memory, skills, MCP, specialists",
-          "bef668c JSON v2, gzip, deadlines, query collapse",
-          "1f27a5c one-query limiter and per-turn profile cache",
-          "8970b5c self-hosted font and split bundles"
-        ],
-        decision: "The assistant is a product surface, but never a second write path.",
-        evidence: [
-          {
-            label: "ADK upgrade",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/38d759c"
-          },
-          {
-            label: "Performance pass",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/bef668c"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "25–26 NOV 2026",
-        phase: "Phase 16 · Verification",
-        title: "Product bugs, resilience and tests",
-        summary:
-          "Five test-surfaced product bugs, auth/money/notification fixes and a web test suite land. CI gets coverage ratchets and the database job builds PostgreSQL from scratch.",
-        actions: [
-          "11e5820 five product bugs",
-          "5bbb391 auth fail-closed limiter and 401 logout",
-          "a3574cc single-ledger marketplace payments",
-          "3b172e7 97 web tests",
-          "27c1964 coverage ratchets and database job"
-        ],
-        decision: "A green build must have executed a query and a browser test.",
-        evidence: [
-          {
-            label: "Five product bugs",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/11e5820"
-          },
-          {
-            label: "Web test suite",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3b172e7"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "27 NOV 2026",
-        phase: "Phase 17 · Ratchet",
-        title: "Coverage ratchet at 466 commits",
-        summary:
-          "The final commits raise httpapi coverage from 60.7% to 71.3% with a real database, then ratchet the CI bar to 70%. The repository ends at 466 commits with 792 Go tests, 97 web tests and four SQL behaviour suites.",
-        actions: [
-          "4aee0cb Round D: 63.4 → 69.1%",
-          "9801ef4 Round E: 69.1 → 71.3%",
-          "79f8731 ratchet httpapi bar 68 → 70",
-          "466 commits; 792 Go tests; 97 web tests"
-        ],
-        decision: "Make coverage a ratchet, not a badge.",
-        evidence: [
-          {
-            label: "Coverage round E",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/9801ef4"
-          },
-          {
-            label: "Ratchet",
-            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/79f8731"
-          }
-        ],
-        status: "done"
-      }
-    ],
-    optimizationTitle: "Proof of optimization",
-    optimizationDescription:
-      "Query counts, query plans and wire throughput from the rewrite; each table states its dataset.",
-    optimizationTables: [
-      {
-        title: "Query count · per request",
-        description:
-          "Same handlers, measured with pgx.QueryTracer and BatchTracer; a count+page SendBatch is measured as its two logical queries. The tests fail if a count regresses.",
-        columns: ["Path", "Before", "After", "Change"],
-        rows: [
-          {
-            label: "Admin projects list",
-            values: ["64", "9", "−86%"],
-            emphasis: true
-          },
-          {
-            label: "Admin users list",
-            values: ["59", "2", "−97%"]
-          },
-          {
-            label: "Owner project list (8 projects)",
-            values: ["28", "16", "−43%"]
-          },
-          {
-            label: "Conversations inbox (100 chats)",
-            values: ["~500", "5", "−99%"],
-            emphasis: true
-          },
-          {
-            label: "Public directory (24 rows)",
-            values: ["~98", "3–4", "−96%"]
-          },
-          {
-            label: "Material orders (25+ rows)",
-            values: ["7–8 per order", "10 total", "bounded"]
-          },
-          {
-            label: "AI turn setup",
-            values: ["5", "3", "−40%"]
-          },
-          {
-            label: "GET /api/ai/status",
-            values: ["4", "1", "−75%"]
-          }
-        ],
-        footnote:
-          "Counts are pinned by TestStatsHandlerIsOneQuery, TestProjectBudgetSummaryIsOneQuery, TestProjectsHandlerQueryCountIsRowInvariant and byte-equivalence tests for the batched loaders. The owner list stays flat at 17 queries for 40+ projects.",
-        emphasisLast: true
-      },
-      {
-        title: "Query plan · 100k houses / 50k projects / 50k users",
-        description:
-          "EXPLAIN (ANALYZE, BUFFERS) on a synthetic database, one warm request each, same host. The strict plan gate passes.",
-        columns: ["Query", "Before", "After", "Change"],
-        rows: [
-          {
-            label: "Houses price sort",
-            values: ["213.96 ms", "2.02 ms", "−99.1%"],
-            emphasis: true
-          },
-          {
-            label: "Admin houses",
-            values: ["116.11 ms", "2.55 ms", "−97.8%"]
-          },
-          {
-            label: "Admin users",
-            values: ["86.28 ms", "0.82 ms", "−99.0%"]
-          },
-          {
-            label: "Admin projects",
-            values: ["69.45 ms", "0.54 ms", "−99.2%"]
-          },
-          {
-            label: "Owner projects",
-            values: ["15.15 ms", "0.73 ms", "−95.2%"]
-          },
-          {
-            label: "Conversation unread counts",
-            values: ["51.72 ms", "1.18 ms", "−97.7%"]
-          },
-        ],
-        footnote:
-          "Plan execution times from perf.json on 100,006 houses / 50,008 projects / 50,019 users. Three indexes in 0030 and the list indexes in 0031; timings never gate CI, plans and query counts do.",
-        emphasisLast: true
-      },
-      {
-        title: "JSON wire and compression",
-        description:
-          "Go benchmarks at -count=5 on Go 1.27.3, Windows amd64, GOMAXPROCS=8, plus the live gzip measurement.",
-        columns: ["Metric", "Before", "After", "Change"],
-        rows: [
-          {
-            label: "MarshalList500",
-            values: ["12.9 ms / 40,457 allocs", "1.43 ms / 3 allocs", "~9× faster"],
-            emphasis: true
-          },
-          {
-            label: "MarshalMessage",
-            values: ["2.9 µs / 520 B / 14 allocs", "1.19 µs / 80 B / 3 allocs", "~2.5× faster"]
-          },
-          {
-            label: "DecodeReaderSmall",
-            values: ["15.4 µs / 4.16 kB", "9.4 µs / 1.80 kB", "~1.7×, −57% bytes"]
-          },
-          {
-            label: "Houses list gzip",
-            values: ["8,210 B", "2,344 B", "−71.5%"]
-          },
-        ],
-        footnote:
-          "JSON benchmarks are medians from the compatibility suite. The live gzip figure is GET /api/houses?per_page=12 on the seeded database.",
-        emphasisLast: true
-      }
-    ],
-    outcomes: [
-      {
-        title: "A complete construction domain",
-        detail:
-          "Seven licensed roles, 325 API routes and 94 tables cover brief, bids, interviews, contracts, termins, milestones, change orders, daily logs, snags, disputes, handover and warranty."
-      },
-      {
-        title: "Money that reconciles",
-        detail:
-          "Every rupiah is an integer minor unit in one append-only ledger with a ceiling, available balance, retention, platform fee, refunds and a FreezeGate. Four SQL suites — 1,308 lines — drive the real PostgreSQL functions."
-      },
-      {
-        title: "A rewrite with receipts",
-        detail:
-          "296 Laravel route contracts and visual baselines became the parity oracle. The cutover changed 700 files (+102,836 / −72,544); retiring the old tree changed 1,451 files and deleted 275,494 lines."
-      },
-      {
-        title: "Measured backend",
-        detail:
-          "Admin projects fell from 64 to 9 queries and 448 to 158 ms on 50k rows. The price-sort query fell from 213.96 to 2.02 ms. The live houses list compresses 71.5%, and the first-party bundle is 1,212.2 kB (384.6 kB gzip) against a 2,048 kB budget."
-      },
-      {
-        title: "An assistant with no write path",
-        detail:
-          "Ceria AI has 12 read-only tools, six skills, two specialists, per-user memory and a read-only MCP endpoint. Money, bids, contracts and disputes stay on the normal API behind FreezeGate."
-      },
-      {
-        title: "A build that executes",
-        detail:
-          "792 Go tests, 97 web tests, four SQL behaviour suites, a from-scratch PostgreSQL CI job, coverage bars of 70% for httpapi and 92% for ai, and a Docker API image."
-      }
-    ],
-    learnings: [
-      "A running product is the best specification. Capturing 296 route contracts and visual baselines turned the rewrite into parity work instead of a redesign.",
-      "Money is a schema problem. The audit found 37 migrations that did nothing and 63 money columns that needed normalizing before the arithmetic could be trusted.",
-      "Authorization is a property of the route and the resource. The IDOR sweep found bypasses that a role check on the page would never catch.",
-      "An assistant should not have a write path to money. Read-only tools plus the normal API keep FreezeGate, audit and retries in one place.",
-      "Query count is a product feature. Batching and indexes changed the tail latency more than a faster JSON encoder did.",
-      "A test suite that never touches PostgreSQL can be green and wrong. The from-scratch database job is the most valuable CI step."
-    ],
-    nextSteps: [
-      "Host the Go + Next.js build. The Vercel link is the pre-rewrite Vite SPA; the current stack runs from source.",
-      "Replace manual payment proof with a real gateway and e-signature integration.",
-      "Move uploads to S3 in production; the storage interface already supports it.",
-      "Add a larger dataset to the perf harness before adding more indexes.",
-      "Keep the route manifest, SQL suites and coverage ratchets as the contract for future changes."
-    ],
-    evidence: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-"
-      },
-      {
-        label: "Architecture reference",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/ARCHITECTURE.md"
-      },
-      {
-        label: "Money and escrow invariants",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/MONEY.md"
-      },
-      {
-        label: "Ceria AI and MCP",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/AI.md"
-      },
-      {
-        label: "Route manifest",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/routing/routes.yaml"
-      },
-      {
-        label: "First commit",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/013708a"
-      },
-      {
-        label: "Go + Next.js rewrite",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/72bdfb2"
-      },
-      {
-        label: "Laravel retirement",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3484869"
-      },
-      {
-        label: "Performance record",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/history/PERFORMANCE.md"
-      },
-      {
-        label: "v1.6.01 release",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.6.01"
-      },
-      {
-        label: "466-commit history",
-        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commits/main"
-      }
-    ]
-  },
-  {
-    id: 2,
-    title: "MindEase — Telehealth Platform",
-    category: "Health Tech",
-    year: "2026",
-    num: "03",
-    status: "Development",
-    description:
-      "Mental-health telehealth: booking, video, screening and a clinician risk queue where a disclosure becomes a named task. AI is labelled, scoped and never escalates.",
-    tagline:
-      "A mental-health telehealth platform where a worrying message becomes a named clinician's task — and the AI is never allowed to act on its own.",
-    techStack: [
-      "Golang",
-      "Next.js 16",
-      "React 19",
-      "TypeScript 5.9",
-      "MySQL 8.4",
-      "Redis 7",
-      "JWT",
-      "WebSockets",
-      "Google ADK v2",
-      "DeepSeek",
-      "LiveKit",
-      "Midtrans",
-      "TanStack Query",
-      "Docker",
-      "GitHub Actions",
-      "PWA"
-    ],
-    images: [
-      "/imgOrIcon/projects/mindease/mindease-cover.svg",
-      "/imgOrIcon/projects/mindease/mindease-triage.png",
-      "/imgOrIcon/projects/mindease/mindease-dashboard.png",
-      "/imgOrIcon/projects/mindease/mindease-directory.png",
-      "/imgOrIcon/projects/mindease/mindease-mood.png",
-      "/imgOrIcon/projects/mindease/mindease-safety-plan.png",
-      "/imgOrIcon/projects/mindease/mindease-assessments.png",
-      "/imgOrIcon/projects/mindease/mindease-architecture.svg"
-    ],
-    imageCaptions: [
-      "The MindEase mark. Three deployables and one safety loop.",
-      "The clinician risk queue: every row is a disclosure that reached a person. Acknowledge and resolve are separate acts.",
-      "The patient dashboard: mood, assessments, journal, care plan, safety plan and booked sessions in one place.",
-      "The clinician directory: stated availability, credentials and an AI match that suggests rather than books.",
-      "Mood tracker: 14 days of history, factor correlations and an explicit insufficient-data state.",
-      "Safety plan: written by the patient and their clinician, never generated. It stays their document.",
-      "PHQ-9 and GAD-7 screening: item 9 feeds the same risk queue as the SOS button and crisis wording in a message.",
-      "Three services, one safety loop. Next.js is the browser origin; Go owns the API and the socket; MySQL holds the record; Redis carries events."
-    ],
-    galleryTitle: "Inside the care loop",
-    galleryDescription: "The patient surface, the clinician worklist, and the system that connects them.",
-    linkGithub: "https://github.com/davinakmalyasha/MindEase",
-    linkDemo: "",
-    role: "Creator & Fullstack Engineer",
-    timeline: "Jan — Nov 2026",
-    overview:
-      "MindEase is a mental-health telehealth platform built around one safety property: a disclosure of self-harm must reach a named clinician, and the code says out loud when it cannot. Patients find a psychologist, book a video, voice or chat session, keep mood, journal and screening records, and write a care plan and a safety plan. Clinicians work a risk queue, read a pre-session briefing and keep a caseload. Admins verify profiles and audit actions.",
-    context: [
-      "MindEase is a mental-health telehealth platform built around one safety property: a disclosure of self-harm must reach a named clinician, and the code says out loud when it cannot. Patients find a psychologist, book a video, voice or chat session, keep mood, journal and screening records, and write a care plan and a safety plan. Clinicians work a risk queue, read a pre-session briefing and keep a caseload. Admins verify profiles and audit actions.",
-      "It began on 29 January 2026 as a Next.js + Express/Prisma project: a landing page, auth, doctor pages and a Node API. July 2026 turned it into a real platform: JWT role claims, CSRF, TOTP, audit logs, booking idempotency, IDOR checks, a Go realtime hub, and a Next.js client with TanStack Query, EN/ID internationalisation and dark mode. By August it was v0.2.0 with the full patient, clinician and admin surface.",
-      "September and October were the clinical and correctness pass. The risk queue became a worklist with acknowledge/resolve and an admin fallback; care plans became patient-owned and safety plans became a shared, never-generated document; screening trajectories, LiveKit rooms and AI provenance landed. A five-way review then found privacy, safety and honesty gaps, and the fixes shipped as v0.5.2. The API was ported from Express/Prisma to Go/chi in October: the Go cutover added 37 files and 21,465 lines; retiring server/ changed 235 files and removed 42,859 lines, with the same 148-route contract and the browser suite as the oracle.",
-      "The current build is three deployables: Next.js 16, a Go 1.27 API and a Go realtime hub, with MySQL 8.4 and Redis 7. It has 32 tables, 23 migrations, 148 routes and 250 tests (152 Go API, 52 client, 32 realtime, 14 Playwright). The support agent runs on Google ADK v2 with DeepSeek V4.1 Flash and four scoped tools. The repository is a portfolio build, not deployed; the payment path defaults to a simulator, and crisis triage is keyword matching, not a model. Those boundaries are stated in the product and the docs."
-    ],
-    scope: [
-      "Patient: directory and filters, real slots, booking/reschedule/cancel, video/voice/chat, mood and journal, PHQ-9/GAD-7, care plan, safety plan, packages, notifications and push.",
-      "Clinician: risk queue, pre-session briefing, copilot draft, caseload, schedule, analytics, reviews and replies, away mode and waitlist.",
-      "Admin: clinician verification, review moderation, user and audit views, CSV exports, broadcast and platform statistics.",
-      "Safety: four disclosure sources, one RiskAlert queue, acknowledge and resolve as separate acts, admin fallback, audit trail and anonymised retention.",
-      "Platform: three services, 148 routes, 32 tables, 23 forward migrations, UUIDv7 identifiers, purpose-scoped JWTs, CSRF, rate limits, Redis pub/sub, S3, push, in-process jobs and GDPR export/deletion.",
-      "Verification: four test suites, six CI jobs plus security workflows, ten static gates, five ADRs and a documented-numbers check."
-    ],
-    constraints: [
-      "Solo build: product, three services, schema, tests, CI, documentation and deployment design.",
-      "Clinical safety: the product does not diagnose, does not contact an emergency service, and never lets a model decide what happens next.",
-      "PHI and data residency: the model provider is a disclosed processor, and a third-party realtime broker was rejected for the same reason.",
-      "Three processes and a browser: sessions, rate limits, jobs and realtime fan-out have to stay correct when a second API replica exists.",
-      "Local development has to work on Windows without Docker or Make; the npm task runner is part of the product surface.",
-      "There are no deployment credentials: the repository is public and honest about not being a hosted service.",
-      "The AI provider can time out or fail; every surface needs a deterministic fallback that says it is a fallback.",
-      "The payment gateway is not configured; the simulator is local-only and refused in production unless explicitly opted into."
-    ],
-    challenges: [
-      "Making a disclosure reach a named human reliably, through every source and every failure path.",
-      "Keeping crisis safety deterministic when the model is unavailable, wrong or too slow.",
-      "Keeping four credentials and three processes consistent without turning the session chain into a bypass.",
-      "Rewriting Express/Prisma to Go without changing the 148-route contract or losing browser coverage.",
-      "Keeping the care plan patient-owned and the safety plan shared, without letting either become generated copy.",
-      "Proving performance and safety without a deployment, a real gateway or a large production dataset."
-    ],
-    solutions: [
-      "One RiskAlert queue for PHQ-9 item 9, the SOS button, crisis phrasing in messages and a sustained mood decline; acknowledge and resolve are separate, and unassigned alerts page admins.",
-      "AiResult provenance with a reason for every fallback; a circuit breaker at five failures and 60 seconds; regex crisis triage before the model, never a model decision.",
-      "Purpose-scoped access, refresh, 2FA and ws-ticket tokens; hashed refresh tokens; refresh rotation; a 30-second WebSocket ticket; room-scoped LiveKit tokens.",
-      "Ported the API to Go/chi behind the same HTTP contract: 37 files and 21,465 lines added, then server/ changed 235 files and removed 42,859 lines. The browser suite stayed green.",
-      "CarePlan is owned by the patient; SafetyPlan is one row written by the patient or their clinician together and never generated. A clinician can add a goal to the care plan but cannot rewrite it.",
-      "k6 load and pool experiments, Prometheus metrics, coverage reporting and a from-scratch Docker CI job; the numbers gate keeps the README honest."
-    ],
-    highlights: [
-      { label: "Commits", value: "471", note: "Jan → Nov 2026" },
-      { label: "API routes", value: "148", note: "32 tables / 23 migrations" },
-      { label: "Tests", value: "250", note: "152 Go API + 52 client + 32 realtime + 14 e2e" },
-      { label: "Throughput", value: "1,024", note: "req/s at p95 89 ms" }
-    ],
-    architecture: {
-      summary:
-        "MindEase is three deployables and one safety loop. Next.js 16 is the browser origin: proxy.ts verifies the access JWT for dashboard routes, TanStack Query owns the data layer and one WebSocket carries live events. The Go 1.27 API owns the 148-route HTTP surface, MySQL, Redis, the jobs and every AI surface; a separate Go realtime hub holds WebSockets and fans out Redis pub/sub. MySQL is the record; Redis is transport, cache and shared rate limits. Every authorization check lives in a service, the WebSocket is authenticated before upgrade, and the model is a dependency with typed provenance and deterministic fallbacks.",
-      diagram: "/imgOrIcon/projects/mindease/mindease-architecture.svg",
-      components: [
-        {
-          name: "Next.js 16 client",
-          tech: "client/ · App Router · React 19 · TanStack Query · next-intl",
-          role: "The browser origin. Server-rendered shell, client dashboards, proxy.ts role gate, one shared WebSocket, PWA install/offline/push, EN/ID and dark mode."
-        },
-        {
-          name: "Go API",
-          tech: "server-go/ · chi · database/sql · 148 routes",
-          role: "REST surface, auth, CSRF, rate limits, services, jobs, OpenAPI, metrics and the AI surfaces. Controllers carry the HTTP shape; services carry every authorization check."
-        },
-        {
-          name: "Go realtime hub",
-          tech: "server-realtime/ · gorilla/websocket · Redis pub/sub",
-          role: "Authenticates the socket before upgrade, verifies the token purpose, holds per-user and total caps, and fans out events from Redis. Drop counters separate critical from cosmetic events."
-        },
-        {
-          name: "MySQL 8.4",
-          tech: "server-go/migrations · 32 tables · 23 forward migrations",
-          role: "The record: UUIDv7 keys, users and clinicians, appointments, risk alerts, care and safety plans, assessments, payments, audit and jobs. No enums; legal values live in comments."
-        },
-        {
-          name: "Redis 7",
-          tech: "pub/sub · shared rate limits · directory cache",
-          role: "Event transport and shared counters. An outage degrades the API and fails the realtime service loudly; it does not rewrite state or silently disable a limit."
-        },
-        {
-          name: "Clinical safety",
-          tech: "internal/server/routes_wellness.go · routes_care.go · jobs.go",
-          role: "Four disclosure sources into one RiskAlert queue, acknowledge/resolve as separate transitions, priority on the server, admin fallback when no clinician is assigned, and an audit trail."
-        },
-        {
-          name: "AI surfaces",
-          tech: "internal/server/ai.go · agent_adk.go · OpenCode Go / DeepSeek",
-          role: "Six advisory surfaces plus the Ease support agent. Every call returns model/fallback provenance, a circuit breaker bounds failure, and crisis text is intercepted before the model."
-        }
-      ],
-      flow: [
-        "The browser requests a page from Next.js. For dashboard routes, proxy.ts verifies the access JWT and role; the API still enforces the real authorization.",
-        "Axios sends the httpOnly cookies and a CSRF header on mutations. The access token lives 15 minutes; the refresh token rotates and has a single-flight refresh with a generation check.",
-        "The Go API middleware adds a request id, security headers, CORS, a body limit, a 45-second deadline and a recoverer before the route runs.",
-        "The route resolves to a service. Every authorization check lives in a service, so a forgotten middleware cannot leak a record; typed AppError decides the status.",
-        "MySQL is the source of truth. Redis receives the event, holds the shared rate-limit counters and caches the public directory; it is not the record.",
-        "The realtime hub authenticates the ws-ticket before the upgrade, verifies the purpose claim, subscribes to Redis and fans out to every socket for that user.",
-        "Every AI call returns AiResult with source model or fallback and a degradedReason. The breaker opens after five failures for 60 seconds; the UI renders the badge.",
-        "A disclosure creates a RiskAlert. The assigned clinician acknowledges, then resolves with a note; unassigned alerts page admins, and every transition is audited."
-      ],
-      boundaries: [
-        "Every authorization check lives in a service; a route guard is UX, not security.",
-        "The WebSocket authenticates before the upgrade, and a refresh token or a pending 2FA ticket cannot open a socket.",
-        "AI is advisory: it never diagnoses, never auto-escalates and never writes a safety plan.",
-        "CarePlan is patient-owned; SafetyPlan is written by the patient or their clinician together and is never generated. A clinician can contribute, not rewrite the care plan.",
-        "MySQL is the source of truth; Redis is transport, cache and shared limits, and losing it degrades rather than corrupts.",
-        "Jobs run in-process, but claims and sentinels make replicas safe; an outage can still lose a reminder window.",
-        "S3 is required for multi-replica uploads; local disk is a single-instance development choice."
-      ],
-      recovery: [
-        "Redis down: the API reports degraded, the rate limiter falls back per process, realtime fails to boot loudly, and the client polls instead of pretending the socket is live.",
-        "WebSocket drop: exponential reconnect, a thread refetch on return, and risk alerts also travel by in-app notification and email.",
-        "AI failure: the circuit opens after five failures for 60 seconds; the fallback is deterministic and labelled with the reason.",
-        "Refresh race: one refresh is in flight, every 401 waits on it, and a generation check prevents a stale request from replaying twice.",
-        "Job crash: a failed nudge hands its claim back, the weekly report catches up per patient, and a missed tick becomes a delay rather than a loss.",
-        "Schema drift: /api/health/db answers 503 with schema: drift so the deploy probe fails before traffic reaches a half-migrated database."
-      ]
-    },
-    decisions: [
-      {
-        title: "Isolate realtime in its own Go service",
-        context:
-          "The product needs live chat, notifications and risk alerts. SSE would be simpler, and a managed broker would be less work still.",
-        options: ["SSE from the API", "A managed broker", "A separate Go WebSocket hub"],
-        chosen:
-          "A separate Go service that authenticates before upgrade and fans out one Redis pub/sub channel.",
-        why:
-          "Realtime has a different failure domain and a different connection profile. A broker would put private chat and risk-alert payloads in a third party, which is a data-residency disclosure the product does not need.",
-        tradeoff:
-          "A second language and a second deployable; a slow socket drops events rather than blocking the hub, so chat refetches and alerts also use notification and email."
-      },
-      {
-        title: "Make AI provenance a type",
-        context:
-          "The AI surfaces fall back to deterministic output when the provider fails. A plausible string looked exactly like a model answer.",
-        options: ["A convention in comments", "Log the source", "A typed AiResult on every call"],
-        chosen:
-          "Every AI call returns data, source model or fallback, and a degradedReason; the UI renders the provenance badge.",
-        why:
-          "A patient or clinician reading a synthesis needs to know whether it was personalised. The compiler enforces it at every call site, and the fallback cannot be silent.",
-        tradeoff:
-          "Every feature pays verbosity at the boundary, and the reasons have to stay meaningful rather than becoming a taxonomy."
-      },
-      {
-        title: "Make the risk queue a worklist",
-        context:
-          "A disclosure has to reach a person, not a toast that disappears. A model deciding what happens next would be both unsafe and unauditable.",
-        options: ["A notification only", "A model triage score", "One queue with acknowledge and resolve"],
-        chosen:
-          "One RiskAlert queue for four sources, with separate acknowledge and resolve transitions, server-side priority, admin fallback and an audit row.",
-        why:
-          "Acknowledging is not resolving. A worklist that hides an alert when someone glances at it is the opposite of a worklist, and an assigned human is the safety property.",
-        tradeoff:
-          "More states, more tests and a queue that over-matches by design; the product accepts false positives to avoid a silent false negative."
-      },
-      {
-        title: "Use UUIDv7 as the only identifier",
-        context:
-          "The original schema exposed sequential integers. The roadmap required UUIDv7 in every external id, and a second public id would create a mapping layer where a nested field can leak.",
-        options: ["Keep integer keys", "Add a publicId beside the integer", "Make UUIDv7 the primary key"],
-        chosen:
-          "Every primary key is UUIDv7, every id-typed scalar is a string, and route parameters validate UUIDv7 specifically.",
-        why:
-          "There is no production data to preserve, so one identifier is smaller and safer than two. A numeric id is a 400, not a translated lookup.",
-        tradeoff:
-          "The migration is destructive and requires reseeding; the change touched 94 route parse sites and 73 client annotations."
-      },
-      {
-        title: "Rewrite the API behind the same contract",
-        context:
-          "Express/Prisma was the reference implementation. A Go port could easily become a redesign of the HTTP surface.",
-        options: ["Keep Express", "Big-bang Go rewrite", "Port behind the same contract"],
-        chosen:
-          "Build the Go API against the same routes and response shapes, keep the browser suite as the oracle, then delete server/.",
-        why:
-          "The Playwright journeys exercise the real client against the real stack. A green browser suite made the cutover a parity exercise, not a hope.",
-        tradeoff:
-          "Two runtimes during the port and a large deletion commit; the Go service carries the same 148-route surface, now with 152 tests and typed errors."
-      },
-      {
-        title: "Treat the connection pool as a queue",
-        context:
-          "The local API can serve about 1,000 requests per second, but the database pool is per process and the fleet total is replicas times MaxOpen.",
-        options: ["Add replicas first", "Use a bigger pool", "Measure pool waits and size from the ceiling"],
-        chosen:
-          "Expose the pool in metrics, make it configurable, run k6 with 5 and 20 connections, and document the fleet arithmetic.",
-        why:
-          "At 150 VUs the 20-connection pool cut p99 from 212 to 152 ms and wait time from 599.5 to 4 seconds without changing throughput. The host was saturated; the pool was a queue control, not a multiplier.",
-        tradeoff:
-          "More operational knobs and a documented ceiling; read replicas and sharding remain deliberately unbuilt until measurements justify them."
-      },
-      {
-        title: "Make paidAt the payment boundary",
-        context:
-          "Therapy packages grant sessions. Checkout was read-before-create, so two concurrent requests could create two orders and a callback could grant twice.",
-        options: ["A state machine", "Client idempotency keys", "A unique live-checkout claim plus paidAt"],
-        chosen:
-          "An entitlement is legitimate only with a verified paidAt or an explicit admin grant; PackagePurchase.liveKey holds one live checkout until settlement.",
-        why:
-          "The provider's confirmation is the thing that must not be forgeable. The unique claim closes the race without a distributed transaction, and the simulator is refused in production unless explicitly opted into.",
-        tradeoff:
-          "One live order per user and package; the real Midtrans path is tested against a fake Snap provider, not a live merchant account."
-      }
-    ],
-    roadmap: [
-      {
-        date: "29 JAN 2026",
-        phase: "Phase 00 · Origin",
-        title: "A Next.js and Express first commit",
-        summary:
-          "The repository starts with a Next.js client and an Express/Prisma server: 21 files and 8,916 lines. The first product idea is already the patient journey, not a generic admin panel.",
-        actions: [
-          "12d8a4e new project mind ease",
-          "Next.js App Router + Express 5 + Prisma",
-          "Landing page, auth and doctor pages"
-        ],
-        decision: "Build the patient journey before the platform.",
-        evidence: [
-          {
-            label: "First commit",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/12d8a4e"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "31 JAN–24 FEB 2026",
-        phase: "Phase 01 · First app",
-        title: "Landing, auth and the first vertical slice",
-        summary:
-          "The first working app takes shape: backend progress, a landing page, auth and the first doctor and patient screens. The last commit of the stretch removes secrets and fixes the frontend before the July rebuild.",
-        actions: [
-          "1b54149 Backend Progress",
-          "749e195 landing page progress",
-          "a0448b5 a lot of progress",
-          "65e5258 final frontend fix and remove secrets"
-        ],
-        decision: "Ship a vertical slice, then rebuild the API around it.",
-        evidence: [
-          {
-            label: "Backend progress",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/1b54149"
-          },
-          {
-            label: "First slice",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/a0448b5"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "5 JUL 2026",
-        phase: "Phase 02 · Typed backend",
-        title: "Remove the legacy server, own the API",
-        summary:
-          "The old JavaScript server is deleted, the Express app becomes a testable factory with pino logging, and JWT role claims plus a typed request user replace ad-hoc auth.",
-        actions: [
-          "1f15505 remove legacy JavaScript server",
-          "3bc98db extract testable app factory with pino",
-          "660edcc JWT role claims, ban check and typed user"
-        ],
-        decision: "One typed API boundary instead of a growing set of route scripts.",
-        evidence: [
-          {
-            label: "Legacy server removed",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/1f15505"
-          },
-          {
-            label: "Typed auth",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/660edcc"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "7–9 JUL 2026",
-        phase: "Phase 03 · Security baseline",
-        title: "CSRF, TOTP, audit and the first IDOR sweep",
-        summary:
-          "The security surface lands in three days: CSRF double-submit, login lockout and email verification, TOTP 2FA, an admin audit trail, HTML sanitisation, booking idempotency, role-based appointment authorization and appointment-bound reviews.",
-        actions: [
-          "f338fa5 CSRF double-submit protection",
-          "69427fa login lockout and email verification",
-          "e7c69e9 TOTP two-factor authentication",
-          "d01219a admin audit log trail",
-          "1d6427a role-based appointment authorization",
-          "2edfd64 booking idempotency keys"
-        ],
-        decision: "Security belongs in the service boundary, not in a route convention.",
-        evidence: [
-          {
-            label: "TOTP",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/e7c69e9"
-          },
-          {
-            label: "IDOR protection",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/1d6427a"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "12–15 JUL 2026",
-        phase: "Phase 04 · Delivery and realtime",
-        title: "Mail, AI fallbacks and a Go realtime hub",
-        summary:
-          "Mail delivery, AI fallbacks, timezone-safe mood streaks, a demo seed and rate-limited auth land. The realtime service becomes a Go WebSocket hub with JWT authentication and a Redis pub/sub consumer.",
-        actions: [
-          "c86d5b9 SMTP mailer with console fallback",
-          "11f53a9 AI fallbacks when Gemini is unavailable",
-          "6fbf5a4 baseline migration and demo seed",
-          "f986a01 Go WebSocket hub with JWT auth",
-          "8c94ceb Redis pub/sub consumer and shutdown"
-        ],
-        decision: "Realtime is a separate failure domain, even before the clinical surface exists.",
-        evidence: [
-          {
-            label: "Go hub",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/f986a01"
-          },
-          {
-            label: "Redis events",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/8c94ceb"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "18–30 JUL 2026",
-        phase: "Phase 05 · Client platform",
-        title: "TanStack Query, i18n, booking and the dashboard",
-        summary:
-          "The client becomes a platform: auth context, TanStack Query, EN/ID internationalisation, dark mode, a real slot-based booking wizard, doctor directory, mood tracker, clinical briefing and notifications. Compose, CI and the first architecture docs follow.",
-        actions: [
-          "5097b60 auth context with session persistence",
-          "9d3b03d TanStack Query data layer",
-          "2801962 EN/ID internationalisation",
-          "050d936 real slot-based booking wizard",
-          "3355d48 compose stack and CI matrix",
-          "d253369 architecture and product docs"
-        ],
-        decision: "The UI is the product surface, not a CRUD skin.",
-        evidence: [
-          {
-            label: "Booking wizard",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/050d936"
-          },
-          {
-            label: "Client data layer",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/9d3b03d"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "2–22 AUG 2026",
-        phase: "Phase 06 · Full platform",
-        title: "v0.2.0: the whole surface in one wave",
-        summary:
-          "A 184-file platform wave adds the remaining features and security remediation; the realtime hub gets origin and JWT hardening; Playwright journeys land. v0.2.0 is the first release with the full patient, clinician and admin surface.",
-        actions: [
-          "f6aabbd full platform wave — 184 files, +14,443",
-          "8f96235 realtime origin allowlist and prod JWT guard",
-          "991346e Playwright booking, admin and reset journeys",
-          "Tag v0.2.0"
-        ],
-        decision: "Release the whole product, then spend the next months making it honest.",
-        evidence: [
-          {
-            label: "v0.2.0",
-            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.2.0"
-          },
-          {
-            label: "Platform wave",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/f6aabbd"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "28 SEP–1 OCT 2026",
-        phase: "Phase 07 · Clinical surface",
-        title: "The risk queue, care plans and LiveKit",
-        summary:
-          "The clinical differentiator lands: free-text crisis triage, the SOS button and PHQ-9 item 9 in one queue, patient-owned care plans and a shared safety plan, screening trajectories, room-scoped LiveKit tokens and AI provenance.",
-        actions: [
-          "69cde02 triage free-text disclosures and SOS",
-          "70c8ac4 care plan, safety plan and risk queue",
-          "d96be3e screening trajectory",
-          "d5c1e5f scoped video session tokens",
-          "12886c0 client room and disclosure",
-          "6d439bc AI provenance on every call"
-        ],
-        decision: "A disclosure is a task for a person, not a message from a bot.",
-        evidence: [
-          {
-            label: "Risk queue",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/70c8ac4"
-          },
-          {
-            label: "LiveKit tokens",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/d5c1e5f"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "1 OCT 2026",
-        phase: "Phase 08 · Audit",
-        title: "Fix the product, correct the prose",
-        summary:
-          "A 129-test sweep and a five-way review fix privacy, safety and correctness defects: a public directory leaking bank details, a triage queue that dropped alerts, a schema that was never green, and a README that claimed things the code did not do. Three ADRs land with the fixes.",
-        actions: [
-          "22c3733 129 tests for the newest features",
-          "e32ba60 public directory no longer returns bank details",
-          "840d0fd three schema bugs and the reason the suite was never green",
-          "9fd07f9 ARCHITECTURE.md and three ADRs",
-          "ce95ff8 correct every README claim that is not true"
-        ],
-        decision: "Fix the product before polishing the story.",
-        evidence: [
-          {
-            label: "Schema bugs",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/840d0fd"
-          },
-          {
-            label: "ADRs",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/9fd07f9"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "5–17 OCT 2026",
-        phase: "Phase 09 · Identity and durability",
-        title: "CSP, UUIDv7, durable claims and atomic checkout",
-        summary:
-          "The CSP that blocked the API is fixed, every key becomes UUIDv7, job claims come back on failure, the weekly report catches up per patient, and the live checkout claim becomes atomic.",
-        actions: [
-          "e3e3724 fix the CSP that blocked the API",
-          "ccd74ba UUIDv7 primary keys",
-          "4fe5823 failed nudge hands its claim back",
-          "5e26aee a worker can own the schedule",
-          "d5cd12a atomic live-checkout claim"
-        ],
-        decision: "Identifiers, jobs and payments are schema decisions before they are UI decisions.",
-        evidence: [
-          {
-            label: "UUIDv7",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/ccd74ba"
-          },
-          {
-            label: "Atomic checkout",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/d5cd12a"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "18–20 OCT 2026",
-        phase: "Phase 10 · Go cutover",
-        title: "Express/Prisma becomes Go/chi",
-        summary:
-          "The Go API runs the full browser suite, then server/ is deleted in a 235-file change with 42,859 lines removed; the Go cutover itself added 37 files and 21,465 lines. The OpenAPI document is generated from the live router, S3/Sentry and mail/push are wired, and the DeepSeek provider is the only model path.",
-        actions: [
-          "6e91575 the backend runs in Go; e2e suite passes",
-          "1629ab6 server/ is gone; 235 files changed",
-          "239052c DeepSeek V4.1 Flash provider",
-          "b4b437c S3 uploads and Sentry capture",
-          "af7eab3 OpenAPI generated from the router"
-        ],
-        decision: "Same contract, new runtime; the browser suite is the oracle.",
-        evidence: [
-          {
-            label: "Go cutover",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/6e91575"
-          },
-          {
-            label: "server/ deleted",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/1629ab6"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "22–24 OCT 2026",
-        phase: "Phase 11 · Measurement",
-        title: "Pools, metrics and v0.5.0",
-        summary:
-          "The API gets a configurable MySQL pool, private Prometheus metrics, pprof, a 45-second deadline and k6 load scripts. The 50/150-VU runs and the 5-vs-20 connection experiment become the scaling evidence; v0.5.0 ships with the demo recording.",
-        actions: [
-          "7f3d73a bounded pools, private metrics and measured load",
-          "67c7542 cover reminder hand-back and weekly catch-up",
-          "d568782 v0.5.0",
-          "207733a recorded product tour"
-        ],
-        decision: "Measure the pool, not the marketing claim.",
-        evidence: [
-          {
-            label: "v0.5.0",
-            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.5.0"
-          },
-          {
-            label: "Performance record",
-            href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/performance.md"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "28 OCT 2026",
-        phase: "Phase 12 · Final sweep",
-        title: "v0.5.2: safety, privacy and honesty",
-        summary:
-          "A five-way review closes the unassigned-disclosure hole, stops public profiles leaking reviewer identity, makes delivery receipts honest, fixes the TOTP step and CD, and leaves the repository with the review closed. v0.5.2 is the last sweep before the copilot.",
-        actions: [
-          "8a59eba close unassigned-disclosure, review and video holes",
-          "d51fbed docs truth pass, TOTP step and CD repair",
-          "93c8186 chore(release): 0.5.2",
-          "Tag v0.5.2"
-        ],
-        decision: "Safety, privacy and honesty before another feature.",
-        evidence: [
-          {
-            label: "v0.5.2",
-            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.5.2"
-          },
-          {
-            label: "Safety fixes",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/8a59eba"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "30–31 OCT 2026",
-        phase: "Phase 13 · Copilot and payments",
-        title: "v0.6.1: a copilot that drafts, and a real payment path",
-        summary:
-          "The clinician copilot returns ephemeral prep bullets with citations and an insufficient-data flag. The hardening matrix covers payment outcomes, join/ICS/reschedule and jobs; the Midtrans path is exercised end to end; v0.6.0 and v0.6.1 ship.",
-        actions: [
-          "c55f7ea clinician copilot drafts with grounding",
-          "b5f1b85 risk-queue matrix, payment outcomes and jobs",
-          "d691c3f live Midtrans path end to end",
-          "a206ca2 v0.6.0; aa97cda v0.6.1"
-        ],
-        decision: "The copilot drafts; it never decides, never diagnoses and never pages.",
-        evidence: [
-          {
-            label: "v0.6.1",
-            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.6.1"
-          },
-          {
-            label: "Copilot ADR",
-            href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0005-copilot-drafts.md"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "1–2 NOV 2026",
-        phase: "Phase 14 · Sweep",
-        title: "Keyset pagination, UNION ALL and a green browser suite",
-        summary:
-          "The measured sweep fixes the list endpoints: keyset cursors for reviews, UNION ALL over composite indexes for message threads and conversations, batched appointment includes, one pagination contract and cached directory pages. npm scripts replace the Makefile and the Playwright journeys become rerunnable.",
-        actions: [
-          "b2218eb keyset cursor for the review list",
-          "384d56d message thread as UNION ALL",
-          "0de2572 conversation list on per-direction indexes",
-          "9adbba0 npm scripts replace the Makefile",
-          "394d25e make the journeys pass on a rerunnable stack"
-        ],
-        decision: "Fix the query and the gate in the same change.",
-        evidence: [
-          {
-            label: "Message UNION ALL",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/384d56d"
-          },
-          {
-            label: "Rerunnable e2e",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/394d25e"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "3 NOV 2026",
-        phase: "Phase 15 · Ease agent",
-        title: "Ease becomes a real ADK v2 agent",
-        summary:
-          "The custom tool loop is replaced by Google ADK v2: one LlmAgent on DeepSeek V4.1 Flash, four scoped tools (memory search/get/note and doctor search), streaming thinking/tool states, and a browser journey that covers the support chat.",
-        actions: [
-          "50735cd memory and doctor-search tools with streaming",
-          "413a125 real Go ADK v2 agent; delete custom loop",
-          "b70b955 premium support chat with tool states",
-          "a3c6b1c Journey 11 covers the support agent"
-        ],
-        decision: "One agent with four scoped tools, not a home-grown loop with unbounded tools.",
-        evidence: [
-          {
-            label: "ADK agent",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/413a125"
-          },
-          {
-            label: "Agent journey",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/a3c6b1c"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "3 NOV 2026",
-        phase: "Phase 16 · Provider",
-        title: "OpenCode Go and DeepSeek V4.1 Flash",
-        summary:
-          "The model provider moves to OpenCode Go's OpenAI-compatible gateway, the session header is sent, and the local key placement is documented. Every AI surface reports model or fallback through the same typed result.",
-        actions: [
-          "fb4ebb2 use OpenCode Go with DeepSeek V4.1 Flash",
-          "b48d021 send x-opencode-session",
-          "4aad2d6 document local key placement"
-        ],
-        decision: "One OpenAI-compatible provider behind the existing provenance boundary.",
-        evidence: [
-          {
-            label: "Provider switch",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/fb4ebb2"
-          }
-        ],
-        status: "done"
-      },
-      {
-        date: "4 NOV 2026",
-        phase: "Phase 17 · Final",
-        title: "Docs refresh and the last fallback fixes",
-        summary:
-          "The README gets a plain-language top, stale numbers are corrected, and the support fallbacks route psychologist questions to doctor search and save please-remember forms. The repository ends at 471 commits with the numbers gate green.",
-        actions: [
-          "a93d8b6 plain-language README and refreshed visuals",
-          "8ae8ff3 trim the docs and delink the rest",
-          "39d7ae2 fallback saves please-remember forms",
-          "66dc5b9 fallback routes psychologist questions",
-          "151a407 final dependency bump"
-        ],
-        decision: "The prose is part of the build; it is checked against the tree.",
-        evidence: [
-          {
-            label: "README refresh",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/a93d8b6"
-          },
-          {
-            label: "Fallback fix",
-            href: "https://github.com/davinakmalyasha/MindEase/commit/39d7ae2"
-          }
-        ],
-        status: "done"
-      }
-    ],
-    optimizationTitle: "Proof of optimization",
-    optimizationDescription:
-      "Load, pool and plan evidence from the running stack, plus the test surface that keeps the claims honest.",
-    optimizationTables: [
-      {
-        title: "Load profile · k6 mixed reads",
-        description:
-          "Four requests per iteration against a seeded stack; API, MySQL, Redis and k6 shared one 4-core laptop. Every run had zero failed requests and 100% checks.",
-        columns: ["Run", "Throughput", "p95 / p99", "Pool waits"],
-        rows: [
-          {
-            label: "50 VUs · 20 conn",
-            values: ["448 req/s", "12.0 / 27.7 ms", "69"]
-          },
-          {
-            label: "50 VUs · 5 conn",
-            values: ["445 req/s", "11.8 / 25.6 ms", "584"]
-          },
-          {
-            label: "150 VUs · 20 conn",
-            values: ["1,024 req/s", "89.0 / 152.4 ms", "1,034"],
-            emphasis: true
-          },
-          {
-            label: "150 VUs · 5 conn",
-            values: ["1,012 req/s", "96.5 / 212.0 ms", "61,002"]
-          }
-        ],
-        footnote:
-          "Per-process pool waits. The 5-connection process had served the 50-VU run first, so its 150-VU row uses the delta. At about 1,000 req/s the host was saturated; this is a comparative result, not a capacity guarantee.",
-        emphasisLast: false
-      },
-      {
-        title: "Query-support indexes · plan shape",
-        description:
-          "Every index came from reading the where/orderBy against the schema, then checking the plan. No timing claim here; the migration comments record the problem each index removes.",
-        columns: ["Path", "Before", "After"],
-        rows: [
-          {
-            label: "Admin appointments",
-            values: ["full sort + count", "(appointmentDate, startTime)"]
-          },
-          {
-            label: "Reminder / check-in jobs",
-            values: ["NULL-block scan", "(status, reminderSentAt, appointmentDate)"]
-          },
-          {
-            label: "Message thread keyset",
-            values: ["whole-thread filesort", "(senderId, receiverId, id) + reverse"]
-          },
-          {
-            label: "Conversation list",
-            values: ["gather + sort every poll", "(senderId, createdAt) + receiver leg"]
-          },
-          {
-            label: "Admin users",
-            values: ["full scan + filesort", "(role, createdAt)"]
-          },
-          {
-            label: "Notifications",
-            values: ["filesort on ties", "(userId, createdAt, id)"]
-          }
-        ],
-        footnote:
-          "From 20260930000000_query_support_indexes and 20261103000000_message_receiver_createdat. The timings in this repository are the load profile above; the index work is evidenced by the plan shape and the migration comments.",
-        emphasisLast: false
-      },
-      {
-        title: "Verification surface · four suites",
-        description:
-          "Counts are produced by npm run numbers and checked by scripts/check-numbers.js, so a stale number fails the build.",
-        columns: ["Suite", "Count", "Coverage / role"],
-        rows: [
-          {
-            label: "Go API",
-            values: ["152 tests", "32.9% statements"],
-            emphasis: true
-          },
-          {
-            label: "Go realtime",
-            values: ["32 tests", "62.2% statements"]
-          },
-          {
-            label: "Client",
-            values: ["52 tests", "75.6% branches / 69.27% functions"]
-          },
-          {
-            label: "Playwright",
-            values: ["14 tests / 12 journeys", "no coverage claim"]
-          },
-          {
-            label: "Static gates",
-            values: ["10 scripts", "self-tested; fail the build"]
-          }
-        ],
-        footnote:
-          "Go coverage is statement-only; Vitest reports statements/branches/functions/lines; Playwright has no instrumentation. Client floors are 2/75/69/2 and may only rise. The e2e suite is a required Docker job.",
-        emphasisLast: false
-      }
-    ],
-    outcomes: [
-      {
-        title: "A disclosure becomes a named task",
-        detail:
-          "PHQ-9 item 9, the SOS button, crisis wording in a message and a sustained mood decline all land in one RiskAlert queue. Acknowledge and resolve are separate, priority is server-side, unassigned alerts page admins, and every transition is audited."
-      },
-      {
-        title: "AI with provenance, not vibes",
-        detail:
-          "Every AI surface returns AiResult with model or fallback and a degradedReason; the support agent runs on ADK v2 with four scoped tools (memory search/get/note and doctor search). A circuit breaker opens after five failures, and crisis text never reaches the model."
-      },
-      {
-        title: "Three services, replica-safe",
-        detail:
-          "JWT sessions, Redis rate limits, claim-based jobs, a separate realtime hub and S3 uploads are the replica contract. A two-process k6 run accepted sessions minted by the other process: 153/153 checks, p95 95.6 ms."
-      },
-      {
-        title: "Measured throughput",
-        detail:
-          "448 req/s at 50 VUs (p95 12 ms) and 1,024 req/s at 150 VUs (p95 89 ms), with zero failures. At 150 VUs the 20-connection pool cut p99 from 212 to 152 ms and wait time from 599.5 to 4 seconds."
-      },
-      {
-        title: "A rewrite with a browser oracle",
-        detail:
-          "Express/Prisma became Go/chi without changing the 148-route contract. The cutover added 37 files and 21,465 lines; retiring server/ changed 235 files and removed 42,859 lines. The browser suite stayed green."
-      },
-      {
-        title: "Honest boundaries",
-        detail:
-          "The repository is not deployed, has no live payment gateway, runs its jobs in-process and uses keyword triage rather than a model. Those gaps are named in the README and the ADRs instead of hidden behind a demo."
-      }
-    ],
-    learnings: [
-      "A safety feature is a worklist with transitions, not a notification. The difference between saw it and dealt with it is the whole product.",
-      "AI provenance has to be a type. A convention or a log entry is not a disclosure to the person reading the answer.",
-      "Separate the realtime failure domain, but keep the data boundary: a third-party broker would have moved private chat and risk alerts off the infrastructure.",
-      "A rewrite is safe when the browser suite is the oracle and the HTTP contract is fixed. The Go port was a parity exercise, not a redesign.",
-      "Patient ownership belongs in the schema. A care plan that a clinician can rewrite is not the patient's document; a safety plan is shared, but it is never generated.",
-      "Pool waits and p99 are the measurement. Throughput alone hides the queue that makes a slow request slow.",
-      "Honest limitations are part of the product. Not deployed, no live gateway and keyword triage are decisions, not omissions."
-    ],
-    nextSteps: [
-      "Deploy the three services: Railway for the Go API and realtime hub, Vercel for Next.js, managed MySQL/Redis, S3, LiveKit and real SMTP.",
-      "Point the payment abstraction at a real Midtrans merchant account; the simulator stays local-only.",
-      "Move the scheduled jobs to an external scheduler or durable queue; the claims are already written for it.",
-      "Add a read replica only when the measured read ratio justifies it, and keep read-your-writes on the primary.",
-      "Raise Go handler coverage and add the concurrent backup-code CAS test; the browser suite is not coverage.",
-      "Keep auto-escalation out. A match prompting a human is the product decision, not a missing integration."
-    ],
-    evidence: [
-      {
-        label: "GitHub repository",
-        href: "https://github.com/davinakmalyasha/MindEase"
-      },
-      {
-        label: "Architecture reference",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/ARCHITECTURE.md"
-      },
-      {
-        label: "Security model",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/security.md"
-      },
-      {
-        label: "AI provenance ADR",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0002-ai-provenance.md"
-      },
-      {
-        label: "Realtime ADR",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0001-realtime-transport.md"
-      },
-      {
-        label: "Data model",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/data-model.md"
-      },
-      {
-        label: "Performance record",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/performance.md"
-      },
-      {
-        label: "Testing and gates",
-        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/testing.md"
-      },
-      {
-        label: "v0.6.1 release",
-        href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.6.1"
-      },
-      {
-        label: "First commit",
-        href: "https://github.com/davinakmalyasha/MindEase/commit/12d8a4e"
-      },
-      {
-        label: "Go cutover",
-        href: "https://github.com/davinakmalyasha/MindEase/commit/6e91575"
-      },
-      {
-        label: "471-commit history",
-        href: "https://github.com/davinakmalyasha/MindEase/commits/main"
-      }
-    ]
-  },
-  {
     id: 4,
     title: "HRAgents — Audit-Grade HR Cockpit",
     category: "HR Tech & Local-First Desktop",
     year: "2026",
-    num: "04",
+    num: "02",
     status: "Development",
     description:
       "Local-first HR cockpit: Tauri/Rust/SQLCipher, deterministic hiring and payroll, a hash-chained audit log and a named human at every consequential gate.",
@@ -3576,11 +1770,3218 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
+    id: 9,
+    title: "DFD Agency — Freelance Operating System",
+    category: "Freelance Operating System",
+    year: "2026",
+    num: "03",
+    status: "Deployed",
+    description:
+      "The operating system for a one-person freelance studio: bilingual acquisition site, order-to-project pipeline, client portal, admin/CMS and a 22-tool agent surface on one shared Go/Postgres runtime.",
+    tagline:
+      "Agency site, delivery pipeline and client portal — productized so one engineer can sell, deliver and operate with agents on the repetitive edges.",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS 4",
+      "Zod",
+      "Go 1.27",
+      "Chi",
+      "PostgreSQL",
+      "Redis",
+      "JWT",
+      "Google OAuth",
+      "MCP",
+      "Vercel"
+    ],
+    images: [
+      "/imgOrIcon/projects/dfd/dfd-cover.svg",
+      "/imgOrIcon/projects/dfd/dfd-landing-en.png",
+      "/imgOrIcon/projects/dfd/dfd-landing-id.png",
+      "/imgOrIcon/projects/dfd/dfd-services.png",
+      "/imgOrIcon/projects/dfd/dfd-process.png",
+      "/imgOrIcon/projects/dfd/dfd-pricing.png",
+      "/imgOrIcon/projects/dfd/dfd-client-login.png",
+      "/imgOrIcon/projects/dfd/dfd-admin-login.png",
+      "/imgOrIcon/projects/dfd/dfd-mobile.png",
+      "/imgOrIcon/projects/dfd/dfd-delivery-model.svg",
+      "/imgOrIcon/projects/dfd/dfd-architecture.svg"
+    ],
+    imageCaptions: [
+      "The official DFD monogram and the freelance operating-system inventory.",
+      "English landing: precision-engineering positioning, service marquee and consultation CTA.",
+      "Indonesian landing: the same product with locale-aware copy and routing.",
+      "The DFD advantage: expert + AI hybrid, architecture and value-engineering pillars.",
+      "The engineering-edge comparison table: delivery speed, quality, pricing, security and scale.",
+      "Historical pricing capture: four published packages at capture time. The current live API returns 0 packages, so this is not the current catalogue.",
+      "Live client login: first-party cookies, email/password and Google. The UI says 30 days; the backend caps sessions at 7.",
+      "Live admin login for SUPERADMIN and content roles. Frontend e963761 carries the current OTP contract.",
+      "Mobile landing at 390px: stacked headline, project CTA and responsive navigation. No PWA manifest/service worker exists in this repo.",
+      "The freelance delivery model: acquire, order, deliver, approve, operate and automate, with the human boundary on money and design.",
+      "One Go/Postgres runtime, two tenancy models: DFD's single-agency plane, Centrum's project tenant and Stark's non-money bridge."
+    ],
+    galleryTitle: "Inside the freelance operating system",
+    galleryDescription:
+      "Live public/login screens, one historical pricing capture and the current agency/tenant/agent architecture. The current trees are clean; the remaining gap is the restore-grants deploy.",
+    linkGithub: "https://github.com/davinakmalyasha/DFDAgencyWebsite",
+    linkDemo: "https://dfdagency.vercel.app/",
+    role: "Founder & Engineer",
+    timeline: "1 Mar 2026 — Now",
+    overview:
+      "DFD Agency is a freelance operating system, not just an agency website. It combines a bilingual acquisition site, a signed-in order flow, a client project portal, a SUPERADMIN/EDITOR back office and a machine surface that lets Stark operate the non-money parts of the business. The frontend lives in DFDAgencyWebsite; the agency plane and the isolated project tenants live in AgentsProxy. Centrum Badminton is the first client and the first project tenant; its DFD project card is the next publish step.",
+    context: [
+      "The public surface is a bilingual /en and /id agency site: service positioning, the package/pricing surface, a comparison table, workflow, FAQ, legal pages and a WhatsApp CTA. Signed-in clients get orders, projects, milestones, approvals, invoices/contracts, files and requests; staff get an admin console for leads, orders, clients, packages, projects, articles, promos, settings, hosting, audit logs and API keys. At final review the live catalogue is empty — 0 packages, 0 projects and 0 articles — so the pricing cards and portfolio render honest empty states. The screenshots are labelled as historical or seeded where they show a fuller catalogue.",
+      "The point is not to sell more agency websites. It is to make bespoke freelance delivery repeatable: acquire through a public site, turn an order into a project, expose milestones and approvals in a client portal, keep the back office in one admin, and let a personal agent operate the repetitive reads and writes. One Go/Postgres runtime, one auth model and one portal replace a pile of per-client dashboards and ad-hoc spreadsheets. That is the efficiency that makes lower prices possible without turning the work into a template mill.",
+      "The product began in March 2026 as a Next.js + Express + Prisma/MySQL monorepo. It added an order-to-project pipeline, WhatsApp automation and a Midtrans phase, then removed online payments on 30 August. On 17 November the backend moved to Go 1.27 + Postgres in AgentsProxy; DFDAgencyWebsite became frontend-only. The current frontend has 64 commits, 25 page files, 34 rendered locale/admin URLs and 12 Node tests. The Go agency plane has 121 route patterns, 26 agency tables and 38 agency tests. Both current trees are clean.",
+      "The live deployment is frontend e963761 and API 7114283. The local frontend is the same commit; the local backend branch ops/restore-grants is 6ad765b, and origin/main is ea35267. Live includes the #166 security hardening; only the #178 restore-grants fix is one merge behind. The live public API returns 0 packages, 0 projects and 0 articles. Centrum is the first client and is being published as the first real project; no fabricated packages, projects, testimonials or metrics fill the gap.",
+      "The tenancy model is deliberately split. AgentsProxy is the shared multi-tenant runtime, but DFD's own agency plane is single-tenant: users, leads, orders, projects, packages, articles, promos and clients live in public tables with no project-tenant RLS, because DFD is the only agency. Centrum is a project tenant: /v1/p/centrum, project_centrum, tenant_id and FORCE RLS. The paused dfd-agency row in clients exists only for CORS; it is not a customer tenant. Stark sits on the machine edge: its dfd_bridge calls /api/agent/* with a bearer key, and AgentsProxy mirrors the same contract as 22 MCP tools."
+    ],
+    scope: [
+      "Public: bilingual /en and /id landing, service positioning, package/pricing surface, comparison, workflow, FAQ, legal pages and WhatsApp CTA.",
+      "Order flow: signed-in package selection, project brief, currency and summary; server-side order ownership and manual invoice/payment state.",
+      "Client portal: dashboard, order/project detail, milestones and approvals, invoices/contracts, files, requests, feedback and profile/password.",
+      "Admin: leads, orders, clients, milestones, projects, packages, articles, promos, settings, hosting, dashboard analytics, audit logs and API keys.",
+      "Auth: httpOnly JWT cookie, SUPERADMIN email OTP, CLIENT password/Google, EDITOR content role, server-side revocation/versioning and same-origin mutations.",
+      "Machine access: bearer API keys, agent REST alias, 22 MCP tools and the Stark dfd_bridge contract.",
+      "Tenancy: DFD agency plane in public tables, Centrum in project_centrum with FORCE RLS, and a paused dfd-agency CORS row that is not a customer tenant.",
+      "Platform: Next.js locale/auth proxy, same-origin API rewrite, shared Zod contracts, Redis limits, Postgres soft deletes/audit, Vercel deploy gates."
+    ],
+    constraints: [
+      "DFDWebsite is frontend-only today. The backend is AgentsProxy; the old Express/Prisma route is historical and must not be presented as current.",
+      "Production API origin is pinned in code. Preview builds without a non-production target fail closed instead of reading live data.",
+      "Both current trees are clean. The OTP/RBAC fix is committed at frontend e963761; the remaining release gap is deployment, not source control.",
+      "Live API 7114283 includes the #166 security hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
+      "Live public data is 0 packages, 0 projects and 0 articles at final review; Centrum is the first project being published now.",
+      "No online payment gateway remains: Midtrans was removed on 30 August. Orders use manual invoice/hosting/payment operations.",
+      "WhatsApp manager, AI copywriter, external concierge and background agency outbox are stubs or provider-dependent; live delivery is not claimed.",
+      "Shared Zod contracts are only partially adopted: the frontend imports a few entity types and still duplicates runtime form schemas, while some backend/frontend field names drift.",
+      "The frontend has no CI workflow; the 12 Node tests pass locally but are not a deployment gate."
+    ],
+    challenges: [
+      "Keeping a bilingual public site, order flow, client portal and back office coherent across two repositories.",
+      "Productizing a bespoke freelance service without turning it into a template mill.",
+      "Sharing one Go/Postgres runtime across a single-agency plane and isolated project tenants.",
+      "Turning a paid order into a project, milestones, documents and an approvable client workspace.",
+      "Letting a personal agent operate leads, orders, projects and content without money access.",
+      "Preventing preview deployments from accidentally reading production data.",
+      "Shipping an admin/CMS surface without an OpenAPI spec while frontend/backend payloads drift.",
+      "Publishing real proof when the live catalogue starts empty.",
+      "Deploying auth and security fixes in the right order when an OTP contract change can break old clients."
+    ],
+    solutions: [
+      "Separate public, client and admin route trees with named layouts, locale routing and server-only API access.",
+      "A reusable acquisition → order → project → portal → admin pipeline on one runtime; scoping and design stay human.",
+      "The DFD agency plane stays single-tenant in public tables; Centrum runs as project_centrum with tenant_id and FORCE RLS, behind /v1/p/centrum.",
+      "Backend orders/projects/milestones/resources/activities tables and portal endpoints, with soft delete and audit records.",
+      "Stark's dfd_bridge and the mirrored 22 MCP tools use scoped bearer keys, non-money operations and explicit approval for client creation.",
+      "A pinned same-origin `/api/v1` rewrite with preview fail-closed behavior and production-origin validation.",
+      "A shared Zod/type package plus explicit normalization helpers for legacy/new OTP challenge shapes.",
+      "Empty states and no invented proof; Centrum is published as the first real project instead of seeding fake logos.",
+      "Auth-contract tests plus a staged deploy; frontend e963761 and backend ea35267 are committed, with live one restore-grants fix behind."
+    ],
+    highlights: [
+      { label: "Commits", value: "64 + 417", note: "frontend + AgentsProxy" },
+      { label: "Planes", value: "2", note: "single agency + project tenant" },
+      { label: "Agent tools", value: "22", note: "MCP · Stark dfd_bridge" },
+      { label: "Tests", value: "12 + 38", note: "Node + agency Go" },
+      { label: "First client", value: "Centrum", note: "first project tenant · DFD card pending" }
+    ],
+    architecture: {
+      summary:
+        "DFD Agency is a Next.js frontend and a shared Go/Postgres runtime with two tenancy models. The DFD agency plane (`/api/v1/*`) owns public catalog, intake, auth, client portal, admin, content and machine access in single-tenant public tables. Centrum is the first project tenant (`/v1/p/centrum`, `project_centrum`) with tenant_id and FORCE RLS. Stark's `dfd_bridge` calls the agency `/api/agent/*` surface with a scoped bearer key; AgentsProxy mirrors the same operations as 22 MCP tools. The frontend is pinned to one production API and previews fail closed. Live frontend e963761 and live API 7114283 are current; origin/main ea35267 adds a restore-grants fix not yet live.",
+      diagram: "/imgOrIcon/projects/dfd/dfd-architecture.svg",
+      components: [
+        {
+          name: "Next.js frontend",
+          tech: "DFDWebsite · Next.js 16.4.6 · React 19.3 · TypeScript 7 · Tailwind 4",
+          role: "Bilingual public site, order flow, client portal, admin back office, locale/auth proxy, metadata and uploaded project covers."
+        },
+        {
+          name: "API bridge",
+          tech: "api-origin.mjs · next.config.mjs rewrite · axios",
+          role: "Pins production to agents-proxy-nine.vercel.app, rejects a conflicting target, disables preview rewrites without a safe target and forwards browser calls same-origin."
+        },
+        {
+          name: "Agency plane",
+          tech: "AgentsProxy · Go 1.27 + chi · 121 route patterns · 26 agency tables",
+          role: "Public catalog, intake, auth, client portal, admin, content, agent API, MCP, PDFs/uploads and rate limits. Single-tenant public tables; no project-tenant RLS."
+        },
+        {
+          name: "Centrum project tenant",
+          tech: "CentrumBadminton · /v1/p/centrum · project_centrum · 18 tables · FORCE RLS",
+          role: "The first live client. Bookings, payments, kantin, members, pricing, series and reports in an isolated project schema on the same Go/Postgres runtime."
+        },
+        {
+          name: "Identity and roles",
+          tech: "JWT cookie · OTP · Google · API keys",
+          role: "SUPERADMIN password+OTP, CLIENT password/Google, EDITOR content routes, server-side role/version checks, SameSite/HttpOnly cookies and bearer agent scopes."
+        },
+        {
+          name: "PostgreSQL domain",
+          tech: "public agency tables + project_centrum · soft delete · audit",
+          role: "The agency domain is single-tenant public; project_centrum uses tenant_id, FORCE RLS and project/schema pinning. One Postgres instance, two explicit boundaries."
+        },
+        {
+          name: "Agent/MCP surface",
+          tech: "agent REST alias · 22 MCP tools · scopes · non-money",
+          role: "Leads, orders, milestones, notes, activities, requests, projects and articles over scoped bearer keys. Money operations are excluded by design."
+        },
+        {
+          name: "Stark dfd_bridge",
+          tech: "Rust tool · DFD_API_URL · DFD_API_KEY · 20 REST actions",
+          role: "The personal-agent operator. Reads and updates the agency surface, sends progress email/WhatsApp, and requires explicit owner approval for client creation."
+        },
+        {
+          name: "Shared contracts",
+          tech: "@dfd/shared · 12 validation files + response types",
+          role: "Zod/type definitions for auth, packages, projects, leads, orders, settings, articles, hosting, clients, milestones and users. Runtime use is partial."
+        },
+        {
+          name: "Provider edges",
+          tech: "Supabase Storage · Resend · WhatsApp CTA",
+          role: "Image uploads, optional OTP email and customer consultation links. WhatsApp automation/AI copy are stubs rather than live delivered integrations."
+        }
+      ],
+      flow: [
+        "A visitor hits `/`; Next proxy negotiates `/en` or `/id` from cookie, Vercel country and Accept-Language.",
+        "The landing server component fetches packages/projects through the pinned API origin, caches ISR for one hour and renders empty states if collections are absent.",
+        "Login posts identity/password to the Go auth plane. SUPERADMIN gets an email OTP step; CLIENT may use Google. The backend returns a JWT cookie.",
+        "Next proxy decodes cookie claims only for routing. Every protected API route re-resolves the live user, role and token version server-side.",
+        "An authenticated client places an order with an ownership check and idempotency header; the backend creates the order and later links it to a project.",
+        "Admin/staff manage milestones, notes, resources, activities, documents, invoices and requests. Client portal endpoints expose only the signed-in client’s records.",
+        "Centrum is a separate project tenant: its frontend calls `/v1/p/centrum`, not the agency plane, and its tables live in `project_centrum` with FORCE RLS.",
+        "Stark calls `/api/agent/*` with a scoped bearer key; the same operations are exposed as MCP tools. Money is not on the tool surface, and client creation needs approval.",
+        "Vercel serves both frontends; the same AgentsProxy Go API and Postgres/Redis deployment owns the agency plane and the project tenant."
+      ],
+      boundaries: [
+        "The frontend has no database, migrations, auth server or API implementation beyond a locale redirect.",
+        "Preview deployments must not reach production data; the rewrite fails closed unless a non-production target is supplied.",
+        "Backend authorization is authoritative; Next proxy claims are only a navigation hint.",
+        "DFD agency tables are single-tenant public tables and do not use project-tenant RLS; Centrum's project_centrum does.",
+        "The paused `dfd-agency` row in clients is a CORS entry, not a customer tenant; Centrum is the first real project tenant.",
+        "Agent tools are non-money. create_client requires explicit owner approval; a missing scope fails closed.",
+        "Public content is data-driven; empty packages/articles and a single real Centrum project are shown honestly instead of invented proof.",
+        "No online payment, live WhatsApp delivery, AI copywriter or background agency worker is claimed in production."
+      ],
+      recovery: [
+        "Backend deploy stages a migration check, build, unprefixed deployment, smoke test, promotion and alias smoke; failure restores the previous deployment.",
+        "The frontend build tolerates a partial API failure and renders empty collections, but this can hide backend outages on public pages.",
+        "JWT cookies are HttpOnly/Secure/SameSite with token-version revocation and a seven-day absolute cap; re-login is required after expiry.",
+        "Soft delete keeps orders/projects/content recoverable and audit rows record privileged changes.",
+        "Preview API target validation prevents a misconfigured preview from reading production.",
+        "Agent keys are scoped, expiring and optionally CIDR-bound; missing scopes fail closed.",
+        "Backend backups/restore and schema checks run in separate workflows; live is one restore-grants merge behind origin/main."
+      ]
+    },
+    decisions: [
+      {
+        title: "Split frontend from the agency backend",
+        context:
+          "The original Next.js/Express monorepo concentrated UI, auth, database and deploy concerns in one codebase.",
+        options: ["Keep fullstack Next.js", "Keep Express/Prisma", "Next.js frontend + Go AgentsProxy agency plane"],
+        chosen:
+          "DFDWebsite became frontend-only; AgentsProxy owns the agency API, authentication, Postgres data and machine surface.",
+        why:
+          "The frontend can deploy independently while one Go binary shares hardened infrastructure with other client projects.",
+        tradeoff:
+          "Contract drift, live/local version skew and a frontend with no CI become more visible cross-repo problems."
+      },
+      {
+        title: "One runtime, two tenancy models",
+        context:
+          "DFD needs its own single-agency back office, while client projects such as Centrum need isolated data and routes.",
+        options: ["One shared schema for everything", "Separate database per client", "One runtime with a single-agency plane plus project schemas"],
+        chosen:
+          "DFD agency tables stay single-tenant in public; Centrum runs as project_centrum with tenant_id, FORCE RLS and /v1/p/centrum routing.",
+        why:
+          "One Go binary and one Postgres instance keep operations cheap, while the project boundary remains explicit and testable.",
+        tradeoff:
+          "Two tenancy assumptions in one codebase. The boundary must be enforced by route pinning, schema checks and RLS, not by naming."
+      },
+      {
+        title: "Pin production API and fail previews closed",
+        context:
+          "A preview or leftover localhost value must never read the production agency's client data.",
+        options: ["Trust NODE_ENV", "Allow arbitrary NEXT_PUBLIC_API_URL", "Pin production origin + explicit preview target"],
+        chosen:
+          "One production origin module feeds both the server API base and the Next rewrite; previews without a safe non-production target disable the rewrite.",
+        why:
+          "Deployment safety becomes code, not an operator convention.",
+        tradeoff:
+          "Preview QA requires deliberate API configuration; otherwise the preview is intentionally non-functional."
+      },
+      {
+        title: "Backend-authoritative JWT roles",
+        context:
+          "The frontend needs route hints, but it cannot be trusted to enforce CLIENT/EDITOR/SUPERADMIN permissions.",
+        options: ["Client-side role guards", "Server sessions with live role lookup", "Static API keys for humans"],
+        chosen:
+          "HttpOnly JWT cookie plus server-side live role/version resolution; Next proxy only performs optimistic redirects.",
+        why:
+          "Revocation and role changes take effect at the API boundary, including admin/client cross-role attempts.",
+        tradeoff:
+          "Auth contract changes are cross-repo and must be deployed in order; the frontend fix at e963761 is live, while origin/main's restore-grants fix is not."
+      },
+      {
+        title: "A real project/milestone portal",
+        context:
+          "An agency order is not finished when payment is recorded; the client needs visible progress, approvals and documents.",
+        options: ["Email-only project updates", "Generic ticket system", "Order→project + milestones + client workspace"],
+        chosen:
+          "Backend projects, milestones, activities, resources, invoices/contracts and client requests, with admin and portal surfaces.",
+        why:
+          "The client sees the same project record staff update; approvals and deliverables stay attached to the order.",
+        tradeoff:
+          "More tables, role paths and UI states; some admin CRUD contracts still drift."
+      },
+      {
+        title: "Shared contracts as a package, not a shared runtime",
+        context:
+          "Frontend and backend need the same input/response vocabulary without coupling deployments.",
+        options: ["No shared contracts", "Duplicate everything", "Workspace Zod/type package"],
+        chosen:
+          "`@dfd/shared` holds validation schemas and API entity types, with the frontend importing selected types and the Go handlers re-validating.",
+        why:
+          "Contract intent is visible in one place and can evolve independently of the Go binary.",
+        tradeoff:
+          "Adoption is partial: runtime form schemas are duplicated and several fields/paths have already drifted."
+      },
+      {
+        title: "Remove online payments instead of faking checkout",
+        context:
+          "The Midtrans phase added payment plumbing, but the agency workflow still requires human scoping, invoices and project approval.",
+        options: ["Keep Midtrans", "Build a full payment portal", "Manual invoice/WhatsApp operations"],
+        chosen:
+          "Remove Midtrans and keep orders in a manual invoice/payment state, with no fake checkout or unverified revenue.",
+        why:
+          "The real agency process is consult-first; a half-integrated gateway would add failure modes without solving it.",
+        tradeoff:
+          "No online conversion or automated payment reconciliation; payment remains operational/manual."
+      },
+      {
+        title: "Expose machine access through agent/MCP",
+        context:
+          "DFD wanted automation over leads, orders, projects, milestones, articles and WhatsApp operations.",
+        options: ["Browser-only admin", "Ad-hoc scripts", "Bearer API keys + REST alias + MCP"],
+        chosen:
+          "A scope-guarded agent API, 22 MCP tools and Stark's `dfd_bridge` share the same Go store, with API-key lifecycle and rate limits.",
+        why:
+          "Stark can operate leads, orders, milestones, notes, projects and articles without a second admin application.",
+        tradeoff:
+          "Machine credentials add a second authorization surface. The surface is non-money and client creation needs explicit approval."
+      },
+      {
+        title: "Productize delivery, keep design bespoke",
+        context:
+          "A one-person studio cannot compete on custom scope if every project rebuilds its own portal, admin and delivery process.",
+        options: ["Sell only custom builds", "Use a template builder", "Reuse one delivery platform and keep the design work bespoke"],
+        chosen:
+          "Reuse the acquisition → order → project → portal → admin pipeline and the shared Go/Postgres runtime; scope and design remain human.",
+        why:
+          "The repeatable overhead shrinks without pretending every client can get the same website.",
+        tradeoff:
+          "The platform carries more responsibility than a simple site, and the product must not drift into a template mill."
+      },
+      {
+        title: "Prefer empty data over fabricated portfolio proof",
+        context:
+          "The live public catalogue starts empty and the landing advertises success stories.",
+        options: ["Seed fake projects/testimonials", "Hide the portfolio", "Render an explicit initializing empty state"],
+        chosen:
+          "Keep the empty states but publish one real client, Centrum, and do not invent projects, reviews or metrics.",
+        why:
+          "The site remains structurally complete while the business data is honestly absent, and the first real project replaces the empty state.",
+        tradeoff:
+          "The public proof starts with one project and no packages/articles; the pricing section remains empty until real offers are published."
+      }
+    ],
+    roadmap: [
+      {
+        date: "1 MAR 2026",
+        phase: "Phase 00 · Blueprint",
+        title: "API contract and fullstack scaffold",
+        summary:
+          "The repository starts with a blueprint/API contract, then a Next.js frontend plus Express/Prisma/MySQL backend.",
+        actions: ["f3bfe0d blueprint/contract", "c48f85b scaffold"],
+        decision: "Define the order/client vocabulary before building the UI.",
+        evidence: [{ label: "Blueprint", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/f3bfe0d" }, { label: "Scaffold", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c48f85b" }],
+        status: "done"
+      },
+      {
+        date: "1 MAR 2026",
+        phase: "Phase 01 · Backend",
+        title: "Prisma phase-3 API",
+        summary:
+          "Auth, CRUD and migrations establish the first agency backend and admin data model.",
+        actions: ["da92964 Prisma backend", "Initial schema and routes"],
+        decision: "Use a typed ORM for the first fullstack iteration.",
+        evidence: [{ label: "Prisma backend", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/da92964" }],
+        status: "done"
+      },
+      {
+        date: "2 MAR 2026",
+        phase: "Phase 02 · Orders",
+        title: "Order→project pipeline and image upload",
+        summary:
+          "Orders gain a project handoff, admin workflow and upload support; the sidebar/layout is corrected.",
+        actions: ["b980350 order-to-project", "Admin UI and upload"],
+        decision: "The order is the source record for a delivery project.",
+        evidence: [{ label: "Order pipeline", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/b980350" }],
+        status: "done"
+      },
+      {
+        date: "3 MAR 2026",
+        phase: "Phase 03 · Integrations",
+        title: "WhatsApp automation and Midtrans phase",
+        summary:
+          "WhatsApp workflow and a Midtrans integration phase land, later treated as historical after payment removal.",
+        actions: ["2049c4b WhatsApp + Midtrans", "Operational notification flow"],
+        decision: "Automate the existing consultation channel before adding checkout.",
+        evidence: [{ label: "Integration phase", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/2049c4b" }],
+        status: "done"
+      },
+      {
+        date: "18 MAR 2026",
+        phase: "Phase 04 · Delivery",
+        title: "Order completion, success page and receipts",
+        summary:
+          "Order completion logic, a success landing page and a receipt-template generator make the client handoff concrete.",
+        actions: ["dd45177 completion/receipts", "Success route"],
+        decision: "Agencies need a visible completion artifact, not just a status flag.",
+        evidence: [{ label: "Completion/receipts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/dd45177" }],
+        status: "done"
+      },
+      {
+        date: "25 MAR 2026",
+        phase: "Phase 05 · Performance and deploy",
+        title: "Lighthouse pass and Railway/Vercel deployment",
+        summary:
+          "Image/logo optimizations and deploy fixes produce a historical Lighthouse 100/100 claim; the claim is not reproducible from the current repo.",
+        actions: ["7aaa9c4 Lighthouse patch", "308c956 Railway/Vercel routing"],
+        decision: "Treat performance as a release concern even while the backend host changes.",
+        evidence: [{ label: "Lighthouse patch", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/7aaa9c4" }, { label: "Deploy routing", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/308c956" }],
+        status: "done"
+      },
+      {
+        date: "22 AUG 2026",
+        phase: "Client zero · Centrum",
+        title: "Centrum starts as the first client",
+        summary:
+          "The first real freelance engagement begins: a public booking site and staff operations PWA for a Cirebon badminton arena. It becomes the first project tenant on the shared runtime.",
+        actions: ["Centrum repo + live build", "First client scope"],
+        decision: "Use the engagement to prove the delivery model, not a throwaway demo.",
+        evidence: [{ label: "Centrum project", href: "https://centrum-badminton.vercel.app" }, { label: "Centrum repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" }],
+        status: "done"
+      },
+      {
+        date: "30 AUG 2026",
+        phase: "Phase 06 · Portal backend",
+        title: "Client invites, milestones and contracts",
+        summary:
+          "Soft delete/select-only queries, a client portal backend, invites/password change, milestones, activity feed and contract generation.",
+        actions: ["a69511e portal backend", "c3d8591 milestones/contracts", "2acf172 soft delete/cache"],
+        decision: "Make the client portal a first-class product, not an email thread.",
+        evidence: [{ label: "Portal backend", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/a69511e" }, { label: "Milestones/contracts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c3d8591" }],
+        status: "done"
+      },
+      {
+        date: "30 AUG 2026",
+        phase: "Phase 07 · Portal UI",
+        title: "Admin portal and shareable project links",
+        summary:
+          "The admin portal UI, client portal pages and shareable project links expose the backend workflow.",
+        actions: ["c4fcee9 admin portal", "2f2ef97 client pages/share links"],
+        decision: "One project record should drive staff and client views.",
+        evidence: [{ label: "Admin portal", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c4fcee9" }, { label: "Client pages", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/2f2ef97" }],
+        status: "done"
+      },
+      {
+        date: "30 AUG 2026",
+        phase: "Phase 08 · Payment removal",
+        title: "Drop Midtrans and harden the API",
+        summary:
+          "Online payments are removed; pino logging, shared response schemas, CSRF and upload magic-byte checks harden the remaining workflow.",
+        actions: ["f8564da remove Midtrans", "55296f1 shared responses", "0657691 CSRF/upload checks"],
+        decision: "Prefer an honest invoice workflow over an under-integrated gateway.",
+        evidence: [{ label: "Midtrans removal", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/f8564da" }, { label: "Hardening", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/0657691" }],
+        status: "done"
+      },
+      {
+        date: "17 NOV 2026",
+        phase: "Phase 09 · Go migration",
+        title: "Go 1.27 API replaces Express and MySQL",
+        summary:
+          "The backend becomes Go/chi + pgx + Postgres, with an agent bridge and MCP surface.",
+        actions: ["410147e Go/Postgres API", "Agent bridge + MCP"],
+        decision: "Move the backend onto the shared hardened infrastructure.",
+        evidence: [{ label: "Go API", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/410147e" }],
+        status: "done"
+      },
+      {
+        date: "17 NOV 2026",
+        phase: "Phase 10 · Backend extraction",
+        title: "Agency plane moves into AgentsProxy",
+        summary:
+          "AgentsProxy merges the DFD agency backend as a chi plane; DFDWebsite becomes frontend-only and its API rewrite targets the deployed Go origin.",
+        actions: ["4569b94 agency chi plane", "c29aef7 frontend-only", "affe55e API rewrite"],
+        decision: "One backend deployment serves DFD and other client planes.",
+        evidence: [{ label: "Agency plane", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/4569b94" }, { label: "Frontend-only", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c29aef7" }],
+        status: "done"
+      },
+      {
+        date: "17 NOV 2026",
+        phase: "Phase 11 · Auth",
+        title: "Password + OTP + Google login",
+        summary:
+          "The golden-path auth flow adds password login, SUPERADMIN OTP, CLIENT Google login and a same-origin cookie contract.",
+        actions: ["bfac504 frontend auth", "39a1265 backend auth"],
+        decision: "Different roles need different proof, but one session boundary.",
+        evidence: [{ label: "Frontend auth", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/bfac504" }, { label: "Backend auth", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/39a1265" }],
+        status: "done"
+      },
+      {
+        date: "18 NOV 2026",
+        phase: "Phase 12 · Client signup",
+        title: "Self-service client onboarding and owned orders",
+        summary:
+          "CLIENT signup, order ownership, track removal and PDF length fixes make the portal usable by real customers.",
+        actions: ["b796e12 signup/ownership", "110faf6 portal flow", "2a91517 PDF fix"],
+        decision: "A portal needs a safe self-service path before it needs more features.",
+        evidence: [{ label: "Signup/ownership", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b796e12" }, { label: "Portal flow", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/110faf6" }],
+        status: "done"
+      },
+      {
+        date: "19 NOV 2026",
+        phase: "Phase 13 · Bilingual",
+        title: "/en and /id locale routing",
+        summary:
+          "The site moves to locale-prefixed routes with dictionaries, locale cookies, country/language negotiation and localized legal/portal pages.",
+        actions: ["26c2266 locale routes + Indonesian copy", "Proxy negotiation"],
+        decision: "Bilingual strategy is a route contract, not a client-side toggle.",
+        evidence: [{ label: "Locale routing", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/26c2266" }],
+        status: "done"
+      },
+      {
+        date: "20 NOV 2026",
+        phase: "Phase 14 · Landing",
+        title: "System copy, services marquee and favicon",
+        summary:
+          "The landing is rewritten around engineering/system positioning, with client-facing services and a real DFD favicon.",
+        actions: ["3ebd1b9 landing copy", "3fc5f45 services/favicon"],
+        decision: "Sell the delivery system, not generic agency adjectives.",
+        evidence: [{ label: "Landing copy", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/3ebd1b9" }],
+        status: "done"
+      },
+      {
+        date: "21–23 NOV 2026",
+        phase: "Phase 15 · API safety",
+        title: "Pin production and fail previews closed",
+        summary:
+          "Preview builds reject localhost and production targets; production accepts only the pinned agents-proxy origin. Docs and tests land with the change.",
+        actions: ["941323e preview fail-closed", "7c74f6d production pin", "d2b876d production pin at capture"],
+        decision: "A preview must never be able to read live agency data.",
+        evidence: [{ label: "Preview guard", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/941323e" }, { label: "Production pin", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/7c74f6d" }],
+        status: "done"
+      },
+      {
+        date: "24 NOV 2026",
+        phase: "Phase 16 · Platform boundary",
+        title: "Architecture and performance baseline",
+        summary:
+          "AgentsProxy closes tenant/feature/manifest boundaries and records the first production stability/performance baseline for the shared API.",
+        actions: ["5078223 boundary closure", "docs/PERF-BASELINE-2026-11.md"],
+        decision: "Measure the shared backend before claiming performance or scale.",
+        evidence: [{ label: "Boundary closure", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/5078223" }, { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" }],
+        status: "done"
+      },
+      {
+        date: "28–29 NOV 2026",
+        phase: "Phase 17 · Security",
+        title: "Least privilege reaches live",
+        summary:
+          "PR #166 lands the agency_runtime least privilege, same-origin mutation guards, role fixes, API-key lifecycle and security migrations. Live API 7114283 includes the hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
+        actions: ["58e4596 security hardening", "7114283 live API includes #166", "ea35267 origin/main adds #178"],
+        decision: "Ship the security layer before the next content release, then close the restore-grants gap.",
+        evidence: [{ label: "Security hardening", href: "https://github.com/davinakmalyasha/AgentsProxy/pull/166" }, { label: "Agency runtime design", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/HARDENING-2026-11.md" }],
+        status: "done"
+      },
+      {
+        date: "29 NOV 2026",
+        phase: "Phase 18 · Contract fix",
+        title: "OTP/RBAC compatibility committed",
+        summary:
+          "Frontend e963761 lands legacy/new OTP challenge adapters, EDITOR content access, safe redirects and 12 Node tests. The tree is clean and the same commit is live; there is still no frontend CI.",
+        actions: ["e963761 on main + live", "12 Node tests pass", "No frontend CI workflow"],
+        decision: "Commit the auth fix with its tests; treat deployment and CI as separate gates.",
+        evidence: [{ label: "Frontend contract fix", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/e963761" }],
+        status: "done"
+      },
+      {
+        date: "30 NOV 2026",
+        phase: "Phase 19 · Restore",
+        title: "Restore-grants fix merged, not live",
+        summary:
+          "origin/main ea35267 merges the #178 restore-grants fix (6ad765b). Live API 7114283 is one merge behind; the local tree is clean.",
+        actions: ["ea35267 origin/main", "6ad765b restore grants", "Live 7114283"],
+        decision: "Do not call the restore fix live until the deploy gate promotes it.",
+        evidence: [{ label: "Restore-grants merge", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/6ad765b" }],
+        status: "current"
+      }
+    ],
+    optimizationTitle: "Delivery model, tenancy and live proof",
+    optimizationDescription:
+      "What the platform actually does, how the two tenancy models differ, and what is live versus committed.",
+    optimizationTables: [
+      {
+        title: "Current platform inventory",
+        description: "Clean current trees, current live deployment and current public data.",
+        columns: ["Surface", "Measured", "Method"],
+        rows: [
+          { label: "Frontend history", values: ["64 commits", "main · e963761"] },
+          { label: "Page files", values: ["25", "16 admin + 9 localized site"], emphasis: true },
+          { label: "Rendered URLs", values: ["34", "16 admin + 9 × 2 locales"], emphasis: true },
+          { label: "Frontend tests", values: ["12 tests / 2 files", "committed · no frontend CI"], emphasis: true },
+          { label: "Agency API", values: ["121 route patterns", "61 admin · 22 agent · 22 MCP tools"], emphasis: true },
+          { label: "Agency tables", values: ["26", "Postgres public agency domain"] },
+          { label: "Agency tests", values: ["38", "12 test files at HEAD"], emphasis: true },
+          { label: "Live surface", values: ["e963761 / 7114283", "frontend / API"], emphasis: true },
+          { label: "Public data", values: ["0 projects / 0 packages / 0 articles", "live GET · Centrum card pending"] }
+        ],
+        footnote: "Local frontend e963761 clean; local backend 6ad765b clean; origin/main ea35267. Live API 7114283 is one merge behind (#178 restore-grants).",
+        emphasisLast: false
+      },
+      {
+        title: "Agency plane vs project tenant",
+        description: "One runtime, two explicit tenancy models — not one label applied to everything.",
+        columns: ["Boundary", "DFD agency plane", "Centrum project tenant"],
+        rows: [
+          { label: "Route", values: ["/api/v1/*", "/v1/p/centrum/*"] },
+          { label: "Schema", values: ["public agency tables", "project_centrum"] },
+          { label: "Tenancy", values: ["single agency · no RLS", "tenant_id · FORCE RLS"], emphasis: true },
+          { label: "Identity", values: ["JWT/OTP/Google + API keys", "project staff sessions"] },
+          { label: "Data", values: ["26 agency tables", "18 project tables · 71 endpoints"] },
+          { label: "Shared runtime", values: ["same Go binary · Postgres · Redis", "same Go binary · Postgres · Redis"] },
+          { label: "CORS row", values: ["dfd-agency paused · not a customer", "real project tenant"], emphasis: true }
+        ],
+        footnote: "AgentsProxy is the shared multi-tenant runtime; DFD is the single-agency operator; Centrum is the first project tenant.",
+        emphasisLast: false
+      },
+      {
+        title: "Freelance delivery model and agent surface",
+        description: "Where the platform removes repeatable work, and where a human still owns the decision.",
+        columns: ["Stage", "Platform surface", "Agent operation", "Human boundary"],
+        rows: [
+          { label: "Acquire", values: ["bilingual site · packages · WhatsApp CTA", "read/update leads, projects, articles", "positioning, pricing, sales"] },
+          { label: "Order", values: ["signed-in brief · manual invoice", "read/update orders, milestones", "scoping, payment confirmation"] },
+          { label: "Deliver", values: ["order → project · milestones · notes", "create/update milestones, notes, activity", "design and build"] },
+          { label: "Approve", values: ["client portal · documents · requests", "read/update requests", "client approval"] },
+          { label: "Operate", values: ["admin · clients · content · hosting", "read/update projects/articles; send email/WhatsApp", "business decisions, money"] },
+          { label: "Automate", values: ["Stark dfd_bridge · 22 MCP tools", "non-money, scoped, client-create approval", "owner approval"], emphasis: true }
+        ],
+        footnote: "Tool names from internal/agency/mcpserver; no money operations. Stark uses /api/agent/* with DFD_API_URL/DFD_API_KEY.",
+        emphasisLast: false
+      },
+      {
+        title: "Auth and role boundary",
+        description: "The current committed code and the live deployment are now aligned except for the restore-grants fix.",
+        columns: ["Control", "Current code", "Live e963761 / 7114283"],
+        rows: [
+          { label: "Human session", values: ["httpOnly JWT, 24h max, 7-day cap", "same"] },
+          { label: "SUPERADMIN", values: ["password + 6-digit email OTP", "same"] },
+          { label: "CLIENT", values: ["password or Google", "same"] },
+          { label: "EDITOR", values: ["content routes + content API (articles/packages/projects/promos)", "same after e963761"], emphasis: true },
+          { label: "Agency DB role", values: ["dedicated agency_runtime, NOBYPASSRLS", "included in #166"], emphasis: true },
+          { label: "Mutations", values: ["SameOrigin wrapper", "included in #166"] },
+          { label: "API keys", values: ["lifecycle routes + CIDR", "included in #166"] },
+          { label: "OTP contract", values: ["legacy userId + new otpToken", "frontend e963761 + live API"] }
+        ],
+        footnote: "origin/main ea35267 adds the #178 restore-grants fix; live 7114283 does not include it yet. Both repositories are clean and committed.",
+        emphasisLast: false
+      },
+      {
+        title: "Current live truth",
+        description: "What a visitor and a machine client can actually see at the 30 Nov review.",
+        columns: ["Surface", "Current truth", "Boundary"],
+        rows: [
+          { label: "Frontend", values: ["e963761 live", "bilingual public, portal, admin"] },
+          { label: "API", values: ["7114283 live", "db + redis healthy"] },
+          { label: "Local backend", values: ["6ad765b clean", "origin/main ea35267"] },
+          { label: "Packages", values: ["0", "pricing cards empty"], emphasis: true },
+          { label: "Projects", values: ["0", "Centrum card pending publish"], emphasis: true },
+          { label: "Articles", values: ["0", "no public article proof"], emphasis: true },
+          { label: "Frontend CI", values: ["none", "12 tests pass locally"], emphasis: true },
+          { label: "Payments", values: ["manual invoice", "no online gateway"] }
+        ],
+        footnote: "Live reads captured at the 30 Nov review. A Vercel redeploy may be required for the new project to pass the one-hour ISR cache.",
+        emphasisLast: false
+      },
+      {
+        title: "Honest limitations",
+        description: "The platform is real, but the public proof and several integrations are still incomplete.",
+        columns: ["Area", "Limitation", "Impact"],
+        rows: [
+          { label: "Public packages", values: ["0 live", "pricing section has no cards"], emphasis: true },
+          { label: "Public articles", values: ["0 live", "no long-form proof"], emphasis: true },
+          { label: "Public projects", values: ["0 live", "Centrum card is the next publish"], emphasis: true },
+          { label: "Order create", values: ["authenticated POST 500s with Idempotency-Key", "pgx *int64 into $2::text advisory lock"], emphasis: true },
+          { label: "Contract drift", values: ["PUT vs PATCH, field mismatch", "admin edits can drop data"] },
+          { label: "Shared contracts", values: ["partial runtime adoption", "validation still diverges"] },
+          { label: "Payments", values: ["Midtrans removed", "manual invoice/WhatsApp only"] },
+          { label: "Providers", values: ["WhatsApp/AI copy stubs", "no live automated delivery"] },
+          { label: "Background worker", values: ["disabled on Vercel", "nudges/outbox not guaranteed"] },
+          { label: "Releases", values: ["no Git tags/releases", "commit/deploy is the release marker"] },
+          { label: "Frontend CI", values: ["none", "12 tests never run automatically"], emphasis: true }
+        ],
+        footnote: "One real client proves the model, but the public DFD project card is still pending. The empty projects/packages/articles and the missing CI are visible, not hidden.",
+        emphasisLast: false
+      }
+    ],
+    outcomes: [
+      {
+        title: "A complete four-surface agency product",
+        detail: "Bilingual public site, order intake, client workspace and admin back office are one product with separate role journeys."
+      },
+      {
+        title: "Orders become deliverable projects",
+        detail: "The backend connects orders, projects, milestones, activities, resources, invoices/contracts and client approvals instead of leaving delivery in email threads."
+      },
+      {
+        title: "A real auth contract, committed and live",
+        detail: "Superadmin OTP, client password/Google, editor content routes, JWT cookies, token-version revocation and machine API keys are implemented. Frontend e963761 and live API 7114283 carry the contract; the 12 Node tests and 38 agency tests pass."
+      },
+      {
+        title: "Production API safety",
+        detail: "The frontend pins one API origin and fails previews closed rather than letting a staging build read live agency data."
+      },
+      {
+        title: "A repeatable freelance operating model",
+        detail: "One Go/Postgres runtime, one acquisition-to-portal pipeline and one admin surface remove the per-client infrastructure that makes bespoke freelance delivery expensive."
+      },
+      {
+        title: "Centrum is the first client and first project tenant",
+        detail: "Centrum runs as project_centrum with tenant_id and FORCE RLS on the same runtime. It is the first real client delivery; the DFD public project card is the next publish step, not a seeded logo or a template demo."
+      },
+      {
+        title: "Stark can operate the non-money surface",
+        detail: "Stark's dfd_bridge and the mirrored 22 MCP tools read and update leads, orders, milestones, notes, projects and articles. Money is excluded; client creation needs owner approval."
+      },
+      {
+        title: "The proof is bounded",
+        detail: "The live catalogue starts with one project and zero packages/articles. Contract drift, missing frontend CI, stub providers and the restore-grants deploy gap are disclosed instead of papered over."
+      }
+    ],
+    learnings: [
+      "Multi-tenancy is a route/schema/RLS contract, not a label. The agency plane and the project tenant should not share the same assumption.",
+      "Authorization must live at the backend. A proxy can redirect for UX, but it cannot be the role boundary.",
+      "Deploy ordering matters for auth. A new OTP contract needs the frontend adapter in the same release window.",
+      "A pinned production API and fail-closed previews are cheap insurance against reading live client data from a preview.",
+      "A productized freelance business is an operations problem: acquisition, scoping, delivery, approvals, invoicing and follow-up. The portal is the product; the site is the storefront.",
+      "Agent automation is only safe when the tool surface excludes money and has explicit scopes and approval.",
+      "A shared runtime lowers cost but concentrates blast radius; least privilege and live/local discipline matter.",
+      "Public proof must be real. One real client beats a grid of invented logos.",
+      "Historical performance claims age quickly; current bundle size and latency must be measured separately."
+    ],
+    nextSteps: [
+      "Publish Centrum as the first DFD project, then publish real packages and at least one article; all three public collections are still empty.",
+      "Deploy origin/main ea35267 (#178 restore-grants) through the gate and verify the live API version changes.",
+      "Add a frontend CI workflow for the 12 Node tests.",
+      "Fix the frontend lint gate and keep it as a release check.",
+      "Fix the intake advisory-lock parameter encoding ($2::text receives *int64) and add a store-level order test; authenticated checkout with an Idempotency-Key currently 500s wherever this code runs.",
+      "Reconcile admin contract drift: PATCH package updates, field names, settings, draft/inactive lists and editor API permissions.",
+      "Keep Stark's dfd_bridge non-money and add integration tests for both the live and local targets.",
+      "Implement real WhatsApp/AI-copy providers or remove the administrative stubs from the product promise.",
+      "Decide whether the agency background worker should run on Vercel cron or be removed from the live promise.",
+      "Consider a long-form Centrum article on DFD once the project card has a testimonial or a second client."
+    ],
+    evidence: [
+      { label: "Frontend repository", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite" },
+      { label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" },
+      { label: "Frontend README", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/README.md" },
+      { label: "Agency API router", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/router.go" },
+      { label: "AgentsProxy architecture", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/ARCHITECTURE.md" },
+      { label: "MCP server", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/mcpserver/mcpserver.go" },
+      { label: "Agent API contract", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/agent/types.go" },
+      { label: "Stark dfd_bridge", href: "https://github.com/davinakmalyasha/Stark_PersonalAgents/blob/master/backend-rs/crates/stark-tools/src/dfd.rs" },
+      { label: "Centrum repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" },
+      { label: "Centrum live", href: "https://centrum-badminton.vercel.app" },
+      { label: "Shared contracts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/tree/main/shared/src" },
+      { label: "Next API pin", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/api-origin.mjs" },
+      { label: "Next rewrite", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/next.config.mjs" },
+      { label: "Locale/auth proxy", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/src/proxy.ts" },
+      { label: "Frontend e963761", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/e963761" },
+      { label: "Restore-grants ea35267", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/ea35267" },
+      { label: "Security hardening #166", href: "https://github.com/davinakmalyasha/AgentsProxy/pull/166" },
+      { label: "Live site", href: "https://dfdagency.vercel.app/en" },
+      { label: "Live API", href: "https://agents-proxy-nine.vercel.app/healthz" },
+      { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" },
+      { label: "Agency migrations", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/internal/db/migrations" },
+      { label: "Client signup/ownership", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b796e12" }
+    ]
+  },
+  {
+    id: 7,
+    title: "Centrum Badminton — Venue Operations Platform",
+    category: "Client Work · Venue SaaS",
+    year: "2026",
+    num: "04",
+    status: "Deployed",
+    description:
+      "Public landing page and staff PWA for a Cirebon badminton arena, backed by a project-scoped Go/AgentsProxy API for bookings, cash/QRIS, kantin, reports, push and a data-grounded AI assistant.",
+    tagline:
+      "The booking desk, the court schedule and the money ledger in one staff PWA.",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript 5.9",
+      "Tailwind CSS 4",
+      "Go 1.27",
+      "Chi",
+      "PostgreSQL",
+      "Redis 8",
+      "pgx",
+      "Google ADK",
+      "Supabase Edge",
+      "pg_cron",
+      "PWA",
+      "Web Push",
+      "Vercel",
+      "Vitest"
+    ],
+    images: [
+      "/imgOrIcon/projects/centrum/centrum-cover.svg",
+      "/imgOrIcon/projects/centrum/centrum-landing.png",
+      "/imgOrIcon/projects/centrum/centrum-dashboard.png",
+      "/imgOrIcon/projects/centrum/centrum-schedule.png",
+      "/imgOrIcon/projects/centrum/centrum-booking.png",
+      "/imgOrIcon/projects/centrum/centrum-payments.png",
+      "/imgOrIcon/projects/centrum/centrum-reports.png",
+      "/imgOrIcon/projects/centrum/centrum-kantin.png",
+      "/imgOrIcon/projects/centrum/centrum-ai.png",
+      "/imgOrIcon/projects/centrum/centrum-architecture.svg"
+    ],
+    imageCaptions: [
+      "The official Centrum Badminton Arena mark and the two-repository platform inventory.",
+      "Public landing: bilingual ID/EN, live pricing, availability and WhatsApp booking from a seeded local stack.",
+      "Owner dashboard: today's court payments, kantin revenue, bookings, occupancy and live-court state.",
+      "Schedule: eight seeded facilities, day/evening pricing bands and database-backed maintenance blocks.",
+      "New booking: court/date/time selection, customer details and a server-priced confirmation summary.",
+      "Payments on an empty seeded day: Rp0, zero transactions and a clear booking CTA instead of invented revenue.",
+      "Financial report: monthly court revenue, expenses, court-only net and occupancy from seeded data.",
+      "Kantin POS: six seeded products with stored prices, stock and category filters.",
+      "AI assistant: role-aware prompt suggestions; no model response is fabricated in the screenshot.",
+      "Next.js owns the staff session and UI contract; AgentsProxy owns tenant data, booking rules, money writes and the ADK runtime."
+    ],
+    galleryTitle: "Inside the venue desk",
+    galleryDescription:
+      "Real screens captured from the committed frontend/backend running against an isolated seeded PostgreSQL + Redis stack, plus the two-repository architecture.",
+    linkGithub: "https://github.com/davinakmalyasha/CentrumBadminton",
+    linkDemo: "https://centrum-badminton.vercel.app",
+    role: "Freelance Engineer",
+    timeline: "22 Aug 2026 — Now",
+    overview:
+      "Centrum Badminton Arena is a public booking site plus an internal operations PWA for a Cirebon venue. The Next.js frontend handles the landing page, staff UI, server actions and same-origin API shims. The backend lives in the separate AgentsProxy repository: a Go/chi project tenant that owns staff auth, court availability, bookings, cash/QRIS payments, kantin stock and sales, reports, push reminders and the ADK-powered assistant.",
+    context: [
+      "Centrum is two products in one deployment. The public landing is bilingual, shows date-aware prices and availability, and sends visitors to a WhatsApp deep link. The staff PWA covers the daily operating loop: dashboard, court timeline, manual booking, customer and payment ledgers, recurring series, blocks, expenses, owner settings, kantin POS/stock, financial reports and an AI assistant. The UI is mobile-first and installable, but authenticated HTML is private/no-store and is never cached by the service worker.",
+      "The frontend main is 4843d1c with 98 commits, including staff MFA and secure enrollment. The working tree still has 10 unrelated changes across reports, customers, payments, navigation and guard plus two untracked components. It contains 21 page files, six same-origin API route files and 209 Vitest cases across 17 files; the current run is 208 pass and one appnav failure against the dirty pegawai settings route. The backend is AgentsProxy: the local baseline is 6ad765b / origin/main ea35267, and live is 7114283. Its Centrum project has 13 feature modules, 71 custom endpoint registrations, 18 project tables, 92 Go test functions and 19 domain tools plus the global tenant_info tool. At current local HEAD, Centrum uses 71 custom endpoints plus 25 shared endpoints: five project records routes and 20 global auth/agent/push/report routes.",
+      "The platform began on 22 August 2026 with a Next.js/Supabase/Gemini implementation. On 29 September it moved to the AgentsProxy connector and proxy agent endpoint; the backend then gained tenant-scoped sessions, durable delivery, an ADK runtime and project-schema isolation. In October it added push, scheduled logical backups/restore smoke and deferred report jobs; backup encryption/offsite controls arrived later. In November, Centrum moved to /v1/p/centrum and project_centrum, added deploy gates and a measured performance program. The live frontend and backend are deployed on Vercel; the public site and health endpoints are reachable.",
+      "The backend safety layer is committed and live API 7114283 includes the #166 hardening: staff MFA, human approval for mutating agent tools, token metering, least-privilege database roles and one-use report tickets. The local branch ops/restore-grants at 6ad765b and origin/main ea35267 add the #178 restore-grants fix; live is one merge behind. The Centrum frontend MFA flow is committed at 4843d1c, but its Vercel deployment is not verified. The working tree still has 10 unrelated changes and one appnav failure, while agent approvals and metering UX remain absent."
+    ],
+    scope: [
+      "Public site: ID/EN landing, date-aware day/evening pricing, availability board, facilities/location/reviews, SEO/JSON-LD and WhatsApp booking.",
+      "Staff operations: dashboard, schedule timeline, booking create/extend/confirm/check-in/complete/cancel/no-show, customers, notes and court blocks.",
+      "Money: cash/QRIS payment ledger, partial/overpayment checks, tombstones, court revenue, expenses and CSV/XLSX exports.",
+      "Kantin: POS, products, stock ledger, atomic sales, void/restore, COGS/top-product reporting and sales history.",
+      "Recurring and settings: weekly series generation/pause/end, facilities, pricing, operating hours, staff accounts and role-aware navigation.",
+      "AI and reporting: ADK chat, role-tiered tools, closing summaries, synchronous/deferred Excel reports and download tickets.",
+      "Platform: PWA/offline shell, Web Push registry and Edge delivery, project-scoped Go API, PostgreSQL/RLS, Redis quotas/cache, CI/deploy/backup drills."
+    ],
+    constraints: [
+      "Two repositories: the frontend never contains database, LLM, service-role or VAPID private keys; all privileged calls go through Next.js server code.",
+      "Frontend session cookie max-age is 30 days, but AgentsProxy enforces a 7-day session TTL. The README's 30-day claim and layout's 'permanent' comment are stale.",
+      "The live backend is 7114283; the local baseline is 6ad765b / origin/main ea35267. The #166 safety layer is live; #178 is local. MFA is committed at 4843d1c, but its deployment is unverified, the current suite has one appnav failure, and approvals/metering remain unintegrated.",
+      "Pegawai can create payments, but backend payment list/get/patch/delete are owner-only; the owner-only read/precheck breaks intended staff payment/report flows.",
+      "Frontend kantin aggregates/exports include voided sales in several views even though backend money aggregates exclude them; court-only 'net' excludes COGS and payroll.",
+      "Normal frontend writes do not send Idempotency-Key even though the backend supports optional keys for bookings, payments, kantin sales and member top-ups.",
+      "WhatsApp booking is a real deep link, but booking notifications are only queued/logged; no customer WhatsApp message is actually transmitted.",
+      "There is no WebSocket data path. Availability polls every five seconds, pauses when hidden, and is bounded by a 10-second origin cache and 30-second public edge cache.",
+      "Agent availability omits court blocks, stock tools use sports_inventory instead of the POS's sports_kantin_products, and public-chat relay does not forward the backend's anonymous cookie."
+    ],
+    challenges: [
+      "Preventing double bookings while several staff members create, extend, cancel and block the same court slots.",
+      "Keeping quoted price, final booking price, payments and reports consistent across partial payments and edits.",
+      "Making kantin sales and stock changes atomic so a retry cannot create a second sale or silently lose inventory.",
+      "Keeping owner and pegawai permissions aligned across a separate Next.js frontend and Go backend.",
+      "Delivering availability, push, reports and AI on a low-cost serverless stack without pretending queued work is live delivery.",
+      "Measuring latency and cold starts honestly when edge/network time dominates the Go handler.",
+      "Layering MFA, approvals, metering and least-privilege roles without shipping a backend contract the frontend cannot use."
+    ],
+    solutions: [
+      "A PostgreSQL GiST exclusion constraint rejects overlapping live bookings; court-block triggers and compare-and-set status updates backstop the handler.",
+      "Server-side date-aware pricing, row locks, effective-price checks, payment tombstones and database triggers recalculate unpaid/partial/paid state.",
+      "One tenant transaction writes the sale, items, guarded stock updates and movements; void locks the sale and restores only tracked stock.",
+      "Next.js keeps the bearer token in an httpOnly cookie and forwards it server-side; AgentsProxy resolves the live user/role on every request and applies RLS plus feature gates.",
+      "Five-second polling with hidden-tab pause, bounded public caches, durable notify/report jobs, Edge drivers and explicit degraded states instead of fake success.",
+      "Server-Timing, instance IDs, cache-busted probes and traffic-derived SLO histograms separate application, database, Redis, edge and cold-start costs.",
+      "The new safety layer is not a clean release until the committed MFA frontend is green, approval inboxes/retries and metering UX are added, and both repositories pass the release gate."
+    ],
+    highlights: [
+      { label: "Commits", value: "98 + 417", note: "frontend + shared backend" },
+      { label: "Frontend pages", value: "21", note: "18 protected staff pages" },
+      { label: "Project tables", value: "18", note: "project_centrum + FORCE RLS" },
+      { label: "Tests", value: "209 + 92", note: "208 pass · 1 appnav failure" }
+    ],
+    architecture: {
+      summary:
+        "Centrum is a Next.js 16 frontend and a project-scoped Go/chi backend in AgentsProxy. The browser talks to Next.js; server components, actions and six same-origin shims forward an httpOnly session token to /v1/p/centrum, /v1/auth, /v1/agent and /v1/reports. PostgreSQL holds project_centrum plus staff/ADK sessions, clients and usage; Redis holds agent history, quota, rate limits, caches and report tickets. An OpenAI-compatible provider runs the ADK assistant with 19 Centrum tools. Supabase Edge/pg_cron drives push reminders and deferred reports. The MFA frontend is committed at 4843d1c, but its deployment is unverified; approval/metering UX is still absent, and the local safety layer is not a clean cross-repo release.",
+      diagram: "/imgOrIcon/projects/centrum/centrum-architecture.svg",
+      components: [
+        {
+          name: "Next.js frontend",
+          tech: "CentrumBadminton · Next.js 16.4.6 · React 19 · TypeScript · Tailwind 4",
+          role: "Public landing, login, 18 protected staff pages, server actions, metadata/SEO and the installable PWA shell. It owns presentation and the browser session cookie, not business truth."
+        },
+        {
+          name: "Same-origin edge",
+          tech: "src/app/api · src/proxy.ts · six shim files · eight exported methods",
+          role: "Availability, health, public chat, push subscription and report export/download relays. CSP nonces, private/no-store staff HTML and server-side token forwarding live here."
+        },
+        {
+          name: "Project API",
+          tech: "AgentsProxy · Go/chi · /v1/p/centrum · 13 modules · 71 endpoints",
+          role: "Availability, bookings, court blocks, customers, expenses, facilities, inventory, kantin, members, payments, pricing, series and users, plus shared tenant records."
+        },
+        {
+          name: "Identity and tenant boundary",
+          tech: "/v1/auth · public.staff_sessions · project router · feature gates · RLS",
+          role: "Email/password login, live role/is_active resolution, owner/pegawai checks, tenant quarantine, project/schema pinning and per-client/project rate limits."
+        },
+        {
+          name: "PostgreSQL record",
+          tech: "project_centrum · 18 tables · pgx · tenant transactions · FORCE RLS",
+          role: "Bookings, payments, kantin, members, pricing, series, users and tenant records, with exclusion constraints, triggers, tombstones and explicit tenant predicates."
+        },
+        {
+          name: "Redis and agent runtime",
+          tech: "Redis 8 · ADK sessions · 19 Centrum tools · role-tiered caps",
+          role: "Agent history/quota counters, rate limits, cache/singleflight and report tickets. Staff and ADK sessions are PostgreSQL-backed; the assistant is bounded by turn time, model-call and daily-call caps."
+        },
+        {
+          name: "Jobs, push and reports",
+          tech: "pg_cron · Supabase Edge · private report storage · Web Push",
+          role: "Reminder delivery, deferred Excel jobs, report reaping and push endpoint pruning. Booking notifications remain queue/log infrastructure rather than live WhatsApp delivery."
+        },
+        {
+          name: "Local safety commit",
+          tech: "AgentsProxy 6ad765b · MFA · approvals · metering · least-privilege roles",
+          role: "Adds staff TOTP, single-use tool approvals, token reservations, split runtime roles and one-use report tickets. It builds and passes Centrum tests. MFA UI is committed at 4843d1c, but deployment is unverified; approvals/metering remain unintegrated and the release is not a clean cross-repo gate."
+        }
+      ],
+      flow: [
+        "A visitor loads the Next.js landing page or a staff member opens /app. The optimistic proxy checks cookie presence only; the protected layout validates the session through /v1/auth/me.",
+        "Login posts tenant_id/email/password to AgentsProxy. Next.js stores the returned bearer token in an httpOnly __Host-proxy_session cookie in production; browser JavaScript never reads it.",
+        "A page or server action calls proxyFetch. Next.js attaches X-Session-Token from the cookie, or an optional client-token cookie, and calls the Go origin with no-store semantics.",
+        "AgentsProxy hashes the token, resolves public.staff_sessions and the live project user, checks tenant status/features/role, then enters a tenant transaction with app.tenant_id and the project search_path.",
+        "Booking creation resolves the active pricing rule inside the transaction, ignores ordinary client price while honoring an owner-only override, checks blocks and inserts the booking. The GiST exclusion constraint rejects overlaps with SQLSTATE 23P01 → HTTP 409.",
+        "Payment create locks the booking, computes effective price and already-paid total, rejects overpayment and writes a tombstone-aware ledger; triggers recalculate payment_status.",
+        "Kantin sale creation validates products, aggregates duplicate lines, inserts the sale/items, guards stock updates and writes movements in one transaction. Void locks and reverses only tracked stock.",
+        "The browser polls the same-origin availability shim every five seconds while visible. The backend includes bookings and blocks; origin and edge caches bound freshness rather than guaranteeing it.",
+        "AI chat goes through /v1/agent into ADK. The runtime derives tenant/role server-side, loads the role-tiered tool set, applies concurrency/turn/model-call/daily caps and stores sessions per tenant/role/user.",
+        "Push subscriptions use a same-origin shim that forwards the httpOnly token. pg_cron/Edge handles reminders and deferred report jobs; private storage plus short-lived tickets serve Excel downloads."
+      ],
+      boundaries: [
+        "The frontend contains no database, LLM, service-role or private VAPID key; NEXT_PUBLIC_* values are public by design.",
+        "AgentsProxy is the final authorization and pricing authority. Hidden owner menus are not a security boundary, and the current pegawai payment mismatch is documented rather than disguised.",
+        "The browser cookie lasts 30 days while the backend session lasts 7; effective access ends at the backend TTL unless the session is refreshed/reissued.",
+        "Every project table is intended to have ENABLE + FORCE ROW LEVEL SECURITY, with explicit tenant predicates and schema pinning as additional checks.",
+        "Backend idempotency is optional and keyed per operation; the current frontend connector does not send Idempotency-Key, so normal UI retries are not fully protected.",
+        "The service worker never caches /app HTML; authenticated responses are private/no-store, and only the offline shell/static assets are cached.",
+        "Availability is polling with bounded caches, not a WebSocket stream or a five-second freshness SLA.",
+        "WhatsApp notifications are not live delivery; push/report jobs are real infrastructure, but customer messaging still needs a provider integration.",
+        "MFA is committed at frontend 4843d1c, but its live deployment is unverified; the current 209-test run has one appnav failure and approval/metering UI is still missing."
+      ],
+      recovery: [
+        "Backend timeout/5xx is shown as an honest data-unavailable state, not an empty list or forced logout; only definitive auth failures redirect to login.",
+        "Booking conflicts return 409; tenant transactions retry PostgreSQL deadlocks up to three times with bounded backoff.",
+        "Payment deletion is a tombstone and triggers recalculate status; kantin void is guarded and restores tracked stock through explicit movements.",
+        "Deferred report jobs are claimed, retried up to three attempts, reaped when stale and stored privately; the current local safety layer uses a 10-minute one-use ticket. The live deployment's ticket TTL was not re-verified.",
+        "Web Push delivery uses bounded attempts, prunes 404/410 endpoints and holds missing subscriptions without burning retries.",
+        "Production backups run at two two-hour offsets, include ownership/ACLs, restore into scratch PostgreSQL and smoke as app_runtime; PITR is intentionally not enabled.",
+        "Deploy stages a production build without an alias, smokes the staged URL, promotes it, smokes the alias and restores the previous deployment if post-promotion checks fail.",
+        "The current backend builds, but the release is not a clean cross-repo gate: the MFA frontend is committed with one failing appnav test, approval/metering responses have no UI, and the new runtime roles/environment requirements still need full CI and the production gate."
+      ]
+    },
+    decisions: [
+      {
+        title: "Separate frontend and backend repositories",
+        context:
+          "The venue needed a focused Next.js product while the Go backend also serves other frontends and machine agents.",
+        options: ["Single monorepo", "Supabase-only frontend", "Separate Next.js and AgentsProxy repositories"],
+        chosen:
+          "Keep CentrumBadminton as the frontend and implement the tenant under AgentsProxy/projects/centrum with /v1/p/centrum and project_centrum.",
+        why:
+          "The frontend stays deployable and secret-free, while the backend can enforce shared auth, tenant, quota, agent and operations contracts.",
+        tradeoff:
+          "Cross-layer role and response-shape mismatches become harder to see; the pegawai payment issue and local MFA incompatibility are direct examples."
+      },
+      {
+        title: "Keep the bearer token behind Next.js",
+        context:
+          "A browser-held token or direct database connection would make the staff PWA a much larger security boundary.",
+        options: ["Token in localStorage", "Direct Supabase/client access", "httpOnly cookie plus server-side proxy"],
+        chosen:
+          "Store the AgentsProxy token in an httpOnly __Host- cookie in production and forward it only from server components/actions/shims.",
+        why:
+          "JavaScript cannot read the credential, the backend remains the authority, and CSP/private headers can be applied consistently.",
+        tradeoff:
+          "Every privileged read/write needs a server path, and the frontend/backend session-TTL mismatch must be managed explicitly."
+      },
+      {
+        title: "One project, one schema, one route prefix",
+        context:
+          "Legacy /v1/sports aliases and public sports tables made it too easy for a project tenant to collide with platform routing.",
+        options: ["Shared public sports tables", "Vertical alias", "Project folder + project_centrum + /v1/p/centrum"],
+        chosen:
+          "A project manifest, generated imports, exact schema pinning, project-scoped sessions and /v1/p/<slug> as the only project surface.",
+        why:
+          "Routing, migrations, RLS and agent configuration all share one explicit tenant boundary.",
+        tradeoff:
+          "A larger migration cutover and stricter boot/deploy checks; the legacy alias was intentionally removed."
+      },
+      {
+        title: "Let PostgreSQL prevent double booking",
+        context:
+          "Application checks alone race when two staff members book or extend the same court at the same time.",
+        options: ["UI conflict check", "Application lock only", "GiST exclusion constraint plus transactional checks"],
+        chosen:
+          "A half-open tsrange exclusion constraint over active bookings, block triggers and compare-and-set lifecycle updates.",
+        why:
+          "The database rejects the overlap even if a handler path is missed, while adjacent slots remain valid.",
+        tradeoff:
+          "RLS/concurrency can produce deadlocks, so tenant transactions need bounded retry and clear 409 mapping."
+      },
+      {
+        title: "Server-priced, transactional money writes",
+        context:
+          "Client price/totals, partial payments and kantin stock are all places where a convenient UI shortcut can corrupt the ledger.",
+        options: ["Trust client totals", "Independent best-effort writes", "Server pricing plus one transaction per operation"],
+        chosen:
+          "Resolve price inside the booking transaction, lock payment rows, tombstone deletes and write kantin sale/items/stock/movements atomically.",
+        why:
+          "The stored price, payment status and stock ledger remain explainable after retries, edits and voids.",
+        tradeoff:
+          "More locking and trigger logic, and some invariants remain handler-only rather than database constraints."
+      },
+      {
+        title: "Role-tiered ADK tools instead of an unrestricted agent",
+        context:
+          "The assistant can read revenue, change bookings and touch stock, so model access must follow the same tenant and role rules as the UI.",
+        options: ["One full toolset for everyone", "Prompt-only restrictions", "Server-derived role tiers plus hard caps"],
+        chosen:
+          "Derive tenant/role on the server, expose 3 public / 12 pegawai / 20 owner tools including global tenant_info, and bound turns, model calls and daily usage.",
+        why:
+          "The model proposes tool calls, but identity, entitlement and budgets are enforced outside the prompt.",
+        tradeoff:
+          "Several tools still disagree with HTTP/UI semantics, and the local approval layer is not yet usable from Centrum."
+      },
+      {
+        title: "Polling plus bounded caches, not a WebSocket claim",
+        context:
+          "The venue is low-volume and serverless; a persistent socket would add infrastructure without proving fresher data.",
+        options: ["WebSockets", "Uncached polling", "Five-second polling with hidden-tab pause and bounded caches"],
+        chosen:
+          "Poll the same-origin shim while visible, cache public reads briefly at origin/edge and return degraded:true instead of painting free slots on failure.",
+        why:
+          "The product is simple and failure-honest, with measured cache/offload behavior rather than a realtime slogan.",
+        tradeoff:
+          "Freshness is bounded by cache TTLs and the UI does not provide push-based court updates."
+      },
+      {
+        title: "Gate deploys and rehearse recovery",
+        context:
+          "A Vercel auto-deploy can promote code before migrations, smoke checks or rollback are ready.",
+        options: ["Auto-deploy main", "Manual copy/paste deploy", "Stage → smoke → promote → smoke → rollback"],
+        chosen:
+          "Disable main auto-deploy, run migrate check, stage without alias, smoke, promote through the Vercel API, smoke the alias and restore the previous deployment on failure.",
+        why:
+          "The release contract is executable and the backend can roll back independently of DDL.",
+        tradeoff:
+          "More release orchestration and secrets; the new local supply-chain/role changes still need to pass the same gate."
+      }
+    ],
+    roadmap: [
+      {
+        date: "22 AUG 2026",
+        phase: "Phase 00 · Frontend foundation",
+        title: "Next.js scaffold, schema and role auth",
+        summary:
+          "The original frontend starts as a Next.js 16 app with Supabase schema/RLS and owner/staff roles. This is the historical baseline, later replaced by AgentsProxy.",
+        actions: ["0a9e432 Next.js scaffold and role auth", "Original venue schema and RLS"],
+        decision: "Start with a focused venue product, not a generic booking framework.",
+        evidence: [{ label: "Initial frontend commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/0a9e432" }],
+        status: "done"
+      },
+      {
+        date: "22 AUG 2026",
+        phase: "Phase 01 · Public booking",
+        title: "Landing, availability and WhatsApp flow",
+        summary:
+          "The public site adds bilingual copy, realtime availability, pricing and a WhatsApp booking deep link.",
+        actions: ["b027b82 landing and availability", "ID/EN content and WhatsApp CTA"],
+        decision: "Keep public booking lightweight while the staff app owns the actual schedule record.",
+        evidence: [{ label: "Landing commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/b027b82" }],
+        status: "done"
+      },
+      {
+        date: "22 AUG 2026",
+        phase: "Phase 02 · Management core",
+        title: "Dashboard, schedule, bookings and payments",
+        summary:
+          "The internal app gains the daily operating loop: dashboard, court grid, booking CRUD, cash/QRIS payments and customer records.",
+        actions: ["d4f3553 management core", "Booking/payment/customer data layer"],
+        decision: "Model the venue workflow as one connected staff surface.",
+        evidence: [{ label: "Management core", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/d4f3553" }],
+        status: "done"
+      },
+      {
+        date: "22 AUG 2026",
+        phase: "Phase 03 · Owner tools",
+        title: "Blocks, recurring series, reports and expenses",
+        summary:
+          "Owner-only operations expand to court blocks, recurring bookings, CSV reports, expenses and venue settings.",
+        actions: ["ce665ee owner tools", "Series, reports/CSV, expenses and settings"],
+        decision: "Separate daily staff work from owner configuration and financial controls.",
+        evidence: [{ label: "Owner tools", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/ce665ee" }],
+        status: "done"
+      },
+      {
+        date: "22–23 AUG 2026",
+        phase: "Phase 04 · AI and PWA",
+        title: "Function-calling assistant, offline shell and push",
+        summary:
+          "The first Gemini assistant and closing-report flow land, followed by the PWA manifest, service worker, offline page, push support and icons.",
+        actions: ["1732622 AI assistant and closing report", "734d7b7 PWA/offline/push and OG assets"],
+        decision: "Make the staff tool installable and keep assistance tied to venue data.",
+        evidence: [{ label: "AI assistant", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/1732622" }, { label: "PWA", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/734d7b7" }],
+        status: "done"
+      },
+      {
+        date: "24–25 AUG 2026",
+        phase: "Phase 05 · Hardening and kantin",
+        title: "Production guards plus atomic POS and stock",
+        summary:
+          "A hardening pass adds responsive/accessibility/security fixes, then kantin POS, stock, void, COGS and reporting with database RPCs.",
+        actions: ["68a2eff production hardening", "75246c1 kantin POS", "fa71cee price/stock/atomic RPC guards"],
+        decision: "Treat kantin money and stock with the same seriousness as court bookings.",
+        evidence: [{ label: "Hardening", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/68a2eff" }, { label: "Kantin POS", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/75246c1" }],
+        status: "done"
+      },
+      {
+        date: "22 SEP 2026",
+        phase: "Phase 06 · Backend domain",
+        title: "Centrum lands in AgentsProxy",
+        summary:
+          "The Go backend adds facilities/bookings with a database no-overlap guarantee, lifecycle/payments/pricing, blocks/series/kantin, staff auth and the initial tool/report runtime.",
+        actions: ["b13a8f7 facilities + booking exclusion", "a73d9a5 lifecycle/payments/pricing", "48cee76 blocks/series/kantin", "b1f770b staff auth", "51c6b3a agent tools/reports"],
+        decision: "Move business rules behind one Go API instead of duplicating them in browser code.",
+        evidence: [{ label: "Backend booking foundation", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b13a8f7" }, { label: "Centrum domain", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/a73d9a5" }],
+        status: "done"
+      },
+      {
+        date: "29 SEP 2026",
+        phase: "Phase 07 · Proxy cutover",
+        title: "Frontend replaces Supabase and Gemini",
+        summary:
+          "The connector, data layer, auth session and AI endpoint move to AgentsProxy. Supabase clients, migrations and direct Gemini/web-push dependencies are removed.",
+        actions: ["bd4cf53 proxy connector", "e2f587b data-layer migration", "7a9b587 proxy session", "171c449 proxy agent endpoint"],
+        decision: "Keep one backend contract for staff UI, public shims and agents.",
+        evidence: [{ label: "Connector", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/bd4cf53" }, { label: "Data-layer migration", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/e2f587b" }],
+        status: "done"
+      },
+      {
+        date: "29–30 SEP 2026",
+        phase: "Phase 08 · Tenant sessions and delivery",
+        title: "Durable jobs and tenant-scoped identity",
+        summary:
+          "The backend adds serverless reminder/notification delivery, tenant-scoped session definers and a single-runtime-role migration rewrite without seeded credentials.",
+        actions: ["91064cf durable delivery", "628ac4c tenant sessions", "86de7d2 migration rewrite"],
+        decision: "Sessions and delivery must be tenant-safe before the frontend can rely on them.",
+        evidence: [{ label: "Durable delivery", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/91064cf" }, { label: "Tenant sessions", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/628ac4c" }],
+        status: "done"
+      },
+      {
+        date: "1–2 OCT 2026",
+        phase: "Phase 09 · Money and lifecycle correctness",
+        title: "No Rp0 bookings, atomic statuses and real stock",
+        summary:
+          "Pricing and lifecycle fixes remove zero-price fallback, reprice extensions, make status changes atomic, align quoted hourly rates and implement a real kantin stock ledger.",
+        actions: ["b6266b1 pricing/extension fixes", "dba7752 atomic booking status", "23a6bf5 quote/charge parity", "38d713c stock ledger"],
+        decision: "Correctness changes ship as named failure-mode fixes with regression coverage.",
+        evidence: [{ label: "Pricing fix", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b6266b1" }, { label: "Atomic lifecycle", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/dba7752" }],
+        status: "done"
+      },
+      {
+        date: "2–4 OCT 2026",
+        phase: "Phase 10 · ADK and reports",
+        title: "ADK runtime, Postgres sessions and durable exports",
+        summary:
+          "The old agent loop is replaced by ADK with proven context/tool/budget paths, Postgres-backed sessions and durable report storage; Telegram is removed.",
+        actions: ["014ecbd ADK loop", "83e924e session migration", "631f7cc delete old loop", "7426926 durable reports"],
+        decision: "Own the agent runtime contract instead of layering another framework over the old one.",
+        evidence: [{ label: "ADK loop", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/014ecbd" }, { label: "Old loop removal", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/631f7cc" }],
+        status: "done"
+      },
+      {
+        date: "14–19 OCT 2026",
+        phase: "Phase 11 · Push, backups and async reports",
+        title: "Reminders and recovery become real infrastructure",
+        summary:
+          "Push registry/driver and Edge reminders land, followed by scheduled logical backups/restore smoke and deferred Excel report jobs. Encryption and offsite controls are added later in bb7513e.",
+        actions: ["2c23959 push registry", "dd937da Edge reminder driver", "46ce8ff backup/restore", "24ce784 deferred reports"],
+        decision: "A queued job or backup is not complete until its driver/restore path is proven.",
+        evidence: [{ label: "Push registry", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/2c23959" }, { label: "Backup/restore", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/46ce8ff" }],
+        status: "done"
+      },
+      {
+        date: "31 OCT 2026",
+        phase: "Phase 12 · Frontend security",
+        title: "Nonce CSP, host-only cookie and lighter exports",
+        summary:
+          "The frontend adds per-request nonce CSP, __Host- session cookie, optional distributed rate limiting and a smaller server-only XLSX writer.",
+        actions: ["cc3e594 nonce CSP + host cookie", "2cc5b09 distributed limiter", "09c8a37 write-excel-file"],
+        decision: "Harden the browser/server boundary without pushing secrets into the client.",
+        evidence: [{ label: "CSP and cookie", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/cc3e594" }, { label: "XLSX writer", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/09c8a37" }],
+        status: "done"
+      },
+      {
+        date: "20–23 NOV 2026",
+        phase: "Phase 13 · Project isolation",
+        title: "One project, one schema, /v1/p/centrum",
+        summary:
+          "AgentsProxy introduces project folders/schemas/generated imports, moves Centrum tables to project_centrum and makes /v1/p the only project surface; the frontend cuts over in PR #18.",
+        actions: ["baffa20 project folders/schemas", "86796bf project_centrum", "8bf75c0 /v1/p only", "e3440b7 frontend route cutover"],
+        decision: "Remove legacy vertical aliases and make the tenant boundary explicit end to end.",
+        evidence: [{ label: "Project schema", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/86796bf" }, { label: "Route cutover", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/8bf75c0" }, { label: "Frontend PR #18", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/e3440b7" }],
+        status: "done"
+      },
+      {
+        date: "23–25 NOV 2026",
+        phase: "Phase 14 · Security and deploy closure",
+        title: "Tenant/auth/RLS/backup/config hardening",
+        summary:
+          "A broad hardening sequence closes route, auth, RLS, backup, config and deploy-order gaps, tenant-scopes ADK sessions/usage and adds a staged promote/rollback gate.",
+        actions: ["fa6f4f3 route/auth/RLS/backup", "07e6676 ADK tenant scope", "6a5a8c9 login/push/audit/report logs", "5078223 tenant/feature boundaries", "dbf8225 deploy gate"],
+        decision: "Turn each audit finding into a structural guard or executable release check.",
+        evidence: [{ label: "Hardening pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/fa6f4f3" }, { label: "Deploy gate", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/dbf8225" }],
+        status: "done"
+      },
+      {
+        date: "26–28 NOV 2026",
+        phase: "Phase 15 · Measured performance",
+        title: "Round-trip cuts, single-pass money and cold attribution",
+        summary:
+          "The backend reduces tenant/auth/usage round trips, collapses money summaries, adds pricing cache and stampede guards, and instruments network/app/cold latency separately.",
+        actions: ["594b18b round-trip and edge-cache pass", "9e7701d single-pass money range", "8edb179 cache/fold batch", "65f7c61 agent stampede guards"],
+        decision: "Optimize measured round trips and edge behavior, not query plans that are already sub-millisecond.",
+        evidence: [{ label: "Round-trip pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/594b18b" }, { label: "Money single-pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/9e7701d" }, { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" }],
+        status: "done"
+      },
+      {
+        date: "28 NOV 2026",
+        phase: "Phase 16 · Committed baseline",
+        title: "Local hardening commit ahead of origin",
+        summary:
+          "db8a2d9 records the exhaustive P0/P1 hardening pass, followed by bb7513e and the #166 merge. Live API 7114283 now includes that hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
+        actions: ["407 commits at db8a2d9", "92 Centrum Go tests passed", "live 7114283 includes #166; #178 local"],
+        decision: "Keep each committed local baseline distinct from production and later release-candidate work.",
+        evidence: [{ label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" }],
+        status: "done"
+      },
+      {
+        date: "28–29 NOV 2026",
+        phase: "Phase 17 · Local safety commit",
+        title: "MFA, approvals, metering and least privilege",
+        summary:
+          "Frontend 4843d1c commits staff MFA and secure enrollment. The backend safety layer is in live 7114283 via #166: staff TOTP, approvals, metering, least privilege and one-use report tickets. The current 209-test run is 208 pass / 1 appnav failure; approvals/metering UX remain absent, and the working tree still has 10 unrelated changes.",
+        actions: ["4843d1c staff MFA + enrollment", "Live 7114283 includes #166", "209 tests: 208 pass / 1 appnav failure", "Live #178 + MFA frontend deploy pending"],
+        decision: "Do not present a locally committed safety layer as shipped until the whole cross-repo contract works.",
+        evidence: [{ label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" }],
+        status: "current"
+      }
+    ],
+    optimizationTitle: "Proof of correctness and performance",
+    optimizationDescription:
+      "Database invariants, measured round-trip reductions and dated frontend/backend baselines. Production staff/agent latency and real provider delivery are not invented.",
+    optimizationTables: [
+      {
+        title: "Two-repository inventory",
+        description: "Frontend main 4843d1c and current shared backend 6ad765b.",
+        columns: ["Surface", "Measured", "Method / snapshot"],
+        rows: [
+          { label: "Frontend history", values: ["98 commits", "main · 4843d1c"] },
+          { label: "Frontend pages", values: ["21 pages", "18 protected + landing/login/offline"], emphasis: true },
+          { label: "API shims", values: ["6 files / 8 methods", "availability, health, chat, push, reports"] },
+          { label: "Frontend tests", values: ["209 tests / 17 files", "208 pass · 1 appnav failure"], emphasis: true },
+          { label: "Backend history", values: ["417 commits", "6ad765b · origin ea35267 · live 7114283"] },
+          { label: "Centrum endpoints", values: ["71 project + 25 shared", "96 relevant at local HEAD"], emphasis: true },
+          { label: "Project schema", values: ["18 tables / 20 migrations", "current local HEAD 6ad765b"] },
+          { label: "Centrum tests", values: ["92 functions / 17 files", "go test ./projects/centrum/... passed"], emphasis: true },
+          { label: "Agent tools", values: ["19 Centrum + tenant_info", "role tiers: public 3 / pegawai 12 / owner 20"] }
+        ],
+        footnote: "Local 6ad765b is clean; origin/main ea35267 is one merge ahead of live 7114283. MFA frontend is committed at 4843d1c, but deployment is unverified; approvals/metering remain unintegrated.",
+        emphasisLast: false
+      },
+      {
+        title: "Booking and money invariants",
+        description: "What prevents a bad write even when the UI is wrong or two staff members act at once.",
+        columns: ["Path", "Guard", "Limit"],
+        rows: [
+          { label: "Double booking", values: ["GiST tsrange exclusion + block trigger", "deadlocks retry; conflict maps to 409"], emphasis: true },
+          { label: "Booking price", values: ["server pricing rule inside transaction", "ordinary client price ignored; owner override honored; no rule → 400"] },
+          { label: "Lifecycle", values: ["validated transition + status predicate", "agent cancel semantics still differ"] },
+          { label: "Payments", values: ["booking row lock + paid-sum + tombstone trigger", "aggregate cap is handler-only"], emphasis: true },
+          { label: "Kantin sale", values: ["sale/items/stock/movements in one tx", "sale-total equality is application-only"] },
+          { label: "Kantin void", values: ["locked sale + second-void refusal + tracked restore", "frontend still counts some voided sales"] },
+          { label: "Member top-up", values: ["balance + ledger in one tx + scoped unique key", "no DB CHECK on balance"] },
+          { label: "Tenant isolation", values: ["schema pin + explicit predicates + FORCE RLS", "role checks are mostly handler/middleware"] }
+        ],
+        footnote: "Frontend writes do not currently send Idempotency-Key, so backend retry protection does not cover normal UI double-submits.",
+        emphasisLast: false
+      },
+      {
+        title: "Measured backend optimization",
+        description: "Production cache-busted probes and code-shape reductions recorded in docs/PERF-BASELINE-2026-11.md.",
+        columns: ["Optimization", "Before", "After", "Evidence"],
+        rows: [
+          { label: "Facilities server p95", values: ["13.80 ms", "6.88 ms", "origin probe · 27 Nov"], emphasis: true },
+          { label: "Availability server p95", values: ["14.99 ms", "7.84 ms", "origin probe · 27 Nov"], emphasis: true },
+          { label: "Pricing server p95", values: ["14.26 ms", "7.32 ms", "origin probe · 27 Nov"], emphasis: true },
+          { label: "Public Redis RTT", values: ["3 per request", "1 per request", "duplicate bucket removed"] },
+          { label: "Tenant read DB RTT", values: ["4", "1 simple-protocol query", "SET LOCAL + SELECT"] },
+          { label: "Closing report", values: ["3 sequential QueryRows", "1 row", "batch 2"] },
+          { label: "Booking PATCH", values: ["3 SELECTs of same row", "1 SELECT + CAS UPDATE", "batch 2"] },
+          { label: "Payment create", values: ["price + SUM SELECTs", "1 locked query", "batch 2"] },
+          { label: "Money range summary", values: ["10 subqueries", "7", "migration 0016"] },
+          { label: "RLS / indexes", values: ["per-row GUC / 17 unused indexes", "37 initplan policies / indexes dropped", "scale hardening"] }
+        ],
+        footnote: "Client p50 fell from roughly 90–118 ms to 63–69 ms in the parallel edge run; facilities/pricing saw 24/30 edge hits. Staff/admin/agent production SLOs remain insufficient until real traffic reaches 20 samples.",
+        emphasisLast: false
+      },
+      {
+        title: "Frontend performance baseline",
+        description: "Documented 31 Oct 2026 production landing measurements with Chromium/PerformanceObserver; not a Lighthouse score.",
+        columns: ["Metric / route", "Desktop cold", "Desktop warm", "Mobile warm"],
+        rows: [
+          { label: "TTFB", values: ["3.63 s", "1.16 s", "0.69 s"] },
+          { label: "FCP", values: ["5.06 s", "1.64 s", "1.13 s"], emphasis: true },
+          { label: "LCP", values: ["5.06 s", "1.64 s", "1.13 s"], emphasis: true },
+          { label: "CLS", values: ["0", "0", "0"] },
+          { label: "Load", values: ["5.68 s", "2.12 s", "1.93 s"] },
+          { label: "Landing first-load JS", values: ["499 KB uncompressed", "shared floor ~471 KB", "route split"] },
+          { label: "Management app JS", values: ["546 KB uncompressed", "page-specific ~30–80 KB", "authenticated"] }
+        ],
+        footnote: "Cold TTFB is the outlier. The landing chat is dynamically imported, XLSX is server-only/dynamic, and availability/Google reads are cached. /app was not measured because it requires auth.",
+        emphasisLast: false
+      },
+      {
+        title: "Verification, deployment and snapshots",
+        description: "What is proven, what is live, and what still needs a clean release gate.",
+        columns: ["Gate", "Evidence", "Result / boundary"],
+        rows: [
+          { label: "Frontend CI", values: ["historical run 45075781173", "green at 159 tests; current 209-test tree has 1 appnav failure"], emphasis: true },
+          { label: "Backend live CI", values: ["live 7114283 includes #166", "security hardening is live"], emphasis: true },
+          { label: "Local backend HEAD", values: ["6ad765b · origin ea35267", "92 Centrum tests pass"] },
+          { label: "Safety commit", values: ["MFA UI committed 4843d1c; approvals/metering absent", "frontend deploy unverified; suite not green"] },
+          { label: "Live routes", values: ["frontend 200 · health 200", "retired /v1/sports → 404; records → 401"] },
+          { label: "Backup", values: ["two two-hour offsets + restore smoke", "no PITR on the free plan"] },
+          { label: "Deploy", values: ["stage → smoke → promote → smoke", "previous deployment restored on failure"] },
+          { label: "Releases", values: ["no Git tags/releases", "frontend package 1.0.0 is not a Git release"] }
+        ],
+        footnote: "Live 7114283 is one merge behind origin/main ea35267 (#178 restore-grants). The frontend MFA is committed but not verified in production.",
+        emphasisLast: false
+      }
+    ],
+    outcomes: [
+      {
+        title: "A complete venue operating loop",
+        detail: "Public discovery, court schedule, booking lifecycle, payments, customers, blocks, recurring series, expenses, kantin, reports, settings and AI are connected in one staff PWA."
+      },
+      {
+        title: "Database-backed booking correctness",
+        detail: "Server pricing, half-open overlap exclusion, block triggers and compare-and-set lifecycle updates prevent the most expensive class of double-booking and price drift."
+      },
+      {
+        title: "Transactional money and stock",
+        detail: "Cash/QRIS ledgers, tombstones, payment-status triggers and atomic kantin sale/void flows make the stored financial and inventory state explainable."
+      },
+      {
+        title: "Measured serverless performance",
+        detail: "Public server p95 fell from about 14–15 ms to 7–8 ms by removing duplicate Redis and tenant DB round trips; edge hits and cold/network time are measured separately."
+      },
+      {
+        title: "Deploy and recovery are executable",
+        detail: "Staged promotion, smoke checks, rollback, scheduled backups, restore drills, push/report job drivers and daily performance guards are part of the platform rather than documentation-only plans."
+      },
+      {
+        title: "The safety layer is bounded honestly",
+        detail: "MFA, human approvals, metering and least-privilege roles are committed; live 7114283 includes #166. The frontend MFA deployment is unverified, #178 is local and approval/metering UI is still missing, so the full release is not called shipped."
+      }
+    ],
+    learnings: [
+      "A separate frontend/backend split only works when role and response contracts are tested together; hidden owner menus do not fix a backend 403.",
+      "A booking constraint belongs in PostgreSQL. Application checks are still useful for messages, but the database must reject the overlap under concurrency.",
+      "Payment and stock writes need one transaction and a visible ledger; a successful HTTP response is not proof that totals and inventory agree.",
+      "Polling can be the honest realtime choice on a small serverless venue, but cache TTLs must be stated instead of hidden behind a five-second slogan.",
+      "Measure round trips before tuning queries. The hot SQL was already sub-millisecond; the measurable win came from removing duplicate Redis and tenant-context calls.",
+      "Queued is not delivered. WhatsApp deep links are real customer actions; notification jobs without a provider are infrastructure, not messaging.",
+      "A committed safety layer is not a shipped release until the frontend can complete it. MFA is committed, but the suite is not green and approval/metering retries still need the full cross-repo gate."
+    ],
+    nextSteps: [
+      "Fix the appnav test and the remaining working-tree changes, then deploy the committed MFA frontend through the production gate.",
+      "Add the remaining Centrum frontend support for agent approval inbox/approve/deny/retry and metering UX; MFA enrollment/challenge/recovery is committed at 4843d1c.",
+      "Align pegawai payment/report permissions with the intended staff workflow, or make the owner-only boundary explicit in the UI and tests.",
+      "Exclude voided kantin sales from dashboard/report/export aggregates and add regression tests for revenue, COGS and profit.",
+      "Send Idempotency-Key on booking/payment/POS writes and surface retry behavior instead of relying on disabled buttons alone.",
+      "Align agent availability with court blocks and stock tools with the POS inventory; fix persona location and closing-report/skill mismatches.",
+      "Forward the backend's agent_anon cookie through the public chat relay and support deferred report-job links in the download UI.",
+      "Integrate a real WhatsApp provider if customer notifications are required, then test delivery, retries and opt-out rather than claiming queued messages are sent.",
+      "Reconcile the 30-day frontend cookie with the 7-day backend session and update stale docs, metadata, migration notes and accounting labels."
+    ],
+    evidence: [
+      { label: "Frontend repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" },
+      { label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" },
+      { label: "Frontend README", href: "https://github.com/davinakmalyasha/CentrumBadminton/blob/main/README.md" },
+      { label: "Backend architecture", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/ARCHITECTURE.md" },
+      { label: "Centrum project manifest", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/project.json" },
+      { label: "Centrum migrations", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/projects/centrum/migrations" },
+      { label: "Booking implementation", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/backend/bookings/feature.go" },
+      { label: "Kantin implementation", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/backend/kantin/feature.go" },
+      { label: "Agent tools", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/projects/centrum/agent/tools" },
+      { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" },
+      { label: "Hardening tracker", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/HARDENING-2026-11.md" },
+      { label: "Frontend performance notes", href: "https://github.com/davinakmalyasha/CentrumBadminton/blob/main/docs/PERFORMANCE.md" },
+      { label: "Frontend CI", href: "https://github.com/davinakmalyasha/CentrumBadminton/actions/runs/45075781173" },
+      { label: "Backend live CI", href: "https://github.com/davinakmalyasha/AgentsProxy/actions/runs/46128863689" },
+      { label: "Frontend initial commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/0a9e432" },
+      { label: "Frontend proxy cutover", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/bd4cf53" },
+      { label: "Backend booking constraint", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b13a8f7" },
+      { label: "Project schema cutover", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/86796bf" },
+      { label: "Live frontend", href: "https://centrum-badminton.vercel.app" },
+      { label: "Live backend health", href: "https://agents-proxy-nine.vercel.app/healthz" }
+    ]
+  },
+  {
+    id: 1,
+    title: "4Ceria — Construction Ecosystem",
+    category: "Construction & Proptech",
+    year: "2026",
+    num: "05",
+    status: "Deployed",
+    description:
+      "Construction coordination and property marketplace: seven roles bid, contracts gate milestones, every rupiah moves through a PostgreSQL escrow ledger.",
+    tagline:
+      "A Laravel marketplace became a contract-bound construction platform — then a contract-first rewrite put the API, the money and the agent on Go and PostgreSQL.",
+    techStack: [
+      "Golang",
+      "Next.js 16",
+      "React 19",
+      "TypeScript 7",
+      "PostgreSQL 17",
+      "pgx v5",
+      "Google ADK v2",
+      "DeepSeek",
+      "MCP",
+      "SSE",
+      "Tailwind CSS 4",
+      "PWA",
+      "Docker",
+      "GitHub Actions"
+    ],
+    images: [
+      "/imgOrIcon/projects/4ceria/4ceria-cover.svg",
+      "/imgOrIcon/projects/4ceria/4ceria-dashboard.png",
+      "/imgOrIcon/projects/4ceria/4ceria-project.png",
+      "/imgOrIcon/projects/4ceria/4ceria-marketplace.png",
+      "/imgOrIcon/projects/4ceria/4ceria-houses.png",
+      "/imgOrIcon/projects/4ceria/4ceria-admin.png",
+      "/imgOrIcon/projects/4ceria/4ceria-architecture.svg"
+    ],
+    imageCaptions: [
+      "The 4Ceria mark. Two application runtimes, one route contract and a PostgreSQL ledger behind every project.",
+      "The owner dashboard: active projects, open tenders, proposals and hire records in one view.",
+      "A project workspace: brief, proposals, budget, process, interviews, payments, files and the escrow summary.",
+      "The materials marketplace: supplier catalogue, quotes and orders. Delivery continues into the courier Job Radar.",
+      "The property marketplace: listings, rooms, questions and favourites share the same identity and storage rules.",
+      "The admin console: platform counts, the role breakdown and the account directory used for verification and moderation.",
+      "Seven roles, one escrow boundary. Next.js is the browser origin; Go owns the API; PostgreSQL owns identity, money and AI memory."
+    ],
+    galleryTitle: "Inside the workspace",
+    galleryDescription: "The product surface, the money boundary, and the system that connects them.",
+    linkGithub: "https://github.com/davinakmalyasha/4Ceria-4C-",
+    linkDemo: "https://4construction.vercel.app/",
+    demoLabel: "Vercel demo",
+    role: "Creator & Fullstack Engineer",
+    timeline: "Mar 2024 — Nov 2026",
+    overview:
+      "4Ceria is a construction-coordination and property marketplace in one workspace. An owner publishes a project, seven separately licensed roles — architect, contractor, MEP, structural, interior, notary and project manager — bid, negotiate their own contract and sign a milestone schedule. Materials move through suppliers and couriers, and every payment is recorded in a PostgreSQL escrow ledger. It is a contract-bound system, not a listing site.",
+    context: [
+      "4Ceria is a construction-coordination and property marketplace in one workspace. An owner publishes a project, seven separately licensed roles — architect, contractor, MEP, structural, interior, notary and project manager — bid, negotiate their own contract and sign a milestone schedule. Materials move through suppliers and couriers, and every payment is recorded in a PostgreSQL escrow ledger. It is a contract-bound system, not a listing site.",
+      "The project began in March 2024 as a plain HTML/CSS/JavaScript buy-and-sell site on a Laravel backend. It was formalized as a repository in February 2025: a Laravel/Blade house marketplace, 189 files and 31,386 lines in the first commit, with listings, rooms, photos, roles, authentication and a MySQL schema. It grew into 4C 2.0, then into a full construction platform: a seven-role tender, interviews, contracts, termins, daily logs, snags, change orders, disputes, handover and a supplier/courier marketplace. By August 2026 it was a Laravel 13 + MySQL + React 19 SPA. The route manifest exported in October captured 296 API routes.",
+      "A September 2026 audit changed the direction. The review found migration drift, money columns that disagreed, authorization bypasses and a client that could not test itself. I fixed the defects, moved money onto an exact integer value object, added SQL behaviour suites, and then rewrote the backend in Go and the frontend in Next.js 16. The Laravel route manifest and screenshots became the oracle: 296 route contracts and visual baselines were captured before the new system replaced the old one.",
+      "The current build is Go 1.27 + Next.js 16 + PostgreSQL 17. The route manifest declares 325 endpoints, PostgreSQL holds 94 tables across 32 forward-only migrations, and Ceria AI runs on Google ADK v2 with DeepSeek, 12 read-only tools, six embedded skills, two specialist agents, per-user memory and a read-only MCP boundary. The repository describes itself as a portfolio reference, not a hosted service; the public Vercel link is the pre-rewrite Vite SPA, while the Go + Next.js build runs from source."
+    ],
+    scope: [
+      "Domain: seven licensed roles, a per-role bidding board, interviews, negotiation, contracts, termins, milestones, change orders, daily logs, documents, snags, disputes, handover and warranty.",
+      "Money: integer minor units, project ceiling, available balance, retention, platform fee, refunds and reversals in one append-only ledger, with an open-dispute freeze.",
+      "Marketplace and logistics: supplier storefronts, catalogue, quotes, orders, payment proof, delivery jobs, courier status and reviews.",
+      "Platform: Go gateway, 325-route manifest, opaque token auth, role and project-party authorization, HMAC/S3 storage, notifications, web push, PWA shell and scheduler.",
+      "AI: ADK v2 assistant, 12 caller-scoped read-only tools, six skills, two specialists, PostgreSQL memory and a read-only MCP server.",
+      "Delivery: from-scratch PostgreSQL CI, SQL behaviour suites, Go and web tests, coverage ratchets, Docker image and rewritten documentation."
+    ],
+    constraints: [
+      "Solo build: product, schema, Go API, Next.js app, migration, tests, CI and documentation.",
+      "Seven roles with different bid shapes, fee models and phase permissions; authorization is per project and per role, not per page.",
+      "Money cannot be recomputed from a balance; every movement needs an audit row, an idempotency key and a freeze check.",
+      "The rewrite had to preserve 296 captured route contracts and the existing UI without a big-bang cutover.",
+      "PostgreSQL is the only database: identity, tokens, ledger, AI memory, outbox, rate limits and push subscriptions.",
+      "The assistant is read-only by design; money, bids, contracts and disputes stay in the normal API behind FreezeGate."
+    ],
+    challenges: [
+      "Coordinating seven separately licensed roles on one project without letting one role act for another.",
+      "Making every payment conditional: a milestone unlocks it, a dispute freezes it, retention withholds part of it, and handover closes it.",
+      "Replacing a WhatsApp-and-notebook workflow with a shared record that survives negotiation, change orders and termination.",
+      "Rewriting a working Laravel/MySQL app without losing route behaviour, UI state or money history.",
+      "Giving an LLM useful project context without giving it the ability to move money or sign a contract.",
+      "Keeping list endpoints fast when a page fans out across profiles, bids, ledger rows, reviews and delivery jobs."
+    ],
+    solutions: [
+      "Role-specific profile tables, one bidding board per role, project-party authorization and a state machine for bids and contracts.",
+      "An append-only escrow ledger with a ceiling, available balance, retention and platform-fee rows; FreezeGate checks an open dispute before every disbursement.",
+      "One project workspace covering brief, proposals, interviews, contract, termins, milestones, documents, daily logs, snags, change orders, disputes and handover.",
+      "Captured 296 Laravel route contracts and visual baselines, ported domain services to Go, loaded PostgreSQL through an ETL, then retired 275,494 lines of Laravel/Vite after parity.",
+      "A read-only tool catalog scoped to the caller, prompt-injection screening, output redaction, quotas and a separate MCP boundary; writes stay on the normal API.",
+      "Batched list loaders, one-query aggregates, a 100k-row index audit, JSON v2, gzip and per-response deadlines."
+    ],
+    highlights: [
+      { label: "Commits", value: "466", note: "Feb 2025 → Nov 2026" },
+      { label: "API routes", value: "325", note: "296 captured at cutover" },
+      { label: "PostgreSQL tables", value: "94", note: "32 forward migrations" },
+      { label: "Tests", value: "889", note: "792 Go + 97 web" }
+    ],
+    architecture: {
+      summary:
+        "4Ceria is two application runtimes and one contract. The browser talks only to Next.js 16, which renders server components, runs server actions and proxies /api/* and /storage/* with a server-held bearer token. The Go 1.27 gateway owns every API route declared in routing/routes.yaml: auth, gates, handlers, escrow, storage, SSE and the scheduler. PostgreSQL 17 is the only database — identity, tokens, the project graph, the ledger, AI memory, mail outbox and rate limits. Uploaded bytes live on local disk or S3. There is no PHP, MySQL, Redis or ORM in the runtime.",
+      diagram: "/imgOrIcon/projects/4ceria/4ceria-architecture.svg",
+      components: [
+        {
+          name: "Next.js 16 PWA",
+          tech: "web/ · App Router · React 19 · TypeScript 7",
+          role: "The only browser origin. Server components, server actions, the /api and /storage proxies, the installable PWA shell, push prompts and the 401 redirect flow."
+        },
+        {
+          name: "Go gateway",
+          tech: "cmd/gateway · internal/httpapi · routing/routes.yaml",
+          role: "Net/http server, manifest router, auth and admin gates, freeze gate, throttles, JSON wire, gzip, SSE, storage and request IDs. One static binary."
+        },
+        {
+          name: "Domain and escrow",
+          tech: "internal/domain/money · escrow · authz · terminplan",
+          role: "Exact integer money, ceiling/available arithmetic, retention, platform fee, idempotent ledger movements, the dispute freeze gate and project-party authorization."
+        },
+        {
+          name: "PostgreSQL",
+          tech: "db/postgres · 32 migrations · 94 tables",
+          role: "The only database. Identity and token hashes, the project graph, append-only ledger, AI memory with FTS, mail outbox, rate limits and push subscriptions."
+        },
+        {
+          name: "Ceria AI",
+          tech: "internal/ai · cmd/ceria-mcp · Google ADK v2 · DeepSeek",
+          role: "A read-only assistant over the caller's data: 12 tools, six embedded skills, two specialist agents, persistent memory, SSE streaming and an MCP boundary."
+        },
+        {
+          name: "Scheduler and delivery",
+          tech: "internal/httpapi/scheduler.go · Dockerfile · GitHub Actions",
+          role: "Retention, auto-complete, snag escalation, prune, mail and push under PostgreSQL advisory locks; a from-scratch database CI job and a standalone Next build."
+        }
+      ],
+      flow: [
+        "The browser requests a page from the Next.js origin. Server components call sessionToken() and apiFetch(); neither runs in the browser.",
+        "apiFetch() sends Authorization: Bearer <token> to API_ORIGIN with cache: no-store. The token is read from the httpOnly 4ceria_session cookie.",
+        "Next proxies /api/* and /storage/* so the browser stays same-origin and never learns the API host.",
+        "The Go router resolves the method and URI in routing/routes.yaml and applies the route's chain: auth, admin, freeze, route throttle and coarse API throttle.",
+        "The handler uses pgx. A money write goes through internal/domain/escrow; the service checks the freeze gate, the ceiling and the idempotency key before one ledger row is written.",
+        "Responses are encoded by internal/jsonwire on encoding/json/v2, set no-store, and pass through one gzip middleware. Public GETs opt into a weak ETag.",
+        "For AI, POST /api/ai/chat/stream resolves the session and quota, replays the last 20 stored turns into a fresh ADK session, runs read-only tools, and streams tool, delta, replace and done events.",
+        "The transcript and memory sync after the stream, detached from the request. The scheduler runs retention, auto-complete, snag escalation, prune, mail and push under PostgreSQL advisory locks."
+      ],
+      boundaries: [
+        "The browser never holds the API bearer token; only the Next server does.",
+        "The route manifest is the contract. A manifest route without a handler answers 501 and fails the contract test.",
+        "Money arithmetic lives only in internal/domain/money and internal/domain/escrow; handlers never do ad-hoc SQL arithmetic.",
+        "Every disbursement checks FreezeGate; a refund is the only exception because it is the arbitration outcome.",
+        "AI tools are read-only and caller-scoped. They cannot move money, bid, sign, terminate or file a dispute.",
+        "PostgreSQL is the only database. Uploaded bytes live on local disk or S3; there is no Redis, MySQL or second database.",
+        "The service worker never caches /api/*, authenticated HTML or /storage/*."
+      ],
+      recovery: [
+        "A 401 during a server render redirects to /auth/expire, clears the cookie and sends the visitor to /login; no stale-cookie loop.",
+        "A duplicate ledger movement is an idempotent success: the partial unique index returns the existing row instead of writing a second one.",
+        "An open dispute freezes every disbursement before the write; a refund stays available because it resolves the dispute.",
+        "If the model key is absent, the JSON turn returns 503 and the SSE stream returns a one-chunk notice; history and memory still work.",
+        "If the scheduler overlaps, the advisory lock elects one winner on one connection and every sweep logs counts and duration.",
+        "Expired tokens are rejected on every request; reset tokens are hashed and expire in 60 minutes; private storage links expire in 15 minutes."
+      ]
+    },
+    decisions: [
+      {
+        title: "Rewrite behind an oracle",
+        context:
+          "The Laravel app already had 296 routes and behaviour worth preserving. A big-bang replacement would have changed the API and the UI at the same time.",
+        options: ["Big-bang rewrite", "Keep patching Laravel", "Capture contracts, then port"],
+        chosen:
+          "Export the route manifest, capture 296 response contracts and visual baselines, build Go and Next beside the old app, and cut over only after parity.",
+        why:
+          "The old system became the specification. Every port had a diffable target, and the rewrite became measurable instead of aspirational.",
+        tradeoff:
+          "Two runtimes and a visual harness during the migration, plus the discipline of keeping the contract capture honest."
+      },
+      {
+        title: "Make PostgreSQL the only database",
+        context:
+          "The old stack used MySQL, Redis and a separate identity path. Every additional store is another place where a transaction can disagree with the ledger.",
+        options: ["Keep MySQL + Redis", "Add a new database", "Move everything into PostgreSQL"],
+        chosen:
+          "PostgreSQL for identity, tokens, projects, the ledger, AI memory, outbox, rate limits and push subscriptions.",
+        why:
+          "One transactional boundary and one backup. The ledger, the project row and the audit row can commit together.",
+        tradeoff:
+          "PostgreSQL carries more load, and features that were a Redis primitive become a table, an index and a sweep."
+      },
+      {
+        title: "Put money in a ledger, not a balance",
+        context:
+          "The audit found 37 migrations that claimed a change and did nothing, plus 63 money columns with inconsistent precision. A balance column cannot explain itself.",
+        options: ["Keep balance columns", "Add a second ledger", "One append-only movement ledger"],
+        chosen:
+          "An append-only project_budget_transactions ledger with a ceiling, available balance, retention, platform fee, refunds and voided duplicates.",
+        why:
+          "Every figure can be recomputed and reconciled. The partial unique index makes a duplicate payment idempotent instead of a second row.",
+        tradeoff:
+          "More rows and joins, and every money path has to know the movement type and reference."
+      },
+      {
+        title: "Freeze money inside the escrow service",
+        context:
+          "A dispute must stop payments, but a handler can forget a check. The rule has to live where the money moves.",
+        options: ["UI-only warning", "Per-handler checks", "A required FreezeGate"],
+        chosen:
+          "The escrow service requires a FreezeGate for every disbursement and fails closed when no gate is wired. Refunds are the explicit exception.",
+        why:
+          "A new payment path cannot quietly skip the freeze. The protection is part of the domain API, not a convention.",
+        tradeoff:
+          "The escrow package depends on a gate interface, and tests must provide one to exercise the money path."
+      },
+      {
+        title: "Keep the assistant read-only",
+        context:
+          "An LLM with write access to money, bids or contracts would create a second authorization path and a new audit problem.",
+        options: ["Full write tools", "Human-approved write tools", "Read-only tools only"],
+        chosen:
+          "Twelve read-only tools, caller-scoped queries, prompt-injection screening and a read-only MCP endpoint. Writes stay in the normal API behind FreezeGate.",
+        why:
+          "The assistant can explain, search, estimate and audit without becoming a payment actor. The existing authorization and audit rules remain the only write path.",
+        tradeoff:
+          "The assistant cannot complete a transaction for the user; it guides them to the form that can."
+      },
+      {
+        title: "Make Next.js the only browser origin",
+        context:
+          "A browser-held bearer token is exposed to JavaScript, extensions and any XSS. The API also needs a stable server-side origin.",
+        options: ["Browser calls Go directly", "Put the token in localStorage", "Proxy through Next"],
+        chosen:
+          "The browser sees only Next. An httpOnly cookie holds the opaque token; server components, actions and two proxy handlers attach it to Go requests.",
+        why:
+          "The API host and token stay server-side. The browser remains same-origin, and a 401 can clear the cookie before redirecting.",
+        tradeoff:
+          "Next is an extra network hop, and every new proxy route has to preserve the session and no-store semantics."
+      }
+    ],
+    roadmap: [
+      {
+        date: "26 FEB 2025",
+        phase: "Phase 00 · Origin",
+        title: "A Laravel house marketplace",
+        summary:
+          "The first commit is already a working Laravel house marketplace: 189 files, 31,386 insertions, Blade views, auth, roles, listing photos and a MySQL schema. The construction domain does not exist yet.",
+        actions: [
+          "013708a first commit: Laravel + Blade + MySQL",
+          "Listings, rooms, photos, profiles and admin",
+          "4c-builduy.sql carries the first schema"
+        ],
+        decision: "Start from the property marketplace; construction coordination comes later.",
+        evidence: [
+          {
+            label: "First commit",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/013708a"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "17 MAR 2025",
+        phase: "Phase 01 · 4C 2.0",
+        title: "Architects, roles and the professional side",
+        summary:
+          "The second commit adds architect profiles and the first professional surface. The app is now a marketplace with licensed roles, not only listings.",
+        actions: [
+          "0d2b388 60% 4C 2.0",
+          "Architect model, controller and profile",
+          "Admin and authentication updates"
+        ],
+        decision: "The professional side is the bridge from listings to projects.",
+        evidence: [
+          {
+            label: "4C 2.0",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/0d2b388"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "21 JAN 2026",
+        phase: "Phase 02 · Laravel base",
+        title: "Final Web: the monolith that becomes the oracle",
+        summary:
+          "Final Web consolidates the Laravel monolith: admin, architect and contractor dashboards, bids, projects, ratings and profiles. This is the base the 2026 construction build starts from.",
+        actions: [
+          "5905be9 Final Web",
+          "Admin, bids, projects and ratings",
+          "Blade + Laravel monolith"
+        ],
+        decision: "Keep the working Laravel product as the specification.",
+        evidence: [
+          {
+            label: "Final Web",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5905be9"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "31 MAR–2 APR 2026",
+        phase: "Phase 03 · Product UI",
+        title: "Dashboard, verification and the marketplace frontend",
+        summary:
+          "A premium dashboard, property comparison, notification center, professional verification and a redesigned landing/login flow land in four days. The UI becomes a product surface, not a set of CRUD screens.",
+        actions: [
+          "3bd634a Explore Houses comparison and stats",
+          "c930c3c projects dashboard redesign",
+          "0898303 Kanban, milestones, Q&A, vault, audit trail",
+          "e06da27 marketplace frontend and notification center",
+          "dfb7bbe professional verification; e81c30e landing/login redesign"
+        ],
+        decision: "Put the owner's decisions and the professional's evidence on the same screen.",
+        evidence: [
+          {
+            label: "Dashboard upgrade",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/0898303"
+          },
+          {
+            label: "Marketplace frontend",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/e06da27"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "3–6 APR 2026",
+        phase: "Phase 04 · Supply chain",
+        title: "Chat, maps, suppliers and couriers",
+        summary:
+          "In-app chat, interactive maps, supplier profiles, material inventory, quotes, orders, reviews and the first delivery-job tracker turn the marketplace into a supply chain.",
+        actions: [
+          "9ce0412 in-app chat",
+          "ed40553 interactive maps",
+          "cded2f7 supplier and profile foundation",
+          "727c9bd inventory; 69f1c8a orders and reviews",
+          "1dbe8f3 delivery jobs and courier tracking"
+        ],
+        decision: "The marketplace needs its own supply chain, not a link to one.",
+        evidence: [
+          {
+            label: "Material orders",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/69f1c8a"
+          },
+          {
+            label: "Delivery jobs",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1dbe8f3"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "8–30 APR 2026",
+        phase: "Phase 05 · Project domain",
+        title: "The seven-role project workspace",
+        summary:
+          "Core infrastructure, project controllers, migrations, notary and interior roles and the Commit 53–64/100 slices add lifecycle, financial infrastructure, engineering and PM bidding. The project workspace becomes the centre of the product.",
+        actions: [
+          "24a7fe8 core infrastructure",
+          "1ac3ea2 project migrations and services",
+          "5eab909 auth and notary/interior roles",
+          "2698983 specialized profiles and bidding",
+          "db64630–3e364a4 Commit 53–64/100"
+        ],
+        decision: "Model the project as a state machine with one workspace per role.",
+        evidence: [
+          {
+            label: "Project infrastructure",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1ac3ea2"
+          },
+          {
+            label: "Financial infrastructure",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/db64630"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "13–20 MAY 2026",
+        phase: "Phase 06 · Contract",
+        title: "Negotiation, termins and phase workspaces",
+        summary:
+          "Commit 65–73/100 add reports, schedules, structured bidding, multi-party negotiation, team management and phase workspaces. The termin builder turns a contract into a payable schedule.",
+        actions: [
+          "d8d8785 reports, schedules and milestones",
+          "f45b365 structured bidding",
+          "e264efc multi-party negotiation engine",
+          "f057c80 team management and kickoff gates",
+          "26a57bb interactive termin builder"
+        ],
+        decision: "A contract is a schedule of payable stages, not a PDF.",
+        evidence: [
+          {
+            label: "Negotiation engine",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/e264efc"
+          },
+          {
+            label: "Termin builder",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/26a57bb"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "18–20 MAY 2026",
+        phase: "Phase 07 · Firms and BOM",
+        title: "Firms, BOM, subcontractors and interviews",
+        summary:
+          "Commit 74–83/100 add the firm hub, BOM folders, sub-contractor hierarchies, addenda, procurement quantities, handover sign-off, payment gateways and interview scheduling. The same week ships a new landing page and phase authorization locks.",
+        actions: [
+          "5cf2d74 firm hub and join requests",
+          "a5a64e0 BOM folders and material logs",
+          "59b6614 sub-contractor hierarchies",
+          "b7e6ee6 interviews, payment gateways, PM collaboration",
+          "5c54443 landing page; ee73ac4 phase lock"
+        ],
+        decision: "Specialists need a firm/roster model; the owner needs one accountable team.",
+        evidence: [
+          {
+            label: "Interviews and gateways",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/b7e6ee6"
+          },
+          {
+            label: "Landing redesign",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5c54443"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "23 MAY–1 JUL 2026",
+        phase: "Phase 08 · Exit paths",
+        title: "Termination, legal gates and v1.5.x",
+        summary:
+          "Mutual termination, soft-delete gates, sub-professional activation and PBG gates land; tags v1.5 and v1.5.03 mark the Laravel release line.",
+        actions: [
+          "4ec83d2 mutual termination and workspace freeze",
+          "9255706 soft delete and multi-gate safety",
+          "b41e144 sub-professional activation and PBG gate",
+          "Tag v1.5 at 0898fad",
+          "Tag v1.5.03 at 48eea05"
+        ],
+        decision: "A project needs a legal exit, not only a happy path.",
+        evidence: [
+          {
+            label: "Mutual termination",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/4ec83d2"
+          },
+          {
+            label: "v1.5.03 release",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.5.03"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "24–25 AUG 2026",
+        phase: "Phase 09 · Hardening",
+        title: "Security pass and v1.6.01",
+        summary:
+          "A 20-commit pass adds IDOR gates, payment-verify authorization, token expiry and reset revocation, admin self-registration blocks, state-machine guards and 20+ indexes. v1.6.01 is the last Laravel GitHub release.",
+        actions: [
+          "1cf63df project-domain IDOR/authz sweep",
+          "5ae4332 payment verify and markPaid idempotency",
+          "5245402 auth hardening",
+          "3ff98ea OPcache, queue worker and scheduler",
+          "Release v1.6.01"
+        ],
+        decision: "Fix the security boundary before changing the runtime.",
+        evidence: [
+          {
+            label: "v1.6.01 release",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.6.01"
+          },
+          {
+            label: "Payment integrity",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5ae4332"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "28 SEP–1 OCT 2026",
+        phase: "Phase 10 · Audit",
+        title: "The audit: money becomes exact",
+        summary:
+          "A full audit finds 37 migrations that claimed a change and did nothing, 63 money columns to normalize, 46 conditional hook calls and a set of authorization bypasses. Money moves to an integer value object; escrow arithmetic gets its own package; the test suite gets a real database harness.",
+        actions: [
+          "dedb661 37 migrations that did nothing",
+          "3d40a58 exact integer Money",
+          "8328f18 normalize 63 money columns",
+          "e5ab728 escrow arithmetic on Money",
+          "7bf92de remove 46 conditional hooks"
+        ],
+        decision: "Stop patching a balance; make the ledger the source of truth.",
+        evidence: [
+          {
+            label: "Integer money",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3d40a58"
+          },
+          {
+            label: "Migration audit",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/dedb661"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "1–2 OCT 2026",
+        phase: "Phase 11 · Ledger proof",
+        title: "Retention, fees and SQL behaviour suites",
+        summary:
+          "Retention is actually withheld and released; the platform fee is itemised beside a payment; a reconcile command checks the ledger; four SQL suites drive the real PostgreSQL functions; the SPA gets its first test runner.",
+        actions: [
+          "d2a5533 retention withheld and released",
+          "208e1a0 platform fee itemised",
+          "5b94221 retention writes a release row",
+          "5144e5e money:reconcile",
+          "76e34db client test runner; 8c08e59 screenshots"
+        ],
+        decision: "Test the database function, not a Go mirror of it.",
+        evidence: [
+          {
+            label: "Retention release",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5b94221"
+          },
+          {
+            label: "Ledger reconcile",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/5144e5e"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "25–26 OCT 2026",
+        phase: "Phase 12 · Contract capture",
+        title: "Freeze the contract before the rewrite",
+        summary:
+          "The Laravel app is instrumented to export its route manifest and capture 296 response contracts and visual baselines. The Go domain, PostgreSQL baseline and Next.js port are built beside it; CI gets a parity gate.",
+        actions: [
+          "a71f88d route manifest and 296 captured contracts",
+          "08c2ec7 fix live defects B20–B32",
+          "0824494 Go services",
+          "97f38be PostgreSQL baseline and ETL",
+          "ab00f05 Next.js port and visual harness",
+          "900a61b CI matrix and toolchain pins"
+        ],
+        decision: "The old system is the oracle; parity is measured, not assumed.",
+        evidence: [
+          {
+            label: "Contract capture",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/a71f88d"
+          },
+          {
+            label: "Next.js port",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/ab00f05"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "2 NOV 2026",
+        phase: "Phase 13 · Cutover",
+        title: "The cutover: Go + Next.js 16",
+        summary:
+          "The rewrite lands in one 700-file commit (+102,836 / −72,544), then the Laravel/Vite oracle is retired in another 1,451-file commit (−275,494). The tag laravel-final marks the last Laravel tree.",
+        actions: [
+          "72bdfb2 complete Go + Next.js rewrite",
+          "3484869 retire the Laravel/Vite oracle",
+          "Tag laravel-final at 72bdfb2",
+          "Branch rewrite/week-1-2",
+          "700 files +102,836 / −72,544; 1,451 files removed after cutover"
+        ],
+        decision: "Delete the fallback after parity; do not run two products forever.",
+        evidence: [
+          {
+            label: "Rewrite commit",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/72bdfb2"
+          },
+          {
+            label: "Laravel retired",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3484869"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "4–5 NOV 2026",
+        phase: "Phase 14 · Native runtime",
+        title: "PostgreSQL-native runtime and Ceria AI",
+        summary:
+          "Identity moves fully into PostgreSQL; list endpoints get batched; the marketplace money path is hardened; then the ADK v2 + DeepSeek assistant lands with tools, memory and guards.",
+        actions: [
+          "3e5fa3c PostgreSQL-native runtime and batched lists",
+          "b709050 houses pagination and my-houses",
+          "5bdfc6e admin routes and gofmt",
+          "1793293 Ceria AI: ADK v2 + DeepSeek tools, memory, guards"
+        ],
+        decision: "One database, one identity system, one assistant boundary.",
+        evidence: [
+          {
+            label: "PostgreSQL runtime",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3e5fa3c"
+          },
+          {
+            label: "Ceria AI",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/1793293"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "23–24 NOV 2026",
+        phase: "Phase 15 · Product and proof",
+        title: "PWA, ADK memory, MCP and the performance pass",
+        summary:
+          "The product becomes a portfolio-ready PWA with resilient UI, offline/update flow and push. Ceria AI gains long-term memory, six embedded skills, two specialists and a read-only MCP server. The JSON, query and index pass lands.",
+        actions: [
+          "c8dad89 PWA, bid/contract/payment flows, docs",
+          "38d759c ADK memory, skills, MCP, specialists",
+          "bef668c JSON v2, gzip, deadlines, query collapse",
+          "1f27a5c one-query limiter and per-turn profile cache",
+          "8970b5c self-hosted font and split bundles"
+        ],
+        decision: "The assistant is a product surface, but never a second write path.",
+        evidence: [
+          {
+            label: "ADK upgrade",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/38d759c"
+          },
+          {
+            label: "Performance pass",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/bef668c"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "25–26 NOV 2026",
+        phase: "Phase 16 · Verification",
+        title: "Product bugs, resilience and tests",
+        summary:
+          "Five test-surfaced product bugs, auth/money/notification fixes and a web test suite land. CI gets coverage ratchets and the database job builds PostgreSQL from scratch.",
+        actions: [
+          "11e5820 five product bugs",
+          "5bbb391 auth fail-closed limiter and 401 logout",
+          "a3574cc single-ledger marketplace payments",
+          "3b172e7 97 web tests",
+          "27c1964 coverage ratchets and database job"
+        ],
+        decision: "A green build must have executed a query and a browser test.",
+        evidence: [
+          {
+            label: "Five product bugs",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/11e5820"
+          },
+          {
+            label: "Web test suite",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3b172e7"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "27 NOV 2026",
+        phase: "Phase 17 · Ratchet",
+        title: "Coverage ratchet at 466 commits",
+        summary:
+          "The final commits raise httpapi coverage from 60.7% to 71.3% with a real database, then ratchet the CI bar to 70%. The repository ends at 466 commits with 792 Go tests, 97 web tests and four SQL behaviour suites.",
+        actions: [
+          "4aee0cb Round D: 63.4 → 69.1%",
+          "9801ef4 Round E: 69.1 → 71.3%",
+          "79f8731 ratchet httpapi bar 68 → 70",
+          "466 commits; 792 Go tests; 97 web tests"
+        ],
+        decision: "Make coverage a ratchet, not a badge.",
+        evidence: [
+          {
+            label: "Coverage round E",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/9801ef4"
+          },
+          {
+            label: "Ratchet",
+            href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/79f8731"
+          }
+        ],
+        status: "done"
+      }
+    ],
+    optimizationTitle: "Proof of optimization",
+    optimizationDescription:
+      "Query counts, query plans and wire throughput from the rewrite; each table states its dataset.",
+    optimizationTables: [
+      {
+        title: "Query count · per request",
+        description:
+          "Same handlers, measured with pgx.QueryTracer and BatchTracer; a count+page SendBatch is measured as its two logical queries. The tests fail if a count regresses.",
+        columns: ["Path", "Before", "After", "Change"],
+        rows: [
+          {
+            label: "Admin projects list",
+            values: ["64", "9", "−86%"],
+            emphasis: true
+          },
+          {
+            label: "Admin users list",
+            values: ["59", "2", "−97%"]
+          },
+          {
+            label: "Owner project list (8 projects)",
+            values: ["28", "16", "−43%"]
+          },
+          {
+            label: "Conversations inbox (100 chats)",
+            values: ["~500", "5", "−99%"],
+            emphasis: true
+          },
+          {
+            label: "Public directory (24 rows)",
+            values: ["~98", "3–4", "−96%"]
+          },
+          {
+            label: "Material orders (25+ rows)",
+            values: ["7–8 per order", "10 total", "bounded"]
+          },
+          {
+            label: "AI turn setup",
+            values: ["5", "3", "−40%"]
+          },
+          {
+            label: "GET /api/ai/status",
+            values: ["4", "1", "−75%"]
+          }
+        ],
+        footnote:
+          "Counts are pinned by TestStatsHandlerIsOneQuery, TestProjectBudgetSummaryIsOneQuery, TestProjectsHandlerQueryCountIsRowInvariant and byte-equivalence tests for the batched loaders. The owner list stays flat at 17 queries for 40+ projects.",
+        emphasisLast: true
+      },
+      {
+        title: "Query plan · 100k houses / 50k projects / 50k users",
+        description:
+          "EXPLAIN (ANALYZE, BUFFERS) on a synthetic database, one warm request each, same host. The strict plan gate passes.",
+        columns: ["Query", "Before", "After", "Change"],
+        rows: [
+          {
+            label: "Houses price sort",
+            values: ["213.96 ms", "2.02 ms", "−99.1%"],
+            emphasis: true
+          },
+          {
+            label: "Admin houses",
+            values: ["116.11 ms", "2.55 ms", "−97.8%"]
+          },
+          {
+            label: "Admin users",
+            values: ["86.28 ms", "0.82 ms", "−99.0%"]
+          },
+          {
+            label: "Admin projects",
+            values: ["69.45 ms", "0.54 ms", "−99.2%"]
+          },
+          {
+            label: "Owner projects",
+            values: ["15.15 ms", "0.73 ms", "−95.2%"]
+          },
+          {
+            label: "Conversation unread counts",
+            values: ["51.72 ms", "1.18 ms", "−97.7%"]
+          },
+        ],
+        footnote:
+          "Plan execution times from perf.json on 100,006 houses / 50,008 projects / 50,019 users. Three indexes in 0030 and the list indexes in 0031; timings never gate CI, plans and query counts do.",
+        emphasisLast: true
+      },
+      {
+        title: "JSON wire and compression",
+        description:
+          "Go benchmarks at -count=5 on Go 1.27.3, Windows amd64, GOMAXPROCS=8, plus the live gzip measurement.",
+        columns: ["Metric", "Before", "After", "Change"],
+        rows: [
+          {
+            label: "MarshalList500",
+            values: ["12.9 ms / 40,457 allocs", "1.43 ms / 3 allocs", "~9× faster"],
+            emphasis: true
+          },
+          {
+            label: "MarshalMessage",
+            values: ["2.9 µs / 520 B / 14 allocs", "1.19 µs / 80 B / 3 allocs", "~2.5× faster"]
+          },
+          {
+            label: "DecodeReaderSmall",
+            values: ["15.4 µs / 4.16 kB", "9.4 µs / 1.80 kB", "~1.7×, −57% bytes"]
+          },
+          {
+            label: "Houses list gzip",
+            values: ["8,210 B", "2,344 B", "−71.5%"]
+          },
+        ],
+        footnote:
+          "JSON benchmarks are medians from the compatibility suite. The live gzip figure is GET /api/houses?per_page=12 on the seeded database.",
+        emphasisLast: true
+      }
+    ],
+    outcomes: [
+      {
+        title: "A complete construction domain",
+        detail:
+          "Seven licensed roles, 325 API routes and 94 tables cover brief, bids, interviews, contracts, termins, milestones, change orders, daily logs, snags, disputes, handover and warranty."
+      },
+      {
+        title: "Money that reconciles",
+        detail:
+          "Every rupiah is an integer minor unit in one append-only ledger with a ceiling, available balance, retention, platform fee, refunds and a FreezeGate. Four SQL suites — 1,308 lines — drive the real PostgreSQL functions."
+      },
+      {
+        title: "A rewrite with receipts",
+        detail:
+          "296 Laravel route contracts and visual baselines became the parity oracle. The cutover changed 700 files (+102,836 / −72,544); retiring the old tree changed 1,451 files and deleted 275,494 lines."
+      },
+      {
+        title: "Measured backend",
+        detail:
+          "Admin projects fell from 64 to 9 queries and 448 to 158 ms on 50k rows. The price-sort query fell from 213.96 to 2.02 ms. The live houses list compresses 71.5%, and the first-party bundle is 1,212.2 kB (384.6 kB gzip) against a 2,048 kB budget."
+      },
+      {
+        title: "An assistant with no write path",
+        detail:
+          "Ceria AI has 12 read-only tools, six skills, two specialists, per-user memory and a read-only MCP endpoint. Money, bids, contracts and disputes stay on the normal API behind FreezeGate."
+      },
+      {
+        title: "A build that executes",
+        detail:
+          "792 Go tests, 97 web tests, four SQL behaviour suites, a from-scratch PostgreSQL CI job, coverage bars of 70% for httpapi and 92% for ai, and a Docker API image."
+      }
+    ],
+    learnings: [
+      "A running product is the best specification. Capturing 296 route contracts and visual baselines turned the rewrite into parity work instead of a redesign.",
+      "Money is a schema problem. The audit found 37 migrations that did nothing and 63 money columns that needed normalizing before the arithmetic could be trusted.",
+      "Authorization is a property of the route and the resource. The IDOR sweep found bypasses that a role check on the page would never catch.",
+      "An assistant should not have a write path to money. Read-only tools plus the normal API keep FreezeGate, audit and retries in one place.",
+      "Query count is a product feature. Batching and indexes changed the tail latency more than a faster JSON encoder did.",
+      "A test suite that never touches PostgreSQL can be green and wrong. The from-scratch database job is the most valuable CI step."
+    ],
+    nextSteps: [
+      "Host the Go + Next.js build. The Vercel link is the pre-rewrite Vite SPA; the current stack runs from source.",
+      "Replace manual payment proof with a real gateway and e-signature integration.",
+      "Move uploads to S3 in production; the storage interface already supports it.",
+      "Add a larger dataset to the perf harness before adding more indexes.",
+      "Keep the route manifest, SQL suites and coverage ratchets as the contract for future changes."
+    ],
+    evidence: [
+      {
+        label: "GitHub repository",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-"
+      },
+      {
+        label: "Architecture reference",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/ARCHITECTURE.md"
+      },
+      {
+        label: "Money and escrow invariants",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/MONEY.md"
+      },
+      {
+        label: "Ceria AI and MCP",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/AI.md"
+      },
+      {
+        label: "Route manifest",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/routing/routes.yaml"
+      },
+      {
+        label: "First commit",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/013708a"
+      },
+      {
+        label: "Go + Next.js rewrite",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/72bdfb2"
+      },
+      {
+        label: "Laravel retirement",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commit/3484869"
+      },
+      {
+        label: "Performance record",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/blob/main/docs/history/PERFORMANCE.md"
+      },
+      {
+        label: "v1.6.01 release",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/releases/tag/v1.6.01"
+      },
+      {
+        label: "466-commit history",
+        href: "https://github.com/davinakmalyasha/4Ceria-4C-/commits/main"
+      }
+    ]
+  },
+  {
+    id: 2,
+    title: "MindEase — Telehealth Platform",
+    category: "Health Tech",
+    year: "2026",
+    num: "06",
+    status: "Development",
+    description:
+      "Mental-health telehealth: booking, video, screening and a clinician risk queue where a disclosure becomes a named task. AI is labelled, scoped and never escalates.",
+    tagline:
+      "A mental-health telehealth platform where a worrying message becomes a named clinician's task — and the AI is never allowed to act on its own.",
+    techStack: [
+      "Golang",
+      "Next.js 16",
+      "React 19",
+      "TypeScript 5.9",
+      "MySQL 8.4",
+      "Redis 7",
+      "JWT",
+      "WebSockets",
+      "Google ADK v2",
+      "DeepSeek",
+      "LiveKit",
+      "Midtrans",
+      "TanStack Query",
+      "Docker",
+      "GitHub Actions",
+      "PWA"
+    ],
+    images: [
+      "/imgOrIcon/projects/mindease/mindease-cover.svg",
+      "/imgOrIcon/projects/mindease/mindease-triage.png",
+      "/imgOrIcon/projects/mindease/mindease-dashboard.png",
+      "/imgOrIcon/projects/mindease/mindease-directory.png",
+      "/imgOrIcon/projects/mindease/mindease-mood.png",
+      "/imgOrIcon/projects/mindease/mindease-safety-plan.png",
+      "/imgOrIcon/projects/mindease/mindease-assessments.png",
+      "/imgOrIcon/projects/mindease/mindease-architecture.svg"
+    ],
+    imageCaptions: [
+      "The MindEase mark. Three deployables and one safety loop.",
+      "The clinician risk queue: every row is a disclosure that reached a person. Acknowledge and resolve are separate acts.",
+      "The patient dashboard: mood, assessments, journal, care plan, safety plan and booked sessions in one place.",
+      "The clinician directory: stated availability, credentials and an AI match that suggests rather than books.",
+      "Mood tracker: 14 days of history, factor correlations and an explicit insufficient-data state.",
+      "Safety plan: written by the patient and their clinician, never generated. It stays their document.",
+      "PHQ-9 and GAD-7 screening: item 9 feeds the same risk queue as the SOS button and crisis wording in a message.",
+      "Three services, one safety loop. Next.js is the browser origin; Go owns the API and the socket; MySQL holds the record; Redis carries events."
+    ],
+    galleryTitle: "Inside the care loop",
+    galleryDescription: "The patient surface, the clinician worklist, and the system that connects them.",
+    linkGithub: "https://github.com/davinakmalyasha/MindEase",
+    linkDemo: "",
+    role: "Creator & Fullstack Engineer",
+    timeline: "Jan — Nov 2026",
+    overview:
+      "MindEase is a mental-health telehealth platform built around one safety property: a disclosure of self-harm must reach a named clinician, and the code says out loud when it cannot. Patients find a psychologist, book a video, voice or chat session, keep mood, journal and screening records, and write a care plan and a safety plan. Clinicians work a risk queue, read a pre-session briefing and keep a caseload. Admins verify profiles and audit actions.",
+    context: [
+      "MindEase is a mental-health telehealth platform built around one safety property: a disclosure of self-harm must reach a named clinician, and the code says out loud when it cannot. Patients find a psychologist, book a video, voice or chat session, keep mood, journal and screening records, and write a care plan and a safety plan. Clinicians work a risk queue, read a pre-session briefing and keep a caseload. Admins verify profiles and audit actions.",
+      "It began on 29 January 2026 as a Next.js + Express/Prisma project: a landing page, auth, doctor pages and a Node API. July 2026 turned it into a real platform: JWT role claims, CSRF, TOTP, audit logs, booking idempotency, IDOR checks, a Go realtime hub, and a Next.js client with TanStack Query, EN/ID internationalisation and dark mode. By August it was v0.2.0 with the full patient, clinician and admin surface.",
+      "September and October were the clinical and correctness pass. The risk queue became a worklist with acknowledge/resolve and an admin fallback; care plans became patient-owned and safety plans became a shared, never-generated document; screening trajectories, LiveKit rooms and AI provenance landed. A five-way review then found privacy, safety and honesty gaps, and the fixes shipped as v0.5.2. The API was ported from Express/Prisma to Go/chi in October: the Go cutover added 37 files and 21,465 lines; retiring server/ changed 235 files and removed 42,859 lines, with the same 148-route contract and the browser suite as the oracle.",
+      "The current build is three deployables: Next.js 16, a Go 1.27 API and a Go realtime hub, with MySQL 8.4 and Redis 7. It has 32 tables, 23 migrations, 148 routes and 250 tests (152 Go API, 52 client, 32 realtime, 14 Playwright). The support agent runs on Google ADK v2 with DeepSeek V4.1 Flash and four scoped tools. The repository is a portfolio build, not deployed; the payment path defaults to a simulator, and crisis triage is keyword matching, not a model. Those boundaries are stated in the product and the docs."
+    ],
+    scope: [
+      "Patient: directory and filters, real slots, booking/reschedule/cancel, video/voice/chat, mood and journal, PHQ-9/GAD-7, care plan, safety plan, packages, notifications and push.",
+      "Clinician: risk queue, pre-session briefing, copilot draft, caseload, schedule, analytics, reviews and replies, away mode and waitlist.",
+      "Admin: clinician verification, review moderation, user and audit views, CSV exports, broadcast and platform statistics.",
+      "Safety: four disclosure sources, one RiskAlert queue, acknowledge and resolve as separate acts, admin fallback, audit trail and anonymised retention.",
+      "Platform: three services, 148 routes, 32 tables, 23 forward migrations, UUIDv7 identifiers, purpose-scoped JWTs, CSRF, rate limits, Redis pub/sub, S3, push, in-process jobs and GDPR export/deletion.",
+      "Verification: four test suites, six CI jobs plus security workflows, ten static gates, five ADRs and a documented-numbers check."
+    ],
+    constraints: [
+      "Solo build: product, three services, schema, tests, CI, documentation and deployment design.",
+      "Clinical safety: the product does not diagnose, does not contact an emergency service, and never lets a model decide what happens next.",
+      "PHI and data residency: the model provider is a disclosed processor, and a third-party realtime broker was rejected for the same reason.",
+      "Three processes and a browser: sessions, rate limits, jobs and realtime fan-out have to stay correct when a second API replica exists.",
+      "Local development has to work on Windows without Docker or Make; the npm task runner is part of the product surface.",
+      "There are no deployment credentials: the repository is public and honest about not being a hosted service.",
+      "The AI provider can time out or fail; every surface needs a deterministic fallback that says it is a fallback.",
+      "The payment gateway is not configured; the simulator is local-only and refused in production unless explicitly opted into."
+    ],
+    challenges: [
+      "Making a disclosure reach a named human reliably, through every source and every failure path.",
+      "Keeping crisis safety deterministic when the model is unavailable, wrong or too slow.",
+      "Keeping four credentials and three processes consistent without turning the session chain into a bypass.",
+      "Rewriting Express/Prisma to Go without changing the 148-route contract or losing browser coverage.",
+      "Keeping the care plan patient-owned and the safety plan shared, without letting either become generated copy.",
+      "Proving performance and safety without a deployment, a real gateway or a large production dataset."
+    ],
+    solutions: [
+      "One RiskAlert queue for PHQ-9 item 9, the SOS button, crisis phrasing in messages and a sustained mood decline; acknowledge and resolve are separate, and unassigned alerts page admins.",
+      "AiResult provenance with a reason for every fallback; a circuit breaker at five failures and 60 seconds; regex crisis triage before the model, never a model decision.",
+      "Purpose-scoped access, refresh, 2FA and ws-ticket tokens; hashed refresh tokens; refresh rotation; a 30-second WebSocket ticket; room-scoped LiveKit tokens.",
+      "Ported the API to Go/chi behind the same HTTP contract: 37 files and 21,465 lines added, then server/ changed 235 files and removed 42,859 lines. The browser suite stayed green.",
+      "CarePlan is owned by the patient; SafetyPlan is one row written by the patient or their clinician together and never generated. A clinician can add a goal to the care plan but cannot rewrite it.",
+      "k6 load and pool experiments, Prometheus metrics, coverage reporting and a from-scratch Docker CI job; the numbers gate keeps the README honest."
+    ],
+    highlights: [
+      { label: "Commits", value: "471", note: "Jan → Nov 2026" },
+      { label: "API routes", value: "148", note: "32 tables / 23 migrations" },
+      { label: "Tests", value: "250", note: "152 Go API + 52 client + 32 realtime + 14 e2e" },
+      { label: "Throughput", value: "1,024", note: "req/s at p95 89 ms" }
+    ],
+    architecture: {
+      summary:
+        "MindEase is three deployables and one safety loop. Next.js 16 is the browser origin: proxy.ts verifies the access JWT for dashboard routes, TanStack Query owns the data layer and one WebSocket carries live events. The Go 1.27 API owns the 148-route HTTP surface, MySQL, Redis, the jobs and every AI surface; a separate Go realtime hub holds WebSockets and fans out Redis pub/sub. MySQL is the record; Redis is transport, cache and shared rate limits. Every authorization check lives in a service, the WebSocket is authenticated before upgrade, and the model is a dependency with typed provenance and deterministic fallbacks.",
+      diagram: "/imgOrIcon/projects/mindease/mindease-architecture.svg",
+      components: [
+        {
+          name: "Next.js 16 client",
+          tech: "client/ · App Router · React 19 · TanStack Query · next-intl",
+          role: "The browser origin. Server-rendered shell, client dashboards, proxy.ts role gate, one shared WebSocket, PWA install/offline/push, EN/ID and dark mode."
+        },
+        {
+          name: "Go API",
+          tech: "server-go/ · chi · database/sql · 148 routes",
+          role: "REST surface, auth, CSRF, rate limits, services, jobs, OpenAPI, metrics and the AI surfaces. Controllers carry the HTTP shape; services carry every authorization check."
+        },
+        {
+          name: "Go realtime hub",
+          tech: "server-realtime/ · gorilla/websocket · Redis pub/sub",
+          role: "Authenticates the socket before upgrade, verifies the token purpose, holds per-user and total caps, and fans out events from Redis. Drop counters separate critical from cosmetic events."
+        },
+        {
+          name: "MySQL 8.4",
+          tech: "server-go/migrations · 32 tables · 23 forward migrations",
+          role: "The record: UUIDv7 keys, users and clinicians, appointments, risk alerts, care and safety plans, assessments, payments, audit and jobs. No enums; legal values live in comments."
+        },
+        {
+          name: "Redis 7",
+          tech: "pub/sub · shared rate limits · directory cache",
+          role: "Event transport and shared counters. An outage degrades the API and fails the realtime service loudly; it does not rewrite state or silently disable a limit."
+        },
+        {
+          name: "Clinical safety",
+          tech: "internal/server/routes_wellness.go · routes_care.go · jobs.go",
+          role: "Four disclosure sources into one RiskAlert queue, acknowledge/resolve as separate transitions, priority on the server, admin fallback when no clinician is assigned, and an audit trail."
+        },
+        {
+          name: "AI surfaces",
+          tech: "internal/server/ai.go · agent_adk.go · OpenCode Go / DeepSeek",
+          role: "Six advisory surfaces plus the Ease support agent. Every call returns model/fallback provenance, a circuit breaker bounds failure, and crisis text is intercepted before the model."
+        }
+      ],
+      flow: [
+        "The browser requests a page from Next.js. For dashboard routes, proxy.ts verifies the access JWT and role; the API still enforces the real authorization.",
+        "Axios sends the httpOnly cookies and a CSRF header on mutations. The access token lives 15 minutes; the refresh token rotates and has a single-flight refresh with a generation check.",
+        "The Go API middleware adds a request id, security headers, CORS, a body limit, a 45-second deadline and a recoverer before the route runs.",
+        "The route resolves to a service. Every authorization check lives in a service, so a forgotten middleware cannot leak a record; typed AppError decides the status.",
+        "MySQL is the source of truth. Redis receives the event, holds the shared rate-limit counters and caches the public directory; it is not the record.",
+        "The realtime hub authenticates the ws-ticket before the upgrade, verifies the purpose claim, subscribes to Redis and fans out to every socket for that user.",
+        "Every AI call returns AiResult with source model or fallback and a degradedReason. The breaker opens after five failures for 60 seconds; the UI renders the badge.",
+        "A disclosure creates a RiskAlert. The assigned clinician acknowledges, then resolves with a note; unassigned alerts page admins, and every transition is audited."
+      ],
+      boundaries: [
+        "Every authorization check lives in a service; a route guard is UX, not security.",
+        "The WebSocket authenticates before the upgrade, and a refresh token or a pending 2FA ticket cannot open a socket.",
+        "AI is advisory: it never diagnoses, never auto-escalates and never writes a safety plan.",
+        "CarePlan is patient-owned; SafetyPlan is written by the patient or their clinician together and is never generated. A clinician can contribute, not rewrite the care plan.",
+        "MySQL is the source of truth; Redis is transport, cache and shared limits, and losing it degrades rather than corrupts.",
+        "Jobs run in-process, but claims and sentinels make replicas safe; an outage can still lose a reminder window.",
+        "S3 is required for multi-replica uploads; local disk is a single-instance development choice."
+      ],
+      recovery: [
+        "Redis down: the API reports degraded, the rate limiter falls back per process, realtime fails to boot loudly, and the client polls instead of pretending the socket is live.",
+        "WebSocket drop: exponential reconnect, a thread refetch on return, and risk alerts also travel by in-app notification and email.",
+        "AI failure: the circuit opens after five failures for 60 seconds; the fallback is deterministic and labelled with the reason.",
+        "Refresh race: one refresh is in flight, every 401 waits on it, and a generation check prevents a stale request from replaying twice.",
+        "Job crash: a failed nudge hands its claim back, the weekly report catches up per patient, and a missed tick becomes a delay rather than a loss.",
+        "Schema drift: /api/health/db answers 503 with schema: drift so the deploy probe fails before traffic reaches a half-migrated database."
+      ]
+    },
+    decisions: [
+      {
+        title: "Isolate realtime in its own Go service",
+        context:
+          "The product needs live chat, notifications and risk alerts. SSE would be simpler, and a managed broker would be less work still.",
+        options: ["SSE from the API", "A managed broker", "A separate Go WebSocket hub"],
+        chosen:
+          "A separate Go service that authenticates before upgrade and fans out one Redis pub/sub channel.",
+        why:
+          "Realtime has a different failure domain and a different connection profile. A broker would put private chat and risk-alert payloads in a third party, which is a data-residency disclosure the product does not need.",
+        tradeoff:
+          "A second language and a second deployable; a slow socket drops events rather than blocking the hub, so chat refetches and alerts also use notification and email."
+      },
+      {
+        title: "Make AI provenance a type",
+        context:
+          "The AI surfaces fall back to deterministic output when the provider fails. A plausible string looked exactly like a model answer.",
+        options: ["A convention in comments", "Log the source", "A typed AiResult on every call"],
+        chosen:
+          "Every AI call returns data, source model or fallback, and a degradedReason; the UI renders the provenance badge.",
+        why:
+          "A patient or clinician reading a synthesis needs to know whether it was personalised. The compiler enforces it at every call site, and the fallback cannot be silent.",
+        tradeoff:
+          "Every feature pays verbosity at the boundary, and the reasons have to stay meaningful rather than becoming a taxonomy."
+      },
+      {
+        title: "Make the risk queue a worklist",
+        context:
+          "A disclosure has to reach a person, not a toast that disappears. A model deciding what happens next would be both unsafe and unauditable.",
+        options: ["A notification only", "A model triage score", "One queue with acknowledge and resolve"],
+        chosen:
+          "One RiskAlert queue for four sources, with separate acknowledge and resolve transitions, server-side priority, admin fallback and an audit row.",
+        why:
+          "Acknowledging is not resolving. A worklist that hides an alert when someone glances at it is the opposite of a worklist, and an assigned human is the safety property.",
+        tradeoff:
+          "More states, more tests and a queue that over-matches by design; the product accepts false positives to avoid a silent false negative."
+      },
+      {
+        title: "Use UUIDv7 as the only identifier",
+        context:
+          "The original schema exposed sequential integers. The roadmap required UUIDv7 in every external id, and a second public id would create a mapping layer where a nested field can leak.",
+        options: ["Keep integer keys", "Add a publicId beside the integer", "Make UUIDv7 the primary key"],
+        chosen:
+          "Every primary key is UUIDv7, every id-typed scalar is a string, and route parameters validate UUIDv7 specifically.",
+        why:
+          "There is no production data to preserve, so one identifier is smaller and safer than two. A numeric id is a 400, not a translated lookup.",
+        tradeoff:
+          "The migration is destructive and requires reseeding; the change touched 94 route parse sites and 73 client annotations."
+      },
+      {
+        title: "Rewrite the API behind the same contract",
+        context:
+          "Express/Prisma was the reference implementation. A Go port could easily become a redesign of the HTTP surface.",
+        options: ["Keep Express", "Big-bang Go rewrite", "Port behind the same contract"],
+        chosen:
+          "Build the Go API against the same routes and response shapes, keep the browser suite as the oracle, then delete server/.",
+        why:
+          "The Playwright journeys exercise the real client against the real stack. A green browser suite made the cutover a parity exercise, not a hope.",
+        tradeoff:
+          "Two runtimes during the port and a large deletion commit; the Go service carries the same 148-route surface, now with 152 tests and typed errors."
+      },
+      {
+        title: "Treat the connection pool as a queue",
+        context:
+          "The local API can serve about 1,000 requests per second, but the database pool is per process and the fleet total is replicas times MaxOpen.",
+        options: ["Add replicas first", "Use a bigger pool", "Measure pool waits and size from the ceiling"],
+        chosen:
+          "Expose the pool in metrics, make it configurable, run k6 with 5 and 20 connections, and document the fleet arithmetic.",
+        why:
+          "At 150 VUs the 20-connection pool cut p99 from 212 to 152 ms and wait time from 599.5 to 4 seconds without changing throughput. The host was saturated; the pool was a queue control, not a multiplier.",
+        tradeoff:
+          "More operational knobs and a documented ceiling; read replicas and sharding remain deliberately unbuilt until measurements justify them."
+      },
+      {
+        title: "Make paidAt the payment boundary",
+        context:
+          "Therapy packages grant sessions. Checkout was read-before-create, so two concurrent requests could create two orders and a callback could grant twice.",
+        options: ["A state machine", "Client idempotency keys", "A unique live-checkout claim plus paidAt"],
+        chosen:
+          "An entitlement is legitimate only with a verified paidAt or an explicit admin grant; PackagePurchase.liveKey holds one live checkout until settlement.",
+        why:
+          "The provider's confirmation is the thing that must not be forgeable. The unique claim closes the race without a distributed transaction, and the simulator is refused in production unless explicitly opted into.",
+        tradeoff:
+          "One live order per user and package; the real Midtrans path is tested against a fake Snap provider, not a live merchant account."
+      }
+    ],
+    roadmap: [
+      {
+        date: "29 JAN 2026",
+        phase: "Phase 00 · Origin",
+        title: "A Next.js and Express first commit",
+        summary:
+          "The repository starts with a Next.js client and an Express/Prisma server: 21 files and 8,916 lines. The first product idea is already the patient journey, not a generic admin panel.",
+        actions: [
+          "12d8a4e new project mind ease",
+          "Next.js App Router + Express 5 + Prisma",
+          "Landing page, auth and doctor pages"
+        ],
+        decision: "Build the patient journey before the platform.",
+        evidence: [
+          {
+            label: "First commit",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/12d8a4e"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "31 JAN–24 FEB 2026",
+        phase: "Phase 01 · First app",
+        title: "Landing, auth and the first vertical slice",
+        summary:
+          "The first working app takes shape: backend progress, a landing page, auth and the first doctor and patient screens. The last commit of the stretch removes secrets and fixes the frontend before the July rebuild.",
+        actions: [
+          "1b54149 Backend Progress",
+          "749e195 landing page progress",
+          "a0448b5 a lot of progress",
+          "65e5258 final frontend fix and remove secrets"
+        ],
+        decision: "Ship a vertical slice, then rebuild the API around it.",
+        evidence: [
+          {
+            label: "Backend progress",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/1b54149"
+          },
+          {
+            label: "First slice",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/a0448b5"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "5 JUL 2026",
+        phase: "Phase 02 · Typed backend",
+        title: "Remove the legacy server, own the API",
+        summary:
+          "The old JavaScript server is deleted, the Express app becomes a testable factory with pino logging, and JWT role claims plus a typed request user replace ad-hoc auth.",
+        actions: [
+          "1f15505 remove legacy JavaScript server",
+          "3bc98db extract testable app factory with pino",
+          "660edcc JWT role claims, ban check and typed user"
+        ],
+        decision: "One typed API boundary instead of a growing set of route scripts.",
+        evidence: [
+          {
+            label: "Legacy server removed",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/1f15505"
+          },
+          {
+            label: "Typed auth",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/660edcc"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "7–9 JUL 2026",
+        phase: "Phase 03 · Security baseline",
+        title: "CSRF, TOTP, audit and the first IDOR sweep",
+        summary:
+          "The security surface lands in three days: CSRF double-submit, login lockout and email verification, TOTP 2FA, an admin audit trail, HTML sanitisation, booking idempotency, role-based appointment authorization and appointment-bound reviews.",
+        actions: [
+          "f338fa5 CSRF double-submit protection",
+          "69427fa login lockout and email verification",
+          "e7c69e9 TOTP two-factor authentication",
+          "d01219a admin audit log trail",
+          "1d6427a role-based appointment authorization",
+          "2edfd64 booking idempotency keys"
+        ],
+        decision: "Security belongs in the service boundary, not in a route convention.",
+        evidence: [
+          {
+            label: "TOTP",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/e7c69e9"
+          },
+          {
+            label: "IDOR protection",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/1d6427a"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "12–15 JUL 2026",
+        phase: "Phase 04 · Delivery and realtime",
+        title: "Mail, AI fallbacks and a Go realtime hub",
+        summary:
+          "Mail delivery, AI fallbacks, timezone-safe mood streaks, a demo seed and rate-limited auth land. The realtime service becomes a Go WebSocket hub with JWT authentication and a Redis pub/sub consumer.",
+        actions: [
+          "c86d5b9 SMTP mailer with console fallback",
+          "11f53a9 AI fallbacks when Gemini is unavailable",
+          "6fbf5a4 baseline migration and demo seed",
+          "f986a01 Go WebSocket hub with JWT auth",
+          "8c94ceb Redis pub/sub consumer and shutdown"
+        ],
+        decision: "Realtime is a separate failure domain, even before the clinical surface exists.",
+        evidence: [
+          {
+            label: "Go hub",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/f986a01"
+          },
+          {
+            label: "Redis events",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/8c94ceb"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "18–30 JUL 2026",
+        phase: "Phase 05 · Client platform",
+        title: "TanStack Query, i18n, booking and the dashboard",
+        summary:
+          "The client becomes a platform: auth context, TanStack Query, EN/ID internationalisation, dark mode, a real slot-based booking wizard, doctor directory, mood tracker, clinical briefing and notifications. Compose, CI and the first architecture docs follow.",
+        actions: [
+          "5097b60 auth context with session persistence",
+          "9d3b03d TanStack Query data layer",
+          "2801962 EN/ID internationalisation",
+          "050d936 real slot-based booking wizard",
+          "3355d48 compose stack and CI matrix",
+          "d253369 architecture and product docs"
+        ],
+        decision: "The UI is the product surface, not a CRUD skin.",
+        evidence: [
+          {
+            label: "Booking wizard",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/050d936"
+          },
+          {
+            label: "Client data layer",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/9d3b03d"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "2–22 AUG 2026",
+        phase: "Phase 06 · Full platform",
+        title: "v0.2.0: the whole surface in one wave",
+        summary:
+          "A 184-file platform wave adds the remaining features and security remediation; the realtime hub gets origin and JWT hardening; Playwright journeys land. v0.2.0 is the first release with the full patient, clinician and admin surface.",
+        actions: [
+          "f6aabbd full platform wave — 184 files, +14,443",
+          "8f96235 realtime origin allowlist and prod JWT guard",
+          "991346e Playwright booking, admin and reset journeys",
+          "Tag v0.2.0"
+        ],
+        decision: "Release the whole product, then spend the next months making it honest.",
+        evidence: [
+          {
+            label: "v0.2.0",
+            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.2.0"
+          },
+          {
+            label: "Platform wave",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/f6aabbd"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "28 SEP–1 OCT 2026",
+        phase: "Phase 07 · Clinical surface",
+        title: "The risk queue, care plans and LiveKit",
+        summary:
+          "The clinical differentiator lands: free-text crisis triage, the SOS button and PHQ-9 item 9 in one queue, patient-owned care plans and a shared safety plan, screening trajectories, room-scoped LiveKit tokens and AI provenance.",
+        actions: [
+          "69cde02 triage free-text disclosures and SOS",
+          "70c8ac4 care plan, safety plan and risk queue",
+          "d96be3e screening trajectory",
+          "d5c1e5f scoped video session tokens",
+          "12886c0 client room and disclosure",
+          "6d439bc AI provenance on every call"
+        ],
+        decision: "A disclosure is a task for a person, not a message from a bot.",
+        evidence: [
+          {
+            label: "Risk queue",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/70c8ac4"
+          },
+          {
+            label: "LiveKit tokens",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/d5c1e5f"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "1 OCT 2026",
+        phase: "Phase 08 · Audit",
+        title: "Fix the product, correct the prose",
+        summary:
+          "A 129-test sweep and a five-way review fix privacy, safety and correctness defects: a public directory leaking bank details, a triage queue that dropped alerts, a schema that was never green, and a README that claimed things the code did not do. Three ADRs land with the fixes.",
+        actions: [
+          "22c3733 129 tests for the newest features",
+          "e32ba60 public directory no longer returns bank details",
+          "840d0fd three schema bugs and the reason the suite was never green",
+          "9fd07f9 ARCHITECTURE.md and three ADRs",
+          "ce95ff8 correct every README claim that is not true"
+        ],
+        decision: "Fix the product before polishing the story.",
+        evidence: [
+          {
+            label: "Schema bugs",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/840d0fd"
+          },
+          {
+            label: "ADRs",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/9fd07f9"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "5–17 OCT 2026",
+        phase: "Phase 09 · Identity and durability",
+        title: "CSP, UUIDv7, durable claims and atomic checkout",
+        summary:
+          "The CSP that blocked the API is fixed, every key becomes UUIDv7, job claims come back on failure, the weekly report catches up per patient, and the live checkout claim becomes atomic.",
+        actions: [
+          "e3e3724 fix the CSP that blocked the API",
+          "ccd74ba UUIDv7 primary keys",
+          "4fe5823 failed nudge hands its claim back",
+          "5e26aee a worker can own the schedule",
+          "d5cd12a atomic live-checkout claim"
+        ],
+        decision: "Identifiers, jobs and payments are schema decisions before they are UI decisions.",
+        evidence: [
+          {
+            label: "UUIDv7",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/ccd74ba"
+          },
+          {
+            label: "Atomic checkout",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/d5cd12a"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "18–20 OCT 2026",
+        phase: "Phase 10 · Go cutover",
+        title: "Express/Prisma becomes Go/chi",
+        summary:
+          "The Go API runs the full browser suite, then server/ is deleted in a 235-file change with 42,859 lines removed; the Go cutover itself added 37 files and 21,465 lines. The OpenAPI document is generated from the live router, S3/Sentry and mail/push are wired, and the DeepSeek provider is the only model path.",
+        actions: [
+          "6e91575 the backend runs in Go; e2e suite passes",
+          "1629ab6 server/ is gone; 235 files changed",
+          "239052c DeepSeek V4.1 Flash provider",
+          "b4b437c S3 uploads and Sentry capture",
+          "af7eab3 OpenAPI generated from the router"
+        ],
+        decision: "Same contract, new runtime; the browser suite is the oracle.",
+        evidence: [
+          {
+            label: "Go cutover",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/6e91575"
+          },
+          {
+            label: "server/ deleted",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/1629ab6"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "22–24 OCT 2026",
+        phase: "Phase 11 · Measurement",
+        title: "Pools, metrics and v0.5.0",
+        summary:
+          "The API gets a configurable MySQL pool, private Prometheus metrics, pprof, a 45-second deadline and k6 load scripts. The 50/150-VU runs and the 5-vs-20 connection experiment become the scaling evidence; v0.5.0 ships with the demo recording.",
+        actions: [
+          "7f3d73a bounded pools, private metrics and measured load",
+          "67c7542 cover reminder hand-back and weekly catch-up",
+          "d568782 v0.5.0",
+          "207733a recorded product tour"
+        ],
+        decision: "Measure the pool, not the marketing claim.",
+        evidence: [
+          {
+            label: "v0.5.0",
+            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.5.0"
+          },
+          {
+            label: "Performance record",
+            href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/performance.md"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "28 OCT 2026",
+        phase: "Phase 12 · Final sweep",
+        title: "v0.5.2: safety, privacy and honesty",
+        summary:
+          "A five-way review closes the unassigned-disclosure hole, stops public profiles leaking reviewer identity, makes delivery receipts honest, fixes the TOTP step and CD, and leaves the repository with the review closed. v0.5.2 is the last sweep before the copilot.",
+        actions: [
+          "8a59eba close unassigned-disclosure, review and video holes",
+          "d51fbed docs truth pass, TOTP step and CD repair",
+          "93c8186 chore(release): 0.5.2",
+          "Tag v0.5.2"
+        ],
+        decision: "Safety, privacy and honesty before another feature.",
+        evidence: [
+          {
+            label: "v0.5.2",
+            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.5.2"
+          },
+          {
+            label: "Safety fixes",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/8a59eba"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "30–31 OCT 2026",
+        phase: "Phase 13 · Copilot and payments",
+        title: "v0.6.1: a copilot that drafts, and a real payment path",
+        summary:
+          "The clinician copilot returns ephemeral prep bullets with citations and an insufficient-data flag. The hardening matrix covers payment outcomes, join/ICS/reschedule and jobs; the Midtrans path is exercised end to end; v0.6.0 and v0.6.1 ship.",
+        actions: [
+          "c55f7ea clinician copilot drafts with grounding",
+          "b5f1b85 risk-queue matrix, payment outcomes and jobs",
+          "d691c3f live Midtrans path end to end",
+          "a206ca2 v0.6.0; aa97cda v0.6.1"
+        ],
+        decision: "The copilot drafts; it never decides, never diagnoses and never pages.",
+        evidence: [
+          {
+            label: "v0.6.1",
+            href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.6.1"
+          },
+          {
+            label: "Copilot ADR",
+            href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0005-copilot-drafts.md"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "1–2 NOV 2026",
+        phase: "Phase 14 · Sweep",
+        title: "Keyset pagination, UNION ALL and a green browser suite",
+        summary:
+          "The measured sweep fixes the list endpoints: keyset cursors for reviews, UNION ALL over composite indexes for message threads and conversations, batched appointment includes, one pagination contract and cached directory pages. npm scripts replace the Makefile and the Playwright journeys become rerunnable.",
+        actions: [
+          "b2218eb keyset cursor for the review list",
+          "384d56d message thread as UNION ALL",
+          "0de2572 conversation list on per-direction indexes",
+          "9adbba0 npm scripts replace the Makefile",
+          "394d25e make the journeys pass on a rerunnable stack"
+        ],
+        decision: "Fix the query and the gate in the same change.",
+        evidence: [
+          {
+            label: "Message UNION ALL",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/384d56d"
+          },
+          {
+            label: "Rerunnable e2e",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/394d25e"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "3 NOV 2026",
+        phase: "Phase 15 · Ease agent",
+        title: "Ease becomes a real ADK v2 agent",
+        summary:
+          "The custom tool loop is replaced by Google ADK v2: one LlmAgent on DeepSeek V4.1 Flash, four scoped tools (memory search/get/note and doctor search), streaming thinking/tool states, and a browser journey that covers the support chat.",
+        actions: [
+          "50735cd memory and doctor-search tools with streaming",
+          "413a125 real Go ADK v2 agent; delete custom loop",
+          "b70b955 premium support chat with tool states",
+          "a3c6b1c Journey 11 covers the support agent"
+        ],
+        decision: "One agent with four scoped tools, not a home-grown loop with unbounded tools.",
+        evidence: [
+          {
+            label: "ADK agent",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/413a125"
+          },
+          {
+            label: "Agent journey",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/a3c6b1c"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "3 NOV 2026",
+        phase: "Phase 16 · Provider",
+        title: "OpenCode Go and DeepSeek V4.1 Flash",
+        summary:
+          "The model provider moves to OpenCode Go's OpenAI-compatible gateway, the session header is sent, and the local key placement is documented. Every AI surface reports model or fallback through the same typed result.",
+        actions: [
+          "fb4ebb2 use OpenCode Go with DeepSeek V4.1 Flash",
+          "b48d021 send x-opencode-session",
+          "4aad2d6 document local key placement"
+        ],
+        decision: "One OpenAI-compatible provider behind the existing provenance boundary.",
+        evidence: [
+          {
+            label: "Provider switch",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/fb4ebb2"
+          }
+        ],
+        status: "done"
+      },
+      {
+        date: "4 NOV 2026",
+        phase: "Phase 17 · Final",
+        title: "Docs refresh and the last fallback fixes",
+        summary:
+          "The README gets a plain-language top, stale numbers are corrected, and the support fallbacks route psychologist questions to doctor search and save please-remember forms. The repository ends at 471 commits with the numbers gate green.",
+        actions: [
+          "a93d8b6 plain-language README and refreshed visuals",
+          "8ae8ff3 trim the docs and delink the rest",
+          "39d7ae2 fallback saves please-remember forms",
+          "66dc5b9 fallback routes psychologist questions",
+          "151a407 final dependency bump"
+        ],
+        decision: "The prose is part of the build; it is checked against the tree.",
+        evidence: [
+          {
+            label: "README refresh",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/a93d8b6"
+          },
+          {
+            label: "Fallback fix",
+            href: "https://github.com/davinakmalyasha/MindEase/commit/39d7ae2"
+          }
+        ],
+        status: "done"
+      }
+    ],
+    optimizationTitle: "Proof of optimization",
+    optimizationDescription:
+      "Load, pool and plan evidence from the running stack, plus the test surface that keeps the claims honest.",
+    optimizationTables: [
+      {
+        title: "Load profile · k6 mixed reads",
+        description:
+          "Four requests per iteration against a seeded stack; API, MySQL, Redis and k6 shared one 4-core laptop. Every run had zero failed requests and 100% checks.",
+        columns: ["Run", "Throughput", "p95 / p99", "Pool waits"],
+        rows: [
+          {
+            label: "50 VUs · 20 conn",
+            values: ["448 req/s", "12.0 / 27.7 ms", "69"]
+          },
+          {
+            label: "50 VUs · 5 conn",
+            values: ["445 req/s", "11.8 / 25.6 ms", "584"]
+          },
+          {
+            label: "150 VUs · 20 conn",
+            values: ["1,024 req/s", "89.0 / 152.4 ms", "1,034"],
+            emphasis: true
+          },
+          {
+            label: "150 VUs · 5 conn",
+            values: ["1,012 req/s", "96.5 / 212.0 ms", "61,002"]
+          }
+        ],
+        footnote:
+          "Per-process pool waits. The 5-connection process had served the 50-VU run first, so its 150-VU row uses the delta. At about 1,000 req/s the host was saturated; this is a comparative result, not a capacity guarantee.",
+        emphasisLast: false
+      },
+      {
+        title: "Query-support indexes · plan shape",
+        description:
+          "Every index came from reading the where/orderBy against the schema, then checking the plan. No timing claim here; the migration comments record the problem each index removes.",
+        columns: ["Path", "Before", "After"],
+        rows: [
+          {
+            label: "Admin appointments",
+            values: ["full sort + count", "(appointmentDate, startTime)"]
+          },
+          {
+            label: "Reminder / check-in jobs",
+            values: ["NULL-block scan", "(status, reminderSentAt, appointmentDate)"]
+          },
+          {
+            label: "Message thread keyset",
+            values: ["whole-thread filesort", "(senderId, receiverId, id) + reverse"]
+          },
+          {
+            label: "Conversation list",
+            values: ["gather + sort every poll", "(senderId, createdAt) + receiver leg"]
+          },
+          {
+            label: "Admin users",
+            values: ["full scan + filesort", "(role, createdAt)"]
+          },
+          {
+            label: "Notifications",
+            values: ["filesort on ties", "(userId, createdAt, id)"]
+          }
+        ],
+        footnote:
+          "From 20260930000000_query_support_indexes and 20261103000000_message_receiver_createdat. The timings in this repository are the load profile above; the index work is evidenced by the plan shape and the migration comments.",
+        emphasisLast: false
+      },
+      {
+        title: "Verification surface · four suites",
+        description:
+          "Counts are produced by npm run numbers and checked by scripts/check-numbers.js, so a stale number fails the build.",
+        columns: ["Suite", "Count", "Coverage / role"],
+        rows: [
+          {
+            label: "Go API",
+            values: ["152 tests", "32.9% statements"],
+            emphasis: true
+          },
+          {
+            label: "Go realtime",
+            values: ["32 tests", "62.2% statements"]
+          },
+          {
+            label: "Client",
+            values: ["52 tests", "75.6% branches / 69.27% functions"]
+          },
+          {
+            label: "Playwright",
+            values: ["14 tests / 12 journeys", "no coverage claim"]
+          },
+          {
+            label: "Static gates",
+            values: ["10 scripts", "self-tested; fail the build"]
+          }
+        ],
+        footnote:
+          "Go coverage is statement-only; Vitest reports statements/branches/functions/lines; Playwright has no instrumentation. Client floors are 2/75/69/2 and may only rise. The e2e suite is a required Docker job.",
+        emphasisLast: false
+      }
+    ],
+    outcomes: [
+      {
+        title: "A disclosure becomes a named task",
+        detail:
+          "PHQ-9 item 9, the SOS button, crisis wording in a message and a sustained mood decline all land in one RiskAlert queue. Acknowledge and resolve are separate, priority is server-side, unassigned alerts page admins, and every transition is audited."
+      },
+      {
+        title: "AI with provenance, not vibes",
+        detail:
+          "Every AI surface returns AiResult with model or fallback and a degradedReason; the support agent runs on ADK v2 with four scoped tools (memory search/get/note and doctor search). A circuit breaker opens after five failures, and crisis text never reaches the model."
+      },
+      {
+        title: "Three services, replica-safe",
+        detail:
+          "JWT sessions, Redis rate limits, claim-based jobs, a separate realtime hub and S3 uploads are the replica contract. A two-process k6 run accepted sessions minted by the other process: 153/153 checks, p95 95.6 ms."
+      },
+      {
+        title: "Measured throughput",
+        detail:
+          "448 req/s at 50 VUs (p95 12 ms) and 1,024 req/s at 150 VUs (p95 89 ms), with zero failures. At 150 VUs the 20-connection pool cut p99 from 212 to 152 ms and wait time from 599.5 to 4 seconds."
+      },
+      {
+        title: "A rewrite with a browser oracle",
+        detail:
+          "Express/Prisma became Go/chi without changing the 148-route contract. The cutover added 37 files and 21,465 lines; retiring server/ changed 235 files and removed 42,859 lines. The browser suite stayed green."
+      },
+      {
+        title: "Honest boundaries",
+        detail:
+          "The repository is not deployed, has no live payment gateway, runs its jobs in-process and uses keyword triage rather than a model. Those gaps are named in the README and the ADRs instead of hidden behind a demo."
+      }
+    ],
+    learnings: [
+      "A safety feature is a worklist with transitions, not a notification. The difference between saw it and dealt with it is the whole product.",
+      "AI provenance has to be a type. A convention or a log entry is not a disclosure to the person reading the answer.",
+      "Separate the realtime failure domain, but keep the data boundary: a third-party broker would have moved private chat and risk alerts off the infrastructure.",
+      "A rewrite is safe when the browser suite is the oracle and the HTTP contract is fixed. The Go port was a parity exercise, not a redesign.",
+      "Patient ownership belongs in the schema. A care plan that a clinician can rewrite is not the patient's document; a safety plan is shared, but it is never generated.",
+      "Pool waits and p99 are the measurement. Throughput alone hides the queue that makes a slow request slow.",
+      "Honest limitations are part of the product. Not deployed, no live gateway and keyword triage are decisions, not omissions."
+    ],
+    nextSteps: [
+      "Deploy the three services: Railway for the Go API and realtime hub, Vercel for Next.js, managed MySQL/Redis, S3, LiveKit and real SMTP.",
+      "Point the payment abstraction at a real Midtrans merchant account; the simulator stays local-only.",
+      "Move the scheduled jobs to an external scheduler or durable queue; the claims are already written for it.",
+      "Add a read replica only when the measured read ratio justifies it, and keep read-your-writes on the primary.",
+      "Raise Go handler coverage and add the concurrent backup-code CAS test; the browser suite is not coverage.",
+      "Keep auto-escalation out. A match prompting a human is the product decision, not a missing integration."
+    ],
+    evidence: [
+      {
+        label: "GitHub repository",
+        href: "https://github.com/davinakmalyasha/MindEase"
+      },
+      {
+        label: "Architecture reference",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/ARCHITECTURE.md"
+      },
+      {
+        label: "Security model",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/security.md"
+      },
+      {
+        label: "AI provenance ADR",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0002-ai-provenance.md"
+      },
+      {
+        label: "Realtime ADR",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/adr/0001-realtime-transport.md"
+      },
+      {
+        label: "Data model",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/data-model.md"
+      },
+      {
+        label: "Performance record",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/performance.md"
+      },
+      {
+        label: "Testing and gates",
+        href: "https://github.com/davinakmalyasha/MindEase/blob/main/docs/testing.md"
+      },
+      {
+        label: "v0.6.1 release",
+        href: "https://github.com/davinakmalyasha/MindEase/releases/tag/v0.6.1"
+      },
+      {
+        label: "First commit",
+        href: "https://github.com/davinakmalyasha/MindEase/commit/12d8a4e"
+      },
+      {
+        label: "Go cutover",
+        href: "https://github.com/davinakmalyasha/MindEase/commit/6e91575"
+      },
+      {
+        label: "471-commit history",
+        href: "https://github.com/davinakmalyasha/MindEase/commits/main"
+      }
+    ]
+  },
+  {
     id: 5,
     title: "AllStuff — Business Directory & Storefronts",
     category: "Marketplace & Trust Platform",
     year: "2026",
-    num: "05",
+    num: "07",
     status: "Development",
     description:
       "Self-hostable directory and storefronts with encrypted trust documents, published rankings, a Rising fairness tier and capacity-only plans.",
@@ -4530,7 +5931,7 @@ export const PROJECTS_DATA: Project[] = [
     title: "VinCommerce — Multi-Vendor Marketplace",
     category: "Marketplace & Money Platform",
     year: "2026",
-    num: "06",
+    num: "08",
     status: "Development",
     description:
       "Indonesian multi-vendor marketplace with buyer, seller and admin shells, escrow, a double-entry ledger, Midtrans/webhook payments and a nine-job verification pipeline.",
@@ -5571,662 +6972,11 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    id: 7,
-    title: "Centrum Badminton — Venue Operations Platform",
-    category: "Client Work · Venue SaaS",
-    year: "2026",
-    num: "07",
-    status: "Deployed",
-    description:
-      "Public landing page and staff PWA for a Cirebon badminton arena, backed by a project-scoped Go/AgentsProxy API for bookings, cash/QRIS, kantin, reports, push and a data-grounded AI assistant.",
-    tagline:
-      "The booking desk, the court schedule and the money ledger in one staff PWA.",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript 5.9",
-      "Tailwind CSS 4",
-      "Go 1.27",
-      "Chi",
-      "PostgreSQL",
-      "Redis 8",
-      "pgx",
-      "Google ADK",
-      "Supabase Edge",
-      "pg_cron",
-      "PWA",
-      "Web Push",
-      "Vercel",
-      "Vitest"
-    ],
-    images: [
-      "/imgOrIcon/projects/centrum/centrum-cover.svg",
-      "/imgOrIcon/projects/centrum/centrum-landing.png",
-      "/imgOrIcon/projects/centrum/centrum-dashboard.png",
-      "/imgOrIcon/projects/centrum/centrum-schedule.png",
-      "/imgOrIcon/projects/centrum/centrum-booking.png",
-      "/imgOrIcon/projects/centrum/centrum-payments.png",
-      "/imgOrIcon/projects/centrum/centrum-reports.png",
-      "/imgOrIcon/projects/centrum/centrum-kantin.png",
-      "/imgOrIcon/projects/centrum/centrum-ai.png",
-      "/imgOrIcon/projects/centrum/centrum-architecture.svg"
-    ],
-    imageCaptions: [
-      "The official Centrum Badminton Arena mark and the two-repository platform inventory.",
-      "Public landing: bilingual ID/EN, live pricing, availability and WhatsApp booking from a seeded local stack.",
-      "Owner dashboard: today's court payments, kantin revenue, bookings, occupancy and live-court state.",
-      "Schedule: eight seeded facilities, day/evening pricing bands and database-backed maintenance blocks.",
-      "New booking: court/date/time selection, customer details and a server-priced confirmation summary.",
-      "Payments on an empty seeded day: Rp0, zero transactions and a clear booking CTA instead of invented revenue.",
-      "Financial report: monthly court revenue, expenses, court-only net and occupancy from seeded data.",
-      "Kantin POS: six seeded products with stored prices, stock and category filters.",
-      "AI assistant: role-aware prompt suggestions; no model response is fabricated in the screenshot.",
-      "Next.js owns the staff session and UI contract; AgentsProxy owns tenant data, booking rules, money writes and the ADK runtime."
-    ],
-    galleryTitle: "Inside the venue desk",
-    galleryDescription:
-      "Real screens captured from the committed frontend/backend running against an isolated seeded PostgreSQL + Redis stack, plus the two-repository architecture.",
-    linkGithub: "https://github.com/davinakmalyasha/CentrumBadminton",
-    linkDemo: "https://centrum-badminton.vercel.app",
-    role: "Freelance Engineer",
-    timeline: "22 Aug 2026 — Now",
-    overview:
-      "Centrum Badminton Arena is a public booking site plus an internal operations PWA for a Cirebon venue. The Next.js frontend handles the landing page, staff UI, server actions and same-origin API shims. The backend lives in the separate AgentsProxy repository: a Go/chi project tenant that owns staff auth, court availability, bookings, cash/QRIS payments, kantin stock and sales, reports, push reminders and the ADK-powered assistant.",
-    context: [
-      "Centrum is two products in one deployment. The public landing is bilingual, shows date-aware prices and availability, and sends visitors to a WhatsApp deep link. The staff PWA covers the daily operating loop: dashboard, court timeline, manual booking, customer and payment ledgers, recurring series, blocks, expenses, owner settings, kantin POS/stock, financial reports and an AI assistant. The UI is mobile-first and installable, but authenticated HTML is private/no-store and is never cached by the service worker.",
-      "The frontend main is 4843d1c with 98 commits, including staff MFA and secure enrollment. The working tree still has 10 unrelated changes across reports, customers, payments, navigation and guard plus two untracked components. It contains 21 page files, six same-origin API route files and 209 Vitest cases across 17 files; the current run is 208 pass and one appnav failure against the dirty pegawai settings route. The backend is AgentsProxy: the local baseline is 6ad765b / origin/main ea35267, and live is 7114283. Its Centrum project has 13 feature modules, 71 custom endpoint registrations, 18 project tables, 92 Go test functions and 19 domain tools plus the global tenant_info tool. At current local HEAD, Centrum uses 71 custom endpoints plus 25 shared endpoints: five project records routes and 20 global auth/agent/push/report routes.",
-      "The platform began on 22 August 2026 with a Next.js/Supabase/Gemini implementation. On 29 September it moved to the AgentsProxy connector and proxy agent endpoint; the backend then gained tenant-scoped sessions, durable delivery, an ADK runtime and project-schema isolation. In October it added push, scheduled logical backups/restore smoke and deferred report jobs; backup encryption/offsite controls arrived later. In November, Centrum moved to /v1/p/centrum and project_centrum, added deploy gates and a measured performance program. The live frontend and backend are deployed on Vercel; the public site and health endpoints are reachable.",
-      "The backend safety layer is committed and live API 7114283 includes the #166 hardening: staff MFA, human approval for mutating agent tools, token metering, least-privilege database roles and one-use report tickets. The local branch ops/restore-grants at 6ad765b and origin/main ea35267 add the #178 restore-grants fix; live is one merge behind. The Centrum frontend MFA flow is committed at 4843d1c, but its Vercel deployment is not verified. The working tree still has 10 unrelated changes and one appnav failure, while agent approvals and metering UX remain absent."
-    ],
-    scope: [
-      "Public site: ID/EN landing, date-aware day/evening pricing, availability board, facilities/location/reviews, SEO/JSON-LD and WhatsApp booking.",
-      "Staff operations: dashboard, schedule timeline, booking create/extend/confirm/check-in/complete/cancel/no-show, customers, notes and court blocks.",
-      "Money: cash/QRIS payment ledger, partial/overpayment checks, tombstones, court revenue, expenses and CSV/XLSX exports.",
-      "Kantin: POS, products, stock ledger, atomic sales, void/restore, COGS/top-product reporting and sales history.",
-      "Recurring and settings: weekly series generation/pause/end, facilities, pricing, operating hours, staff accounts and role-aware navigation.",
-      "AI and reporting: ADK chat, role-tiered tools, closing summaries, synchronous/deferred Excel reports and download tickets.",
-      "Platform: PWA/offline shell, Web Push registry and Edge delivery, project-scoped Go API, PostgreSQL/RLS, Redis quotas/cache, CI/deploy/backup drills."
-    ],
-    constraints: [
-      "Two repositories: the frontend never contains database, LLM, service-role or VAPID private keys; all privileged calls go through Next.js server code.",
-      "Frontend session cookie max-age is 30 days, but AgentsProxy enforces a 7-day session TTL. The README's 30-day claim and layout's 'permanent' comment are stale.",
-      "The live backend is 7114283; the local baseline is 6ad765b / origin/main ea35267. The #166 safety layer is live; #178 is local. MFA is committed at 4843d1c, but its deployment is unverified, the current suite has one appnav failure, and approvals/metering remain unintegrated.",
-      "Pegawai can create payments, but backend payment list/get/patch/delete are owner-only; the owner-only read/precheck breaks intended staff payment/report flows.",
-      "Frontend kantin aggregates/exports include voided sales in several views even though backend money aggregates exclude them; court-only 'net' excludes COGS and payroll.",
-      "Normal frontend writes do not send Idempotency-Key even though the backend supports optional keys for bookings, payments, kantin sales and member top-ups.",
-      "WhatsApp booking is a real deep link, but booking notifications are only queued/logged; no customer WhatsApp message is actually transmitted.",
-      "There is no WebSocket data path. Availability polls every five seconds, pauses when hidden, and is bounded by a 10-second origin cache and 30-second public edge cache.",
-      "Agent availability omits court blocks, stock tools use sports_inventory instead of the POS's sports_kantin_products, and public-chat relay does not forward the backend's anonymous cookie."
-    ],
-    challenges: [
-      "Preventing double bookings while several staff members create, extend, cancel and block the same court slots.",
-      "Keeping quoted price, final booking price, payments and reports consistent across partial payments and edits.",
-      "Making kantin sales and stock changes atomic so a retry cannot create a second sale or silently lose inventory.",
-      "Keeping owner and pegawai permissions aligned across a separate Next.js frontend and Go backend.",
-      "Delivering availability, push, reports and AI on a low-cost serverless stack without pretending queued work is live delivery.",
-      "Measuring latency and cold starts honestly when edge/network time dominates the Go handler.",
-      "Layering MFA, approvals, metering and least-privilege roles without shipping a backend contract the frontend cannot use."
-    ],
-    solutions: [
-      "A PostgreSQL GiST exclusion constraint rejects overlapping live bookings; court-block triggers and compare-and-set status updates backstop the handler.",
-      "Server-side date-aware pricing, row locks, effective-price checks, payment tombstones and database triggers recalculate unpaid/partial/paid state.",
-      "One tenant transaction writes the sale, items, guarded stock updates and movements; void locks the sale and restores only tracked stock.",
-      "Next.js keeps the bearer token in an httpOnly cookie and forwards it server-side; AgentsProxy resolves the live user/role on every request and applies RLS plus feature gates.",
-      "Five-second polling with hidden-tab pause, bounded public caches, durable notify/report jobs, Edge drivers and explicit degraded states instead of fake success.",
-      "Server-Timing, instance IDs, cache-busted probes and traffic-derived SLO histograms separate application, database, Redis, edge and cold-start costs.",
-      "The new safety layer is not a clean release until the committed MFA frontend is green, approval inboxes/retries and metering UX are added, and both repositories pass the release gate."
-    ],
-    highlights: [
-      { label: "Commits", value: "98 + 417", note: "frontend + shared backend" },
-      { label: "Frontend pages", value: "21", note: "18 protected staff pages" },
-      { label: "Project tables", value: "18", note: "project_centrum + FORCE RLS" },
-      { label: "Tests", value: "209 + 92", note: "208 pass · 1 appnav failure" }
-    ],
-    architecture: {
-      summary:
-        "Centrum is a Next.js 16 frontend and a project-scoped Go/chi backend in AgentsProxy. The browser talks to Next.js; server components, actions and six same-origin shims forward an httpOnly session token to /v1/p/centrum, /v1/auth, /v1/agent and /v1/reports. PostgreSQL holds project_centrum plus staff/ADK sessions, clients and usage; Redis holds agent history, quota, rate limits, caches and report tickets. An OpenAI-compatible provider runs the ADK assistant with 19 Centrum tools. Supabase Edge/pg_cron drives push reminders and deferred reports. The MFA frontend is committed at 4843d1c, but its deployment is unverified; approval/metering UX is still absent, and the local safety layer is not a clean cross-repo release.",
-      diagram: "/imgOrIcon/projects/centrum/centrum-architecture.svg",
-      components: [
-        {
-          name: "Next.js frontend",
-          tech: "CentrumBadminton · Next.js 16.4.6 · React 19 · TypeScript · Tailwind 4",
-          role: "Public landing, login, 18 protected staff pages, server actions, metadata/SEO and the installable PWA shell. It owns presentation and the browser session cookie, not business truth."
-        },
-        {
-          name: "Same-origin edge",
-          tech: "src/app/api · src/proxy.ts · six shim files · eight exported methods",
-          role: "Availability, health, public chat, push subscription and report export/download relays. CSP nonces, private/no-store staff HTML and server-side token forwarding live here."
-        },
-        {
-          name: "Project API",
-          tech: "AgentsProxy · Go/chi · /v1/p/centrum · 13 modules · 71 endpoints",
-          role: "Availability, bookings, court blocks, customers, expenses, facilities, inventory, kantin, members, payments, pricing, series and users, plus shared tenant records."
-        },
-        {
-          name: "Identity and tenant boundary",
-          tech: "/v1/auth · public.staff_sessions · project router · feature gates · RLS",
-          role: "Email/password login, live role/is_active resolution, owner/pegawai checks, tenant quarantine, project/schema pinning and per-client/project rate limits."
-        },
-        {
-          name: "PostgreSQL record",
-          tech: "project_centrum · 18 tables · pgx · tenant transactions · FORCE RLS",
-          role: "Bookings, payments, kantin, members, pricing, series, users and tenant records, with exclusion constraints, triggers, tombstones and explicit tenant predicates."
-        },
-        {
-          name: "Redis and agent runtime",
-          tech: "Redis 8 · ADK sessions · 19 Centrum tools · role-tiered caps",
-          role: "Agent history/quota counters, rate limits, cache/singleflight and report tickets. Staff and ADK sessions are PostgreSQL-backed; the assistant is bounded by turn time, model-call and daily-call caps."
-        },
-        {
-          name: "Jobs, push and reports",
-          tech: "pg_cron · Supabase Edge · private report storage · Web Push",
-          role: "Reminder delivery, deferred Excel jobs, report reaping and push endpoint pruning. Booking notifications remain queue/log infrastructure rather than live WhatsApp delivery."
-        },
-        {
-          name: "Local safety commit",
-          tech: "AgentsProxy 6ad765b · MFA · approvals · metering · least-privilege roles",
-          role: "Adds staff TOTP, single-use tool approvals, token reservations, split runtime roles and one-use report tickets. It builds and passes Centrum tests. MFA UI is committed at 4843d1c, but deployment is unverified; approvals/metering remain unintegrated and the release is not a clean cross-repo gate."
-        }
-      ],
-      flow: [
-        "A visitor loads the Next.js landing page or a staff member opens /app. The optimistic proxy checks cookie presence only; the protected layout validates the session through /v1/auth/me.",
-        "Login posts tenant_id/email/password to AgentsProxy. Next.js stores the returned bearer token in an httpOnly __Host-proxy_session cookie in production; browser JavaScript never reads it.",
-        "A page or server action calls proxyFetch. Next.js attaches X-Session-Token from the cookie, or an optional client-token cookie, and calls the Go origin with no-store semantics.",
-        "AgentsProxy hashes the token, resolves public.staff_sessions and the live project user, checks tenant status/features/role, then enters a tenant transaction with app.tenant_id and the project search_path.",
-        "Booking creation resolves the active pricing rule inside the transaction, ignores ordinary client price while honoring an owner-only override, checks blocks and inserts the booking. The GiST exclusion constraint rejects overlaps with SQLSTATE 23P01 → HTTP 409.",
-        "Payment create locks the booking, computes effective price and already-paid total, rejects overpayment and writes a tombstone-aware ledger; triggers recalculate payment_status.",
-        "Kantin sale creation validates products, aggregates duplicate lines, inserts the sale/items, guards stock updates and writes movements in one transaction. Void locks and reverses only tracked stock.",
-        "The browser polls the same-origin availability shim every five seconds while visible. The backend includes bookings and blocks; origin and edge caches bound freshness rather than guaranteeing it.",
-        "AI chat goes through /v1/agent into ADK. The runtime derives tenant/role server-side, loads the role-tiered tool set, applies concurrency/turn/model-call/daily caps and stores sessions per tenant/role/user.",
-        "Push subscriptions use a same-origin shim that forwards the httpOnly token. pg_cron/Edge handles reminders and deferred report jobs; private storage plus short-lived tickets serve Excel downloads."
-      ],
-      boundaries: [
-        "The frontend contains no database, LLM, service-role or private VAPID key; NEXT_PUBLIC_* values are public by design.",
-        "AgentsProxy is the final authorization and pricing authority. Hidden owner menus are not a security boundary, and the current pegawai payment mismatch is documented rather than disguised.",
-        "The browser cookie lasts 30 days while the backend session lasts 7; effective access ends at the backend TTL unless the session is refreshed/reissued.",
-        "Every project table is intended to have ENABLE + FORCE ROW LEVEL SECURITY, with explicit tenant predicates and schema pinning as additional checks.",
-        "Backend idempotency is optional and keyed per operation; the current frontend connector does not send Idempotency-Key, so normal UI retries are not fully protected.",
-        "The service worker never caches /app HTML; authenticated responses are private/no-store, and only the offline shell/static assets are cached.",
-        "Availability is polling with bounded caches, not a WebSocket stream or a five-second freshness SLA.",
-        "WhatsApp notifications are not live delivery; push/report jobs are real infrastructure, but customer messaging still needs a provider integration.",
-        "MFA is committed at frontend 4843d1c, but its live deployment is unverified; the current 209-test run has one appnav failure and approval/metering UI is still missing."
-      ],
-      recovery: [
-        "Backend timeout/5xx is shown as an honest data-unavailable state, not an empty list or forced logout; only definitive auth failures redirect to login.",
-        "Booking conflicts return 409; tenant transactions retry PostgreSQL deadlocks up to three times with bounded backoff.",
-        "Payment deletion is a tombstone and triggers recalculate status; kantin void is guarded and restores tracked stock through explicit movements.",
-        "Deferred report jobs are claimed, retried up to three attempts, reaped when stale and stored privately; the current local safety layer uses a 10-minute one-use ticket. The live deployment's ticket TTL was not re-verified.",
-        "Web Push delivery uses bounded attempts, prunes 404/410 endpoints and holds missing subscriptions without burning retries.",
-        "Production backups run at two two-hour offsets, include ownership/ACLs, restore into scratch PostgreSQL and smoke as app_runtime; PITR is intentionally not enabled.",
-        "Deploy stages a production build without an alias, smokes the staged URL, promotes it, smokes the alias and restores the previous deployment if post-promotion checks fail.",
-        "The current backend builds, but the release is not a clean cross-repo gate: the MFA frontend is committed with one failing appnav test, approval/metering responses have no UI, and the new runtime roles/environment requirements still need full CI and the production gate."
-      ]
-    },
-    decisions: [
-      {
-        title: "Separate frontend and backend repositories",
-        context:
-          "The venue needed a focused Next.js product while the Go backend also serves other frontends and machine agents.",
-        options: ["Single monorepo", "Supabase-only frontend", "Separate Next.js and AgentsProxy repositories"],
-        chosen:
-          "Keep CentrumBadminton as the frontend and implement the tenant under AgentsProxy/projects/centrum with /v1/p/centrum and project_centrum.",
-        why:
-          "The frontend stays deployable and secret-free, while the backend can enforce shared auth, tenant, quota, agent and operations contracts.",
-        tradeoff:
-          "Cross-layer role and response-shape mismatches become harder to see; the pegawai payment issue and local MFA incompatibility are direct examples."
-      },
-      {
-        title: "Keep the bearer token behind Next.js",
-        context:
-          "A browser-held token or direct database connection would make the staff PWA a much larger security boundary.",
-        options: ["Token in localStorage", "Direct Supabase/client access", "httpOnly cookie plus server-side proxy"],
-        chosen:
-          "Store the AgentsProxy token in an httpOnly __Host- cookie in production and forward it only from server components/actions/shims.",
-        why:
-          "JavaScript cannot read the credential, the backend remains the authority, and CSP/private headers can be applied consistently.",
-        tradeoff:
-          "Every privileged read/write needs a server path, and the frontend/backend session-TTL mismatch must be managed explicitly."
-      },
-      {
-        title: "One project, one schema, one route prefix",
-        context:
-          "Legacy /v1/sports aliases and public sports tables made it too easy for a project tenant to collide with platform routing.",
-        options: ["Shared public sports tables", "Vertical alias", "Project folder + project_centrum + /v1/p/centrum"],
-        chosen:
-          "A project manifest, generated imports, exact schema pinning, project-scoped sessions and /v1/p/<slug> as the only project surface.",
-        why:
-          "Routing, migrations, RLS and agent configuration all share one explicit tenant boundary.",
-        tradeoff:
-          "A larger migration cutover and stricter boot/deploy checks; the legacy alias was intentionally removed."
-      },
-      {
-        title: "Let PostgreSQL prevent double booking",
-        context:
-          "Application checks alone race when two staff members book or extend the same court at the same time.",
-        options: ["UI conflict check", "Application lock only", "GiST exclusion constraint plus transactional checks"],
-        chosen:
-          "A half-open tsrange exclusion constraint over active bookings, block triggers and compare-and-set lifecycle updates.",
-        why:
-          "The database rejects the overlap even if a handler path is missed, while adjacent slots remain valid.",
-        tradeoff:
-          "RLS/concurrency can produce deadlocks, so tenant transactions need bounded retry and clear 409 mapping."
-      },
-      {
-        title: "Server-priced, transactional money writes",
-        context:
-          "Client price/totals, partial payments and kantin stock are all places where a convenient UI shortcut can corrupt the ledger.",
-        options: ["Trust client totals", "Independent best-effort writes", "Server pricing plus one transaction per operation"],
-        chosen:
-          "Resolve price inside the booking transaction, lock payment rows, tombstone deletes and write kantin sale/items/stock/movements atomically.",
-        why:
-          "The stored price, payment status and stock ledger remain explainable after retries, edits and voids.",
-        tradeoff:
-          "More locking and trigger logic, and some invariants remain handler-only rather than database constraints."
-      },
-      {
-        title: "Role-tiered ADK tools instead of an unrestricted agent",
-        context:
-          "The assistant can read revenue, change bookings and touch stock, so model access must follow the same tenant and role rules as the UI.",
-        options: ["One full toolset for everyone", "Prompt-only restrictions", "Server-derived role tiers plus hard caps"],
-        chosen:
-          "Derive tenant/role on the server, expose 3 public / 12 pegawai / 20 owner tools including global tenant_info, and bound turns, model calls and daily usage.",
-        why:
-          "The model proposes tool calls, but identity, entitlement and budgets are enforced outside the prompt.",
-        tradeoff:
-          "Several tools still disagree with HTTP/UI semantics, and the local approval layer is not yet usable from Centrum."
-      },
-      {
-        title: "Polling plus bounded caches, not a WebSocket claim",
-        context:
-          "The venue is low-volume and serverless; a persistent socket would add infrastructure without proving fresher data.",
-        options: ["WebSockets", "Uncached polling", "Five-second polling with hidden-tab pause and bounded caches"],
-        chosen:
-          "Poll the same-origin shim while visible, cache public reads briefly at origin/edge and return degraded:true instead of painting free slots on failure.",
-        why:
-          "The product is simple and failure-honest, with measured cache/offload behavior rather than a realtime slogan.",
-        tradeoff:
-          "Freshness is bounded by cache TTLs and the UI does not provide push-based court updates."
-      },
-      {
-        title: "Gate deploys and rehearse recovery",
-        context:
-          "A Vercel auto-deploy can promote code before migrations, smoke checks or rollback are ready.",
-        options: ["Auto-deploy main", "Manual copy/paste deploy", "Stage → smoke → promote → smoke → rollback"],
-        chosen:
-          "Disable main auto-deploy, run migrate check, stage without alias, smoke, promote through the Vercel API, smoke the alias and restore the previous deployment on failure.",
-        why:
-          "The release contract is executable and the backend can roll back independently of DDL.",
-        tradeoff:
-          "More release orchestration and secrets; the new local supply-chain/role changes still need to pass the same gate."
-      }
-    ],
-    roadmap: [
-      {
-        date: "22 AUG 2026",
-        phase: "Phase 00 · Frontend foundation",
-        title: "Next.js scaffold, schema and role auth",
-        summary:
-          "The original frontend starts as a Next.js 16 app with Supabase schema/RLS and owner/staff roles. This is the historical baseline, later replaced by AgentsProxy.",
-        actions: ["0a9e432 Next.js scaffold and role auth", "Original venue schema and RLS"],
-        decision: "Start with a focused venue product, not a generic booking framework.",
-        evidence: [{ label: "Initial frontend commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/0a9e432" }],
-        status: "done"
-      },
-      {
-        date: "22 AUG 2026",
-        phase: "Phase 01 · Public booking",
-        title: "Landing, availability and WhatsApp flow",
-        summary:
-          "The public site adds bilingual copy, realtime availability, pricing and a WhatsApp booking deep link.",
-        actions: ["b027b82 landing and availability", "ID/EN content and WhatsApp CTA"],
-        decision: "Keep public booking lightweight while the staff app owns the actual schedule record.",
-        evidence: [{ label: "Landing commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/b027b82" }],
-        status: "done"
-      },
-      {
-        date: "22 AUG 2026",
-        phase: "Phase 02 · Management core",
-        title: "Dashboard, schedule, bookings and payments",
-        summary:
-          "The internal app gains the daily operating loop: dashboard, court grid, booking CRUD, cash/QRIS payments and customer records.",
-        actions: ["d4f3553 management core", "Booking/payment/customer data layer"],
-        decision: "Model the venue workflow as one connected staff surface.",
-        evidence: [{ label: "Management core", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/d4f3553" }],
-        status: "done"
-      },
-      {
-        date: "22 AUG 2026",
-        phase: "Phase 03 · Owner tools",
-        title: "Blocks, recurring series, reports and expenses",
-        summary:
-          "Owner-only operations expand to court blocks, recurring bookings, CSV reports, expenses and venue settings.",
-        actions: ["ce665ee owner tools", "Series, reports/CSV, expenses and settings"],
-        decision: "Separate daily staff work from owner configuration and financial controls.",
-        evidence: [{ label: "Owner tools", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/ce665ee" }],
-        status: "done"
-      },
-      {
-        date: "22–23 AUG 2026",
-        phase: "Phase 04 · AI and PWA",
-        title: "Function-calling assistant, offline shell and push",
-        summary:
-          "The first Gemini assistant and closing-report flow land, followed by the PWA manifest, service worker, offline page, push support and icons.",
-        actions: ["1732622 AI assistant and closing report", "734d7b7 PWA/offline/push and OG assets"],
-        decision: "Make the staff tool installable and keep assistance tied to venue data.",
-        evidence: [{ label: "AI assistant", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/1732622" }, { label: "PWA", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/734d7b7" }],
-        status: "done"
-      },
-      {
-        date: "24–25 AUG 2026",
-        phase: "Phase 05 · Hardening and kantin",
-        title: "Production guards plus atomic POS and stock",
-        summary:
-          "A hardening pass adds responsive/accessibility/security fixes, then kantin POS, stock, void, COGS and reporting with database RPCs.",
-        actions: ["68a2eff production hardening", "75246c1 kantin POS", "fa71cee price/stock/atomic RPC guards"],
-        decision: "Treat kantin money and stock with the same seriousness as court bookings.",
-        evidence: [{ label: "Hardening", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/68a2eff" }, { label: "Kantin POS", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/75246c1" }],
-        status: "done"
-      },
-      {
-        date: "22 SEP 2026",
-        phase: "Phase 06 · Backend domain",
-        title: "Centrum lands in AgentsProxy",
-        summary:
-          "The Go backend adds facilities/bookings with a database no-overlap guarantee, lifecycle/payments/pricing, blocks/series/kantin, staff auth and the initial tool/report runtime.",
-        actions: ["b13a8f7 facilities + booking exclusion", "a73d9a5 lifecycle/payments/pricing", "48cee76 blocks/series/kantin", "b1f770b staff auth", "51c6b3a agent tools/reports"],
-        decision: "Move business rules behind one Go API instead of duplicating them in browser code.",
-        evidence: [{ label: "Backend booking foundation", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b13a8f7" }, { label: "Centrum domain", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/a73d9a5" }],
-        status: "done"
-      },
-      {
-        date: "29 SEP 2026",
-        phase: "Phase 07 · Proxy cutover",
-        title: "Frontend replaces Supabase and Gemini",
-        summary:
-          "The connector, data layer, auth session and AI endpoint move to AgentsProxy. Supabase clients, migrations and direct Gemini/web-push dependencies are removed.",
-        actions: ["bd4cf53 proxy connector", "e2f587b data-layer migration", "7a9b587 proxy session", "171c449 proxy agent endpoint"],
-        decision: "Keep one backend contract for staff UI, public shims and agents.",
-        evidence: [{ label: "Connector", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/bd4cf53" }, { label: "Data-layer migration", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/e2f587b" }],
-        status: "done"
-      },
-      {
-        date: "29–30 SEP 2026",
-        phase: "Phase 08 · Tenant sessions and delivery",
-        title: "Durable jobs and tenant-scoped identity",
-        summary:
-          "The backend adds serverless reminder/notification delivery, tenant-scoped session definers and a single-runtime-role migration rewrite without seeded credentials.",
-        actions: ["91064cf durable delivery", "628ac4c tenant sessions", "86de7d2 migration rewrite"],
-        decision: "Sessions and delivery must be tenant-safe before the frontend can rely on them.",
-        evidence: [{ label: "Durable delivery", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/91064cf" }, { label: "Tenant sessions", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/628ac4c" }],
-        status: "done"
-      },
-      {
-        date: "1–2 OCT 2026",
-        phase: "Phase 09 · Money and lifecycle correctness",
-        title: "No Rp0 bookings, atomic statuses and real stock",
-        summary:
-          "Pricing and lifecycle fixes remove zero-price fallback, reprice extensions, make status changes atomic, align quoted hourly rates and implement a real kantin stock ledger.",
-        actions: ["b6266b1 pricing/extension fixes", "dba7752 atomic booking status", "23a6bf5 quote/charge parity", "38d713c stock ledger"],
-        decision: "Correctness changes ship as named failure-mode fixes with regression coverage.",
-        evidence: [{ label: "Pricing fix", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b6266b1" }, { label: "Atomic lifecycle", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/dba7752" }],
-        status: "done"
-      },
-      {
-        date: "2–4 OCT 2026",
-        phase: "Phase 10 · ADK and reports",
-        title: "ADK runtime, Postgres sessions and durable exports",
-        summary:
-          "The old agent loop is replaced by ADK with proven context/tool/budget paths, Postgres-backed sessions and durable report storage; Telegram is removed.",
-        actions: ["014ecbd ADK loop", "83e924e session migration", "631f7cc delete old loop", "7426926 durable reports"],
-        decision: "Own the agent runtime contract instead of layering another framework over the old one.",
-        evidence: [{ label: "ADK loop", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/014ecbd" }, { label: "Old loop removal", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/631f7cc" }],
-        status: "done"
-      },
-      {
-        date: "14–19 OCT 2026",
-        phase: "Phase 11 · Push, backups and async reports",
-        title: "Reminders and recovery become real infrastructure",
-        summary:
-          "Push registry/driver and Edge reminders land, followed by scheduled logical backups/restore smoke and deferred Excel report jobs. Encryption and offsite controls are added later in bb7513e.",
-        actions: ["2c23959 push registry", "dd937da Edge reminder driver", "46ce8ff backup/restore", "24ce784 deferred reports"],
-        decision: "A queued job or backup is not complete until its driver/restore path is proven.",
-        evidence: [{ label: "Push registry", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/2c23959" }, { label: "Backup/restore", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/46ce8ff" }],
-        status: "done"
-      },
-      {
-        date: "31 OCT 2026",
-        phase: "Phase 12 · Frontend security",
-        title: "Nonce CSP, host-only cookie and lighter exports",
-        summary:
-          "The frontend adds per-request nonce CSP, __Host- session cookie, optional distributed rate limiting and a smaller server-only XLSX writer.",
-        actions: ["cc3e594 nonce CSP + host cookie", "2cc5b09 distributed limiter", "09c8a37 write-excel-file"],
-        decision: "Harden the browser/server boundary without pushing secrets into the client.",
-        evidence: [{ label: "CSP and cookie", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/cc3e594" }, { label: "XLSX writer", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/09c8a37" }],
-        status: "done"
-      },
-      {
-        date: "20–23 NOV 2026",
-        phase: "Phase 13 · Project isolation",
-        title: "One project, one schema, /v1/p/centrum",
-        summary:
-          "AgentsProxy introduces project folders/schemas/generated imports, moves Centrum tables to project_centrum and makes /v1/p the only project surface; the frontend cuts over in PR #18.",
-        actions: ["baffa20 project folders/schemas", "86796bf project_centrum", "8bf75c0 /v1/p only", "e3440b7 frontend route cutover"],
-        decision: "Remove legacy vertical aliases and make the tenant boundary explicit end to end.",
-        evidence: [{ label: "Project schema", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/86796bf" }, { label: "Route cutover", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/8bf75c0" }, { label: "Frontend PR #18", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/e3440b7" }],
-        status: "done"
-      },
-      {
-        date: "23–25 NOV 2026",
-        phase: "Phase 14 · Security and deploy closure",
-        title: "Tenant/auth/RLS/backup/config hardening",
-        summary:
-          "A broad hardening sequence closes route, auth, RLS, backup, config and deploy-order gaps, tenant-scopes ADK sessions/usage and adds a staged promote/rollback gate.",
-        actions: ["fa6f4f3 route/auth/RLS/backup", "07e6676 ADK tenant scope", "6a5a8c9 login/push/audit/report logs", "5078223 tenant/feature boundaries", "dbf8225 deploy gate"],
-        decision: "Turn each audit finding into a structural guard or executable release check.",
-        evidence: [{ label: "Hardening pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/fa6f4f3" }, { label: "Deploy gate", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/dbf8225" }],
-        status: "done"
-      },
-      {
-        date: "26–28 NOV 2026",
-        phase: "Phase 15 · Measured performance",
-        title: "Round-trip cuts, single-pass money and cold attribution",
-        summary:
-          "The backend reduces tenant/auth/usage round trips, collapses money summaries, adds pricing cache and stampede guards, and instruments network/app/cold latency separately.",
-        actions: ["594b18b round-trip and edge-cache pass", "9e7701d single-pass money range", "8edb179 cache/fold batch", "65f7c61 agent stampede guards"],
-        decision: "Optimize measured round trips and edge behavior, not query plans that are already sub-millisecond.",
-        evidence: [{ label: "Round-trip pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/594b18b" }, { label: "Money single-pass", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/9e7701d" }, { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" }],
-        status: "done"
-      },
-      {
-        date: "28 NOV 2026",
-        phase: "Phase 16 · Committed baseline",
-        title: "Local hardening commit ahead of origin",
-        summary:
-          "db8a2d9 records the exhaustive P0/P1 hardening pass, followed by bb7513e and the #166 merge. Live API 7114283 now includes that hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
-        actions: ["407 commits at db8a2d9", "92 Centrum Go tests passed", "live 7114283 includes #166; #178 local"],
-        decision: "Keep each committed local baseline distinct from production and later release-candidate work.",
-        evidence: [{ label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" }],
-        status: "done"
-      },
-      {
-        date: "28–29 NOV 2026",
-        phase: "Phase 17 · Local safety commit",
-        title: "MFA, approvals, metering and least privilege",
-        summary:
-          "Frontend 4843d1c commits staff MFA and secure enrollment. The backend safety layer is in live 7114283 via #166: staff TOTP, approvals, metering, least privilege and one-use report tickets. The current 209-test run is 208 pass / 1 appnav failure; approvals/metering UX remain absent, and the working tree still has 10 unrelated changes.",
-        actions: ["4843d1c staff MFA + enrollment", "Live 7114283 includes #166", "209 tests: 208 pass / 1 appnav failure", "Live #178 + MFA frontend deploy pending"],
-        decision: "Do not present a locally committed safety layer as shipped until the whole cross-repo contract works.",
-        evidence: [{ label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" }],
-        status: "current"
-      }
-    ],
-    optimizationTitle: "Proof of correctness and performance",
-    optimizationDescription:
-      "Database invariants, measured round-trip reductions and dated frontend/backend baselines. Production staff/agent latency and real provider delivery are not invented.",
-    optimizationTables: [
-      {
-        title: "Two-repository inventory",
-        description: "Frontend main 4843d1c and current shared backend 6ad765b.",
-        columns: ["Surface", "Measured", "Method / snapshot"],
-        rows: [
-          { label: "Frontend history", values: ["98 commits", "main · 4843d1c"] },
-          { label: "Frontend pages", values: ["21 pages", "18 protected + landing/login/offline"], emphasis: true },
-          { label: "API shims", values: ["6 files / 8 methods", "availability, health, chat, push, reports"] },
-          { label: "Frontend tests", values: ["209 tests / 17 files", "208 pass · 1 appnav failure"], emphasis: true },
-          { label: "Backend history", values: ["417 commits", "6ad765b · origin ea35267 · live 7114283"] },
-          { label: "Centrum endpoints", values: ["71 project + 25 shared", "96 relevant at local HEAD"], emphasis: true },
-          { label: "Project schema", values: ["18 tables / 20 migrations", "current local HEAD 6ad765b"] },
-          { label: "Centrum tests", values: ["92 functions / 17 files", "go test ./projects/centrum/... passed"], emphasis: true },
-          { label: "Agent tools", values: ["19 Centrum + tenant_info", "role tiers: public 3 / pegawai 12 / owner 20"] }
-        ],
-        footnote: "Local 6ad765b is clean; origin/main ea35267 is one merge ahead of live 7114283. MFA frontend is committed at 4843d1c, but deployment is unverified; approvals/metering remain unintegrated.",
-        emphasisLast: false
-      },
-      {
-        title: "Booking and money invariants",
-        description: "What prevents a bad write even when the UI is wrong or two staff members act at once.",
-        columns: ["Path", "Guard", "Limit"],
-        rows: [
-          { label: "Double booking", values: ["GiST tsrange exclusion + block trigger", "deadlocks retry; conflict maps to 409"], emphasis: true },
-          { label: "Booking price", values: ["server pricing rule inside transaction", "ordinary client price ignored; owner override honored; no rule → 400"] },
-          { label: "Lifecycle", values: ["validated transition + status predicate", "agent cancel semantics still differ"] },
-          { label: "Payments", values: ["booking row lock + paid-sum + tombstone trigger", "aggregate cap is handler-only"], emphasis: true },
-          { label: "Kantin sale", values: ["sale/items/stock/movements in one tx", "sale-total equality is application-only"] },
-          { label: "Kantin void", values: ["locked sale + second-void refusal + tracked restore", "frontend still counts some voided sales"] },
-          { label: "Member top-up", values: ["balance + ledger in one tx + scoped unique key", "no DB CHECK on balance"] },
-          { label: "Tenant isolation", values: ["schema pin + explicit predicates + FORCE RLS", "role checks are mostly handler/middleware"] }
-        ],
-        footnote: "Frontend writes do not currently send Idempotency-Key, so backend retry protection does not cover normal UI double-submits.",
-        emphasisLast: false
-      },
-      {
-        title: "Measured backend optimization",
-        description: "Production cache-busted probes and code-shape reductions recorded in docs/PERF-BASELINE-2026-11.md.",
-        columns: ["Optimization", "Before", "After", "Evidence"],
-        rows: [
-          { label: "Facilities server p95", values: ["13.80 ms", "6.88 ms", "origin probe · 27 Nov"], emphasis: true },
-          { label: "Availability server p95", values: ["14.99 ms", "7.84 ms", "origin probe · 27 Nov"], emphasis: true },
-          { label: "Pricing server p95", values: ["14.26 ms", "7.32 ms", "origin probe · 27 Nov"], emphasis: true },
-          { label: "Public Redis RTT", values: ["3 per request", "1 per request", "duplicate bucket removed"] },
-          { label: "Tenant read DB RTT", values: ["4", "1 simple-protocol query", "SET LOCAL + SELECT"] },
-          { label: "Closing report", values: ["3 sequential QueryRows", "1 row", "batch 2"] },
-          { label: "Booking PATCH", values: ["3 SELECTs of same row", "1 SELECT + CAS UPDATE", "batch 2"] },
-          { label: "Payment create", values: ["price + SUM SELECTs", "1 locked query", "batch 2"] },
-          { label: "Money range summary", values: ["10 subqueries", "7", "migration 0016"] },
-          { label: "RLS / indexes", values: ["per-row GUC / 17 unused indexes", "37 initplan policies / indexes dropped", "scale hardening"] }
-        ],
-        footnote: "Client p50 fell from roughly 90–118 ms to 63–69 ms in the parallel edge run; facilities/pricing saw 24/30 edge hits. Staff/admin/agent production SLOs remain insufficient until real traffic reaches 20 samples.",
-        emphasisLast: false
-      },
-      {
-        title: "Frontend performance baseline",
-        description: "Documented 31 Oct 2026 production landing measurements with Chromium/PerformanceObserver; not a Lighthouse score.",
-        columns: ["Metric / route", "Desktop cold", "Desktop warm", "Mobile warm"],
-        rows: [
-          { label: "TTFB", values: ["3.63 s", "1.16 s", "0.69 s"] },
-          { label: "FCP", values: ["5.06 s", "1.64 s", "1.13 s"], emphasis: true },
-          { label: "LCP", values: ["5.06 s", "1.64 s", "1.13 s"], emphasis: true },
-          { label: "CLS", values: ["0", "0", "0"] },
-          { label: "Load", values: ["5.68 s", "2.12 s", "1.93 s"] },
-          { label: "Landing first-load JS", values: ["499 KB uncompressed", "shared floor ~471 KB", "route split"] },
-          { label: "Management app JS", values: ["546 KB uncompressed", "page-specific ~30–80 KB", "authenticated"] }
-        ],
-        footnote: "Cold TTFB is the outlier. The landing chat is dynamically imported, XLSX is server-only/dynamic, and availability/Google reads are cached. /app was not measured because it requires auth.",
-        emphasisLast: false
-      },
-      {
-        title: "Verification, deployment and snapshots",
-        description: "What is proven, what is live, and what still needs a clean release gate.",
-        columns: ["Gate", "Evidence", "Result / boundary"],
-        rows: [
-          { label: "Frontend CI", values: ["historical run 45075781173", "green at 159 tests; current 209-test tree has 1 appnav failure"], emphasis: true },
-          { label: "Backend live CI", values: ["live 7114283 includes #166", "security hardening is live"], emphasis: true },
-          { label: "Local backend HEAD", values: ["6ad765b · origin ea35267", "92 Centrum tests pass"] },
-          { label: "Safety commit", values: ["MFA UI committed 4843d1c; approvals/metering absent", "frontend deploy unverified; suite not green"] },
-          { label: "Live routes", values: ["frontend 200 · health 200", "retired /v1/sports → 404; records → 401"] },
-          { label: "Backup", values: ["two two-hour offsets + restore smoke", "no PITR on the free plan"] },
-          { label: "Deploy", values: ["stage → smoke → promote → smoke", "previous deployment restored on failure"] },
-          { label: "Releases", values: ["no Git tags/releases", "frontend package 1.0.0 is not a Git release"] }
-        ],
-        footnote: "Live 7114283 is one merge behind origin/main ea35267 (#178 restore-grants). The frontend MFA is committed but not verified in production.",
-        emphasisLast: false
-      }
-    ],
-    outcomes: [
-      {
-        title: "A complete venue operating loop",
-        detail: "Public discovery, court schedule, booking lifecycle, payments, customers, blocks, recurring series, expenses, kantin, reports, settings and AI are connected in one staff PWA."
-      },
-      {
-        title: "Database-backed booking correctness",
-        detail: "Server pricing, half-open overlap exclusion, block triggers and compare-and-set lifecycle updates prevent the most expensive class of double-booking and price drift."
-      },
-      {
-        title: "Transactional money and stock",
-        detail: "Cash/QRIS ledgers, tombstones, payment-status triggers and atomic kantin sale/void flows make the stored financial and inventory state explainable."
-      },
-      {
-        title: "Measured serverless performance",
-        detail: "Public server p95 fell from about 14–15 ms to 7–8 ms by removing duplicate Redis and tenant DB round trips; edge hits and cold/network time are measured separately."
-      },
-      {
-        title: "Deploy and recovery are executable",
-        detail: "Staged promotion, smoke checks, rollback, scheduled backups, restore drills, push/report job drivers and daily performance guards are part of the platform rather than documentation-only plans."
-      },
-      {
-        title: "The safety layer is bounded honestly",
-        detail: "MFA, human approvals, metering and least-privilege roles are committed; live 7114283 includes #166. The frontend MFA deployment is unverified, #178 is local and approval/metering UI is still missing, so the full release is not called shipped."
-      }
-    ],
-    learnings: [
-      "A separate frontend/backend split only works when role and response contracts are tested together; hidden owner menus do not fix a backend 403.",
-      "A booking constraint belongs in PostgreSQL. Application checks are still useful for messages, but the database must reject the overlap under concurrency.",
-      "Payment and stock writes need one transaction and a visible ledger; a successful HTTP response is not proof that totals and inventory agree.",
-      "Polling can be the honest realtime choice on a small serverless venue, but cache TTLs must be stated instead of hidden behind a five-second slogan.",
-      "Measure round trips before tuning queries. The hot SQL was already sub-millisecond; the measurable win came from removing duplicate Redis and tenant-context calls.",
-      "Queued is not delivered. WhatsApp deep links are real customer actions; notification jobs without a provider are infrastructure, not messaging.",
-      "A committed safety layer is not a shipped release until the frontend can complete it. MFA is committed, but the suite is not green and approval/metering retries still need the full cross-repo gate."
-    ],
-    nextSteps: [
-      "Fix the appnav test and the remaining working-tree changes, then deploy the committed MFA frontend through the production gate.",
-      "Add the remaining Centrum frontend support for agent approval inbox/approve/deny/retry and metering UX; MFA enrollment/challenge/recovery is committed at 4843d1c.",
-      "Align pegawai payment/report permissions with the intended staff workflow, or make the owner-only boundary explicit in the UI and tests.",
-      "Exclude voided kantin sales from dashboard/report/export aggregates and add regression tests for revenue, COGS and profit.",
-      "Send Idempotency-Key on booking/payment/POS writes and surface retry behavior instead of relying on disabled buttons alone.",
-      "Align agent availability with court blocks and stock tools with the POS inventory; fix persona location and closing-report/skill mismatches.",
-      "Forward the backend's agent_anon cookie through the public chat relay and support deferred report-job links in the download UI.",
-      "Integrate a real WhatsApp provider if customer notifications are required, then test delivery, retries and opt-out rather than claiming queued messages are sent.",
-      "Reconcile the 30-day frontend cookie with the 7-day backend session and update stale docs, metadata, migration notes and accounting labels."
-    ],
-    evidence: [
-      { label: "Frontend repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" },
-      { label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" },
-      { label: "Frontend README", href: "https://github.com/davinakmalyasha/CentrumBadminton/blob/main/README.md" },
-      { label: "Backend architecture", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/ARCHITECTURE.md" },
-      { label: "Centrum project manifest", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/project.json" },
-      { label: "Centrum migrations", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/projects/centrum/migrations" },
-      { label: "Booking implementation", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/backend/bookings/feature.go" },
-      { label: "Kantin implementation", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/projects/centrum/backend/kantin/feature.go" },
-      { label: "Agent tools", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/projects/centrum/agent/tools" },
-      { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" },
-      { label: "Hardening tracker", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/HARDENING-2026-11.md" },
-      { label: "Frontend performance notes", href: "https://github.com/davinakmalyasha/CentrumBadminton/blob/main/docs/PERFORMANCE.md" },
-      { label: "Frontend CI", href: "https://github.com/davinakmalyasha/CentrumBadminton/actions/runs/45075781173" },
-      { label: "Backend live CI", href: "https://github.com/davinakmalyasha/AgentsProxy/actions/runs/46128863689" },
-      { label: "Frontend initial commit", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/0a9e432" },
-      { label: "Frontend proxy cutover", href: "https://github.com/davinakmalyasha/CentrumBadminton/commit/bd4cf53" },
-      { label: "Backend booking constraint", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b13a8f7" },
-      { label: "Project schema cutover", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/86796bf" },
-      { label: "Live frontend", href: "https://centrum-badminton.vercel.app" },
-      { label: "Live backend health", href: "https://agents-proxy-nine.vercel.app/healthz" }
-    ]
-  },
-  {
     id: 8,
     title: "Faby Cion — Makeup Artist Landing Page",
     category: "Client Work · Editorial Landing Page",
     year: "2026",
-    num: "08",
+    num: "09",
     status: "Deployed",
     description:
       "Static editorial landing page for a Jakarta makeup artist: typed rate card, 12-look filterable gallery, lightbox, booking process, FAQ, local SEO and WhatsApp conversion.",
@@ -6695,756 +7445,6 @@ export const PROJECTS_DATA: Project[] = [
     ]
   },
   {
-    id: 9,
-    title: "DFD Agency — Freelance Operating System",
-    category: "Freelance Operating System",
-    year: "2026",
-    num: "09",
-    status: "Deployed",
-    description:
-      "The operating system for a one-person freelance studio: bilingual acquisition site, order-to-project pipeline, client portal, admin/CMS and a 22-tool agent surface on one shared Go/Postgres runtime.",
-    tagline:
-      "Agency site, delivery pipeline and client portal — productized so one engineer can sell, deliver and operate with agents on the repetitive edges.",
-    techStack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS 4",
-      "Zod",
-      "Go 1.27",
-      "Chi",
-      "PostgreSQL",
-      "Redis",
-      "JWT",
-      "Google OAuth",
-      "MCP",
-      "Vercel"
-    ],
-    images: [
-      "/imgOrIcon/projects/dfd/dfd-cover.svg",
-      "/imgOrIcon/projects/dfd/dfd-landing-en.png",
-      "/imgOrIcon/projects/dfd/dfd-landing-id.png",
-      "/imgOrIcon/projects/dfd/dfd-services.png",
-      "/imgOrIcon/projects/dfd/dfd-process.png",
-      "/imgOrIcon/projects/dfd/dfd-pricing.png",
-      "/imgOrIcon/projects/dfd/dfd-client-login.png",
-      "/imgOrIcon/projects/dfd/dfd-admin-login.png",
-      "/imgOrIcon/projects/dfd/dfd-mobile.png",
-      "/imgOrIcon/projects/dfd/dfd-delivery-model.svg",
-      "/imgOrIcon/projects/dfd/dfd-architecture.svg"
-    ],
-    imageCaptions: [
-      "The official DFD monogram and the freelance operating-system inventory.",
-      "English landing: precision-engineering positioning, service marquee and consultation CTA.",
-      "Indonesian landing: the same product with locale-aware copy and routing.",
-      "The DFD advantage: expert + AI hybrid, architecture and value-engineering pillars.",
-      "The engineering-edge comparison table: delivery speed, quality, pricing, security and scale.",
-      "Historical pricing capture: four published packages at capture time. The current live API returns 0 packages, so this is not the current catalogue.",
-      "Live client login: first-party cookies, email/password and Google. The UI says 30 days; the backend caps sessions at 7.",
-      "Live admin login for SUPERADMIN and content roles. Frontend e963761 carries the current OTP contract.",
-      "Mobile landing at 390px: stacked headline, project CTA and responsive navigation. No PWA manifest/service worker exists in this repo.",
-      "The freelance delivery model: acquire, order, deliver, approve, operate and automate, with the human boundary on money and design.",
-      "One Go/Postgres runtime, two tenancy models: DFD's single-agency plane, Centrum's project tenant and Stark's non-money bridge."
-    ],
-    galleryTitle: "Inside the freelance operating system",
-    galleryDescription:
-      "Live public/login screens, one historical pricing capture and the current agency/tenant/agent architecture. The current trees are clean; the remaining gap is the restore-grants deploy.",
-    linkGithub: "https://github.com/davinakmalyasha/DFDAgencyWebsite",
-    linkDemo: "https://dfdagency.vercel.app/",
-    role: "Founder & Engineer",
-    timeline: "1 Mar 2026 — Now",
-    overview:
-      "DFD Agency is a freelance operating system, not just an agency website. It combines a bilingual acquisition site, a signed-in order flow, a client project portal, a SUPERADMIN/EDITOR back office and a machine surface that lets Stark operate the non-money parts of the business. The frontend lives in DFDAgencyWebsite; the agency plane and the isolated project tenants live in AgentsProxy. Centrum Badminton is the first client and the first project tenant; its DFD project card is the next publish step.",
-    context: [
-      "The public surface is a bilingual /en and /id agency site: service positioning, the package/pricing surface, a comparison table, workflow, FAQ, legal pages and a WhatsApp CTA. Signed-in clients get orders, projects, milestones, approvals, invoices/contracts, files and requests; staff get an admin console for leads, orders, clients, packages, projects, articles, promos, settings, hosting, audit logs and API keys. At final review the live catalogue is empty — 0 packages, 0 projects and 0 articles — so the pricing cards and portfolio render honest empty states. The screenshots are labelled as historical or seeded where they show a fuller catalogue.",
-      "The point is not to sell more agency websites. It is to make bespoke freelance delivery repeatable: acquire through a public site, turn an order into a project, expose milestones and approvals in a client portal, keep the back office in one admin, and let a personal agent operate the repetitive reads and writes. One Go/Postgres runtime, one auth model and one portal replace a pile of per-client dashboards and ad-hoc spreadsheets. That is the efficiency that makes lower prices possible without turning the work into a template mill.",
-      "The product began in March 2026 as a Next.js + Express + Prisma/MySQL monorepo. It added an order-to-project pipeline, WhatsApp automation and a Midtrans phase, then removed online payments on 30 August. On 17 November the backend moved to Go 1.27 + Postgres in AgentsProxy; DFDAgencyWebsite became frontend-only. The current frontend has 64 commits, 25 page files, 34 rendered locale/admin URLs and 12 Node tests. The Go agency plane has 121 route patterns, 26 agency tables and 38 agency tests. Both current trees are clean.",
-      "The live deployment is frontend e963761 and API 7114283. The local frontend is the same commit; the local backend branch ops/restore-grants is 6ad765b, and origin/main is ea35267. Live includes the #166 security hardening; only the #178 restore-grants fix is one merge behind. The live public API returns 0 packages, 0 projects and 0 articles. Centrum is the first client and is being published as the first real project; no fabricated packages, projects, testimonials or metrics fill the gap.",
-      "The tenancy model is deliberately split. AgentsProxy is the shared multi-tenant runtime, but DFD's own agency plane is single-tenant: users, leads, orders, projects, packages, articles, promos and clients live in public tables with no project-tenant RLS, because DFD is the only agency. Centrum is a project tenant: /v1/p/centrum, project_centrum, tenant_id and FORCE RLS. The paused dfd-agency row in clients exists only for CORS; it is not a customer tenant. Stark sits on the machine edge: its dfd_bridge calls /api/agent/* with a bearer key, and AgentsProxy mirrors the same contract as 22 MCP tools."
-    ],
-    scope: [
-      "Public: bilingual /en and /id landing, service positioning, package/pricing surface, comparison, workflow, FAQ, legal pages and WhatsApp CTA.",
-      "Order flow: signed-in package selection, project brief, currency and summary; server-side order ownership and manual invoice/payment state.",
-      "Client portal: dashboard, order/project detail, milestones and approvals, invoices/contracts, files, requests, feedback and profile/password.",
-      "Admin: leads, orders, clients, milestones, projects, packages, articles, promos, settings, hosting, dashboard analytics, audit logs and API keys.",
-      "Auth: httpOnly JWT cookie, SUPERADMIN email OTP, CLIENT password/Google, EDITOR content role, server-side revocation/versioning and same-origin mutations.",
-      "Machine access: bearer API keys, agent REST alias, 22 MCP tools and the Stark dfd_bridge contract.",
-      "Tenancy: DFD agency plane in public tables, Centrum in project_centrum with FORCE RLS, and a paused dfd-agency CORS row that is not a customer tenant.",
-      "Platform: Next.js locale/auth proxy, same-origin API rewrite, shared Zod contracts, Redis limits, Postgres soft deletes/audit, Vercel deploy gates."
-    ],
-    constraints: [
-      "DFDWebsite is frontend-only today. The backend is AgentsProxy; the old Express/Prisma route is historical and must not be presented as current.",
-      "Production API origin is pinned in code. Preview builds without a non-production target fail closed instead of reading live data.",
-      "Both current trees are clean. The OTP/RBAC fix is committed at frontend e963761; the remaining release gap is deployment, not source control.",
-      "Live API 7114283 includes the #166 security hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
-      "Live public data is 0 packages, 0 projects and 0 articles at final review; Centrum is the first project being published now.",
-      "No online payment gateway remains: Midtrans was removed on 30 August. Orders use manual invoice/hosting/payment operations.",
-      "WhatsApp manager, AI copywriter, external concierge and background agency outbox are stubs or provider-dependent; live delivery is not claimed.",
-      "Shared Zod contracts are only partially adopted: the frontend imports a few entity types and still duplicates runtime form schemas, while some backend/frontend field names drift.",
-      "The frontend has no CI workflow; the 12 Node tests pass locally but are not a deployment gate."
-    ],
-    challenges: [
-      "Keeping a bilingual public site, order flow, client portal and back office coherent across two repositories.",
-      "Productizing a bespoke freelance service without turning it into a template mill.",
-      "Sharing one Go/Postgres runtime across a single-agency plane and isolated project tenants.",
-      "Turning a paid order into a project, milestones, documents and an approvable client workspace.",
-      "Letting a personal agent operate leads, orders, projects and content without money access.",
-      "Preventing preview deployments from accidentally reading production data.",
-      "Shipping an admin/CMS surface without an OpenAPI spec while frontend/backend payloads drift.",
-      "Publishing real proof when the live catalogue starts empty.",
-      "Deploying auth and security fixes in the right order when an OTP contract change can break old clients."
-    ],
-    solutions: [
-      "Separate public, client and admin route trees with named layouts, locale routing and server-only API access.",
-      "A reusable acquisition → order → project → portal → admin pipeline on one runtime; scoping and design stay human.",
-      "The DFD agency plane stays single-tenant in public tables; Centrum runs as project_centrum with tenant_id and FORCE RLS, behind /v1/p/centrum.",
-      "Backend orders/projects/milestones/resources/activities tables and portal endpoints, with soft delete and audit records.",
-      "Stark's dfd_bridge and the mirrored 22 MCP tools use scoped bearer keys, non-money operations and explicit approval for client creation.",
-      "A pinned same-origin `/api/v1` rewrite with preview fail-closed behavior and production-origin validation.",
-      "A shared Zod/type package plus explicit normalization helpers for legacy/new OTP challenge shapes.",
-      "Empty states and no invented proof; Centrum is published as the first real project instead of seeding fake logos.",
-      "Auth-contract tests plus a staged deploy; frontend e963761 and backend ea35267 are committed, with live one restore-grants fix behind."
-    ],
-    highlights: [
-      { label: "Commits", value: "64 + 417", note: "frontend + AgentsProxy" },
-      { label: "Planes", value: "2", note: "single agency + project tenant" },
-      { label: "Agent tools", value: "22", note: "MCP · Stark dfd_bridge" },
-      { label: "Tests", value: "12 + 38", note: "Node + agency Go" },
-      { label: "First client", value: "Centrum", note: "first project tenant · DFD card pending" }
-    ],
-    architecture: {
-      summary:
-        "DFD Agency is a Next.js frontend and a shared Go/Postgres runtime with two tenancy models. The DFD agency plane (`/api/v1/*`) owns public catalog, intake, auth, client portal, admin, content and machine access in single-tenant public tables. Centrum is the first project tenant (`/v1/p/centrum`, `project_centrum`) with tenant_id and FORCE RLS. Stark's `dfd_bridge` calls the agency `/api/agent/*` surface with a scoped bearer key; AgentsProxy mirrors the same operations as 22 MCP tools. The frontend is pinned to one production API and previews fail closed. Live frontend e963761 and live API 7114283 are current; origin/main ea35267 adds a restore-grants fix not yet live.",
-      diagram: "/imgOrIcon/projects/dfd/dfd-architecture.svg",
-      components: [
-        {
-          name: "Next.js frontend",
-          tech: "DFDWebsite · Next.js 16.4.6 · React 19.3 · TypeScript 7 · Tailwind 4",
-          role: "Bilingual public site, order flow, client portal, admin back office, locale/auth proxy, metadata and uploaded project covers."
-        },
-        {
-          name: "API bridge",
-          tech: "api-origin.mjs · next.config.mjs rewrite · axios",
-          role: "Pins production to agents-proxy-nine.vercel.app, rejects a conflicting target, disables preview rewrites without a safe target and forwards browser calls same-origin."
-        },
-        {
-          name: "Agency plane",
-          tech: "AgentsProxy · Go 1.27 + chi · 121 route patterns · 26 agency tables",
-          role: "Public catalog, intake, auth, client portal, admin, content, agent API, MCP, PDFs/uploads and rate limits. Single-tenant public tables; no project-tenant RLS."
-        },
-        {
-          name: "Centrum project tenant",
-          tech: "CentrumBadminton · /v1/p/centrum · project_centrum · 18 tables · FORCE RLS",
-          role: "The first live client. Bookings, payments, kantin, members, pricing, series and reports in an isolated project schema on the same Go/Postgres runtime."
-        },
-        {
-          name: "Identity and roles",
-          tech: "JWT cookie · OTP · Google · API keys",
-          role: "SUPERADMIN password+OTP, CLIENT password/Google, EDITOR content routes, server-side role/version checks, SameSite/HttpOnly cookies and bearer agent scopes."
-        },
-        {
-          name: "PostgreSQL domain",
-          tech: "public agency tables + project_centrum · soft delete · audit",
-          role: "The agency domain is single-tenant public; project_centrum uses tenant_id, FORCE RLS and project/schema pinning. One Postgres instance, two explicit boundaries."
-        },
-        {
-          name: "Agent/MCP surface",
-          tech: "agent REST alias · 22 MCP tools · scopes · non-money",
-          role: "Leads, orders, milestones, notes, activities, requests, projects and articles over scoped bearer keys. Money operations are excluded by design."
-        },
-        {
-          name: "Stark dfd_bridge",
-          tech: "Rust tool · DFD_API_URL · DFD_API_KEY · 20 REST actions",
-          role: "The personal-agent operator. Reads and updates the agency surface, sends progress email/WhatsApp, and requires explicit owner approval for client creation."
-        },
-        {
-          name: "Shared contracts",
-          tech: "@dfd/shared · 12 validation files + response types",
-          role: "Zod/type definitions for auth, packages, projects, leads, orders, settings, articles, hosting, clients, milestones and users. Runtime use is partial."
-        },
-        {
-          name: "Provider edges",
-          tech: "Supabase Storage · Resend · WhatsApp CTA",
-          role: "Image uploads, optional OTP email and customer consultation links. WhatsApp automation/AI copy are stubs rather than live delivered integrations."
-        }
-      ],
-      flow: [
-        "A visitor hits `/`; Next proxy negotiates `/en` or `/id` from cookie, Vercel country and Accept-Language.",
-        "The landing server component fetches packages/projects through the pinned API origin, caches ISR for one hour and renders empty states if collections are absent.",
-        "Login posts identity/password to the Go auth plane. SUPERADMIN gets an email OTP step; CLIENT may use Google. The backend returns a JWT cookie.",
-        "Next proxy decodes cookie claims only for routing. Every protected API route re-resolves the live user, role and token version server-side.",
-        "An authenticated client places an order with an ownership check and idempotency header; the backend creates the order and later links it to a project.",
-        "Admin/staff manage milestones, notes, resources, activities, documents, invoices and requests. Client portal endpoints expose only the signed-in client’s records.",
-        "Centrum is a separate project tenant: its frontend calls `/v1/p/centrum`, not the agency plane, and its tables live in `project_centrum` with FORCE RLS.",
-        "Stark calls `/api/agent/*` with a scoped bearer key; the same operations are exposed as MCP tools. Money is not on the tool surface, and client creation needs approval.",
-        "Vercel serves both frontends; the same AgentsProxy Go API and Postgres/Redis deployment owns the agency plane and the project tenant."
-      ],
-      boundaries: [
-        "The frontend has no database, migrations, auth server or API implementation beyond a locale redirect.",
-        "Preview deployments must not reach production data; the rewrite fails closed unless a non-production target is supplied.",
-        "Backend authorization is authoritative; Next proxy claims are only a navigation hint.",
-        "DFD agency tables are single-tenant public tables and do not use project-tenant RLS; Centrum's project_centrum does.",
-        "The paused `dfd-agency` row in clients is a CORS entry, not a customer tenant; Centrum is the first real project tenant.",
-        "Agent tools are non-money. create_client requires explicit owner approval; a missing scope fails closed.",
-        "Public content is data-driven; empty packages/articles and a single real Centrum project are shown honestly instead of invented proof.",
-        "No online payment, live WhatsApp delivery, AI copywriter or background agency worker is claimed in production."
-      ],
-      recovery: [
-        "Backend deploy stages a migration check, build, unprefixed deployment, smoke test, promotion and alias smoke; failure restores the previous deployment.",
-        "The frontend build tolerates a partial API failure and renders empty collections, but this can hide backend outages on public pages.",
-        "JWT cookies are HttpOnly/Secure/SameSite with token-version revocation and a seven-day absolute cap; re-login is required after expiry.",
-        "Soft delete keeps orders/projects/content recoverable and audit rows record privileged changes.",
-        "Preview API target validation prevents a misconfigured preview from reading production.",
-        "Agent keys are scoped, expiring and optionally CIDR-bound; missing scopes fail closed.",
-        "Backend backups/restore and schema checks run in separate workflows; live is one restore-grants merge behind origin/main."
-      ]
-    },
-    decisions: [
-      {
-        title: "Split frontend from the agency backend",
-        context:
-          "The original Next.js/Express monorepo concentrated UI, auth, database and deploy concerns in one codebase.",
-        options: ["Keep fullstack Next.js", "Keep Express/Prisma", "Next.js frontend + Go AgentsProxy agency plane"],
-        chosen:
-          "DFDWebsite became frontend-only; AgentsProxy owns the agency API, authentication, Postgres data and machine surface.",
-        why:
-          "The frontend can deploy independently while one Go binary shares hardened infrastructure with other client projects.",
-        tradeoff:
-          "Contract drift, live/local version skew and a frontend with no CI become more visible cross-repo problems."
-      },
-      {
-        title: "One runtime, two tenancy models",
-        context:
-          "DFD needs its own single-agency back office, while client projects such as Centrum need isolated data and routes.",
-        options: ["One shared schema for everything", "Separate database per client", "One runtime with a single-agency plane plus project schemas"],
-        chosen:
-          "DFD agency tables stay single-tenant in public; Centrum runs as project_centrum with tenant_id, FORCE RLS and /v1/p/centrum routing.",
-        why:
-          "One Go binary and one Postgres instance keep operations cheap, while the project boundary remains explicit and testable.",
-        tradeoff:
-          "Two tenancy assumptions in one codebase. The boundary must be enforced by route pinning, schema checks and RLS, not by naming."
-      },
-      {
-        title: "Pin production API and fail previews closed",
-        context:
-          "A preview or leftover localhost value must never read the production agency's client data.",
-        options: ["Trust NODE_ENV", "Allow arbitrary NEXT_PUBLIC_API_URL", "Pin production origin + explicit preview target"],
-        chosen:
-          "One production origin module feeds both the server API base and the Next rewrite; previews without a safe non-production target disable the rewrite.",
-        why:
-          "Deployment safety becomes code, not an operator convention.",
-        tradeoff:
-          "Preview QA requires deliberate API configuration; otherwise the preview is intentionally non-functional."
-      },
-      {
-        title: "Backend-authoritative JWT roles",
-        context:
-          "The frontend needs route hints, but it cannot be trusted to enforce CLIENT/EDITOR/SUPERADMIN permissions.",
-        options: ["Client-side role guards", "Server sessions with live role lookup", "Static API keys for humans"],
-        chosen:
-          "HttpOnly JWT cookie plus server-side live role/version resolution; Next proxy only performs optimistic redirects.",
-        why:
-          "Revocation and role changes take effect at the API boundary, including admin/client cross-role attempts.",
-        tradeoff:
-          "Auth contract changes are cross-repo and must be deployed in order; the frontend fix at e963761 is live, while origin/main's restore-grants fix is not."
-      },
-      {
-        title: "A real project/milestone portal",
-        context:
-          "An agency order is not finished when payment is recorded; the client needs visible progress, approvals and documents.",
-        options: ["Email-only project updates", "Generic ticket system", "Order→project + milestones + client workspace"],
-        chosen:
-          "Backend projects, milestones, activities, resources, invoices/contracts and client requests, with admin and portal surfaces.",
-        why:
-          "The client sees the same project record staff update; approvals and deliverables stay attached to the order.",
-        tradeoff:
-          "More tables, role paths and UI states; some admin CRUD contracts still drift."
-      },
-      {
-        title: "Shared contracts as a package, not a shared runtime",
-        context:
-          "Frontend and backend need the same input/response vocabulary without coupling deployments.",
-        options: ["No shared contracts", "Duplicate everything", "Workspace Zod/type package"],
-        chosen:
-          "`@dfd/shared` holds validation schemas and API entity types, with the frontend importing selected types and the Go handlers re-validating.",
-        why:
-          "Contract intent is visible in one place and can evolve independently of the Go binary.",
-        tradeoff:
-          "Adoption is partial: runtime form schemas are duplicated and several fields/paths have already drifted."
-      },
-      {
-        title: "Remove online payments instead of faking checkout",
-        context:
-          "The Midtrans phase added payment plumbing, but the agency workflow still requires human scoping, invoices and project approval.",
-        options: ["Keep Midtrans", "Build a full payment portal", "Manual invoice/WhatsApp operations"],
-        chosen:
-          "Remove Midtrans and keep orders in a manual invoice/payment state, with no fake checkout or unverified revenue.",
-        why:
-          "The real agency process is consult-first; a half-integrated gateway would add failure modes without solving it.",
-        tradeoff:
-          "No online conversion or automated payment reconciliation; payment remains operational/manual."
-      },
-      {
-        title: "Expose machine access through agent/MCP",
-        context:
-          "DFD wanted automation over leads, orders, projects, milestones, articles and WhatsApp operations.",
-        options: ["Browser-only admin", "Ad-hoc scripts", "Bearer API keys + REST alias + MCP"],
-        chosen:
-          "A scope-guarded agent API, 22 MCP tools and Stark's `dfd_bridge` share the same Go store, with API-key lifecycle and rate limits.",
-        why:
-          "Stark can operate leads, orders, milestones, notes, projects and articles without a second admin application.",
-        tradeoff:
-          "Machine credentials add a second authorization surface. The surface is non-money and client creation needs explicit approval."
-      },
-      {
-        title: "Productize delivery, keep design bespoke",
-        context:
-          "A one-person studio cannot compete on custom scope if every project rebuilds its own portal, admin and delivery process.",
-        options: ["Sell only custom builds", "Use a template builder", "Reuse one delivery platform and keep the design work bespoke"],
-        chosen:
-          "Reuse the acquisition → order → project → portal → admin pipeline and the shared Go/Postgres runtime; scope and design remain human.",
-        why:
-          "The repeatable overhead shrinks without pretending every client can get the same website.",
-        tradeoff:
-          "The platform carries more responsibility than a simple site, and the product must not drift into a template mill."
-      },
-      {
-        title: "Prefer empty data over fabricated portfolio proof",
-        context:
-          "The live public catalogue starts empty and the landing advertises success stories.",
-        options: ["Seed fake projects/testimonials", "Hide the portfolio", "Render an explicit initializing empty state"],
-        chosen:
-          "Keep the empty states but publish one real client, Centrum, and do not invent projects, reviews or metrics.",
-        why:
-          "The site remains structurally complete while the business data is honestly absent, and the first real project replaces the empty state.",
-        tradeoff:
-          "The public proof starts with one project and no packages/articles; the pricing section remains empty until real offers are published."
-      }
-    ],
-    roadmap: [
-      {
-        date: "1 MAR 2026",
-        phase: "Phase 00 · Blueprint",
-        title: "API contract and fullstack scaffold",
-        summary:
-          "The repository starts with a blueprint/API contract, then a Next.js frontend plus Express/Prisma/MySQL backend.",
-        actions: ["f3bfe0d blueprint/contract", "c48f85b scaffold"],
-        decision: "Define the order/client vocabulary before building the UI.",
-        evidence: [{ label: "Blueprint", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/f3bfe0d" }, { label: "Scaffold", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c48f85b" }],
-        status: "done"
-      },
-      {
-        date: "1 MAR 2026",
-        phase: "Phase 01 · Backend",
-        title: "Prisma phase-3 API",
-        summary:
-          "Auth, CRUD and migrations establish the first agency backend and admin data model.",
-        actions: ["da92964 Prisma backend", "Initial schema and routes"],
-        decision: "Use a typed ORM for the first fullstack iteration.",
-        evidence: [{ label: "Prisma backend", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/da92964" }],
-        status: "done"
-      },
-      {
-        date: "2 MAR 2026",
-        phase: "Phase 02 · Orders",
-        title: "Order→project pipeline and image upload",
-        summary:
-          "Orders gain a project handoff, admin workflow and upload support; the sidebar/layout is corrected.",
-        actions: ["b980350 order-to-project", "Admin UI and upload"],
-        decision: "The order is the source record for a delivery project.",
-        evidence: [{ label: "Order pipeline", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/b980350" }],
-        status: "done"
-      },
-      {
-        date: "3 MAR 2026",
-        phase: "Phase 03 · Integrations",
-        title: "WhatsApp automation and Midtrans phase",
-        summary:
-          "WhatsApp workflow and a Midtrans integration phase land, later treated as historical after payment removal.",
-        actions: ["2049c4b WhatsApp + Midtrans", "Operational notification flow"],
-        decision: "Automate the existing consultation channel before adding checkout.",
-        evidence: [{ label: "Integration phase", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/2049c4b" }],
-        status: "done"
-      },
-      {
-        date: "18 MAR 2026",
-        phase: "Phase 04 · Delivery",
-        title: "Order completion, success page and receipts",
-        summary:
-          "Order completion logic, a success landing page and a receipt-template generator make the client handoff concrete.",
-        actions: ["dd45177 completion/receipts", "Success route"],
-        decision: "Agencies need a visible completion artifact, not just a status flag.",
-        evidence: [{ label: "Completion/receipts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/dd45177" }],
-        status: "done"
-      },
-      {
-        date: "25 MAR 2026",
-        phase: "Phase 05 · Performance and deploy",
-        title: "Lighthouse pass and Railway/Vercel deployment",
-        summary:
-          "Image/logo optimizations and deploy fixes produce a historical Lighthouse 100/100 claim; the claim is not reproducible from the current repo.",
-        actions: ["7aaa9c4 Lighthouse patch", "308c956 Railway/Vercel routing"],
-        decision: "Treat performance as a release concern even while the backend host changes.",
-        evidence: [{ label: "Lighthouse patch", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/7aaa9c4" }, { label: "Deploy routing", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/308c956" }],
-        status: "done"
-      },
-      {
-        date: "22 AUG 2026",
-        phase: "Client zero · Centrum",
-        title: "Centrum starts as the first client",
-        summary:
-          "The first real freelance engagement begins: a public booking site and staff operations PWA for a Cirebon badminton arena. It becomes the first project tenant on the shared runtime.",
-        actions: ["Centrum repo + live build", "First client scope"],
-        decision: "Use the engagement to prove the delivery model, not a throwaway demo.",
-        evidence: [{ label: "Centrum project", href: "https://centrum-badminton.vercel.app" }, { label: "Centrum repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" }],
-        status: "done"
-      },
-      {
-        date: "30 AUG 2026",
-        phase: "Phase 06 · Portal backend",
-        title: "Client invites, milestones and contracts",
-        summary:
-          "Soft delete/select-only queries, a client portal backend, invites/password change, milestones, activity feed and contract generation.",
-        actions: ["a69511e portal backend", "c3d8591 milestones/contracts", "2acf172 soft delete/cache"],
-        decision: "Make the client portal a first-class product, not an email thread.",
-        evidence: [{ label: "Portal backend", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/a69511e" }, { label: "Milestones/contracts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c3d8591" }],
-        status: "done"
-      },
-      {
-        date: "30 AUG 2026",
-        phase: "Phase 07 · Portal UI",
-        title: "Admin portal and shareable project links",
-        summary:
-          "The admin portal UI, client portal pages and shareable project links expose the backend workflow.",
-        actions: ["c4fcee9 admin portal", "2f2ef97 client pages/share links"],
-        decision: "One project record should drive staff and client views.",
-        evidence: [{ label: "Admin portal", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c4fcee9" }, { label: "Client pages", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/2f2ef97" }],
-        status: "done"
-      },
-      {
-        date: "30 AUG 2026",
-        phase: "Phase 08 · Payment removal",
-        title: "Drop Midtrans and harden the API",
-        summary:
-          "Online payments are removed; pino logging, shared response schemas, CSRF and upload magic-byte checks harden the remaining workflow.",
-        actions: ["f8564da remove Midtrans", "55296f1 shared responses", "0657691 CSRF/upload checks"],
-        decision: "Prefer an honest invoice workflow over an under-integrated gateway.",
-        evidence: [{ label: "Midtrans removal", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/f8564da" }, { label: "Hardening", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/0657691" }],
-        status: "done"
-      },
-      {
-        date: "17 NOV 2026",
-        phase: "Phase 09 · Go migration",
-        title: "Go 1.27 API replaces Express and MySQL",
-        summary:
-          "The backend becomes Go/chi + pgx + Postgres, with an agent bridge and MCP surface.",
-        actions: ["410147e Go/Postgres API", "Agent bridge + MCP"],
-        decision: "Move the backend onto the shared hardened infrastructure.",
-        evidence: [{ label: "Go API", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/410147e" }],
-        status: "done"
-      },
-      {
-        date: "17 NOV 2026",
-        phase: "Phase 10 · Backend extraction",
-        title: "Agency plane moves into AgentsProxy",
-        summary:
-          "AgentsProxy merges the DFD agency backend as a chi plane; DFDWebsite becomes frontend-only and its API rewrite targets the deployed Go origin.",
-        actions: ["4569b94 agency chi plane", "c29aef7 frontend-only", "affe55e API rewrite"],
-        decision: "One backend deployment serves DFD and other client planes.",
-        evidence: [{ label: "Agency plane", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/4569b94" }, { label: "Frontend-only", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/c29aef7" }],
-        status: "done"
-      },
-      {
-        date: "17 NOV 2026",
-        phase: "Phase 11 · Auth",
-        title: "Password + OTP + Google login",
-        summary:
-          "The golden-path auth flow adds password login, SUPERADMIN OTP, CLIENT Google login and a same-origin cookie contract.",
-        actions: ["bfac504 frontend auth", "39a1265 backend auth"],
-        decision: "Different roles need different proof, but one session boundary.",
-        evidence: [{ label: "Frontend auth", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/bfac504" }, { label: "Backend auth", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/39a1265" }],
-        status: "done"
-      },
-      {
-        date: "18 NOV 2026",
-        phase: "Phase 12 · Client signup",
-        title: "Self-service client onboarding and owned orders",
-        summary:
-          "CLIENT signup, order ownership, track removal and PDF length fixes make the portal usable by real customers.",
-        actions: ["b796e12 signup/ownership", "110faf6 portal flow", "2a91517 PDF fix"],
-        decision: "A portal needs a safe self-service path before it needs more features.",
-        evidence: [{ label: "Signup/ownership", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b796e12" }, { label: "Portal flow", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/110faf6" }],
-        status: "done"
-      },
-      {
-        date: "19 NOV 2026",
-        phase: "Phase 13 · Bilingual",
-        title: "/en and /id locale routing",
-        summary:
-          "The site moves to locale-prefixed routes with dictionaries, locale cookies, country/language negotiation and localized legal/portal pages.",
-        actions: ["26c2266 locale routes + Indonesian copy", "Proxy negotiation"],
-        decision: "Bilingual strategy is a route contract, not a client-side toggle.",
-        evidence: [{ label: "Locale routing", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/26c2266" }],
-        status: "done"
-      },
-      {
-        date: "20 NOV 2026",
-        phase: "Phase 14 · Landing",
-        title: "System copy, services marquee and favicon",
-        summary:
-          "The landing is rewritten around engineering/system positioning, with client-facing services and a real DFD favicon.",
-        actions: ["3ebd1b9 landing copy", "3fc5f45 services/favicon"],
-        decision: "Sell the delivery system, not generic agency adjectives.",
-        evidence: [{ label: "Landing copy", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/3ebd1b9" }],
-        status: "done"
-      },
-      {
-        date: "21–23 NOV 2026",
-        phase: "Phase 15 · API safety",
-        title: "Pin production and fail previews closed",
-        summary:
-          "Preview builds reject localhost and production targets; production accepts only the pinned agents-proxy origin. Docs and tests land with the change.",
-        actions: ["941323e preview fail-closed", "7c74f6d production pin", "d2b876d production pin at capture"],
-        decision: "A preview must never be able to read live agency data.",
-        evidence: [{ label: "Preview guard", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/941323e" }, { label: "Production pin", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/7c74f6d" }],
-        status: "done"
-      },
-      {
-        date: "24 NOV 2026",
-        phase: "Phase 16 · Platform boundary",
-        title: "Architecture and performance baseline",
-        summary:
-          "AgentsProxy closes tenant/feature/manifest boundaries and records the first production stability/performance baseline for the shared API.",
-        actions: ["5078223 boundary closure", "docs/PERF-BASELINE-2026-11.md"],
-        decision: "Measure the shared backend before claiming performance or scale.",
-        evidence: [{ label: "Boundary closure", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/5078223" }, { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" }],
-        status: "done"
-      },
-      {
-        date: "28–29 NOV 2026",
-        phase: "Phase 17 · Security",
-        title: "Least privilege reaches live",
-        summary:
-          "PR #166 lands the agency_runtime least privilege, same-origin mutation guards, role fixes, API-key lifecycle and security migrations. Live API 7114283 includes the hardening; origin/main ea35267 adds the #178 restore-grants fix, which is not live.",
-        actions: ["58e4596 security hardening", "7114283 live API includes #166", "ea35267 origin/main adds #178"],
-        decision: "Ship the security layer before the next content release, then close the restore-grants gap.",
-        evidence: [{ label: "Security hardening", href: "https://github.com/davinakmalyasha/AgentsProxy/pull/166" }, { label: "Agency runtime design", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/HARDENING-2026-11.md" }],
-        status: "done"
-      },
-      {
-        date: "29 NOV 2026",
-        phase: "Phase 18 · Contract fix",
-        title: "OTP/RBAC compatibility committed",
-        summary:
-          "Frontend e963761 lands legacy/new OTP challenge adapters, EDITOR content access, safe redirects and 12 Node tests. The tree is clean and the same commit is live; there is still no frontend CI.",
-        actions: ["e963761 on main + live", "12 Node tests pass", "No frontend CI workflow"],
-        decision: "Commit the auth fix with its tests; treat deployment and CI as separate gates.",
-        evidence: [{ label: "Frontend contract fix", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/e963761" }],
-        status: "done"
-      },
-      {
-        date: "30 NOV 2026",
-        phase: "Phase 19 · Restore",
-        title: "Restore-grants fix merged, not live",
-        summary:
-          "origin/main ea35267 merges the #178 restore-grants fix (6ad765b). Live API 7114283 is one merge behind; the local tree is clean.",
-        actions: ["ea35267 origin/main", "6ad765b restore grants", "Live 7114283"],
-        decision: "Do not call the restore fix live until the deploy gate promotes it.",
-        evidence: [{ label: "Restore-grants merge", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/6ad765b" }],
-        status: "current"
-      }
-    ],
-    optimizationTitle: "Delivery model, tenancy and live proof",
-    optimizationDescription:
-      "What the platform actually does, how the two tenancy models differ, and what is live versus committed.",
-    optimizationTables: [
-      {
-        title: "Current platform inventory",
-        description: "Clean current trees, current live deployment and current public data.",
-        columns: ["Surface", "Measured", "Method"],
-        rows: [
-          { label: "Frontend history", values: ["64 commits", "main · e963761"] },
-          { label: "Page files", values: ["25", "16 admin + 9 localized site"], emphasis: true },
-          { label: "Rendered URLs", values: ["34", "16 admin + 9 × 2 locales"], emphasis: true },
-          { label: "Frontend tests", values: ["12 tests / 2 files", "committed · no frontend CI"], emphasis: true },
-          { label: "Agency API", values: ["121 route patterns", "61 admin · 22 agent · 22 MCP tools"], emphasis: true },
-          { label: "Agency tables", values: ["26", "Postgres public agency domain"] },
-          { label: "Agency tests", values: ["38", "12 test files at HEAD"], emphasis: true },
-          { label: "Live surface", values: ["e963761 / 7114283", "frontend / API"], emphasis: true },
-          { label: "Public data", values: ["0 projects / 0 packages / 0 articles", "live GET · Centrum card pending"] }
-        ],
-        footnote: "Local frontend e963761 clean; local backend 6ad765b clean; origin/main ea35267. Live API 7114283 is one merge behind (#178 restore-grants).",
-        emphasisLast: false
-      },
-      {
-        title: "Agency plane vs project tenant",
-        description: "One runtime, two explicit tenancy models — not one label applied to everything.",
-        columns: ["Boundary", "DFD agency plane", "Centrum project tenant"],
-        rows: [
-          { label: "Route", values: ["/api/v1/*", "/v1/p/centrum/*"] },
-          { label: "Schema", values: ["public agency tables", "project_centrum"] },
-          { label: "Tenancy", values: ["single agency · no RLS", "tenant_id · FORCE RLS"], emphasis: true },
-          { label: "Identity", values: ["JWT/OTP/Google + API keys", "project staff sessions"] },
-          { label: "Data", values: ["26 agency tables", "18 project tables · 71 endpoints"] },
-          { label: "Shared runtime", values: ["same Go binary · Postgres · Redis", "same Go binary · Postgres · Redis"] },
-          { label: "CORS row", values: ["dfd-agency paused · not a customer", "real project tenant"], emphasis: true }
-        ],
-        footnote: "AgentsProxy is the shared multi-tenant runtime; DFD is the single-agency operator; Centrum is the first project tenant.",
-        emphasisLast: false
-      },
-      {
-        title: "Freelance delivery model and agent surface",
-        description: "Where the platform removes repeatable work, and where a human still owns the decision.",
-        columns: ["Stage", "Platform surface", "Agent operation", "Human boundary"],
-        rows: [
-          { label: "Acquire", values: ["bilingual site · packages · WhatsApp CTA", "read/update leads, projects, articles", "positioning, pricing, sales"] },
-          { label: "Order", values: ["signed-in brief · manual invoice", "read/update orders, milestones", "scoping, payment confirmation"] },
-          { label: "Deliver", values: ["order → project · milestones · notes", "create/update milestones, notes, activity", "design and build"] },
-          { label: "Approve", values: ["client portal · documents · requests", "read/update requests", "client approval"] },
-          { label: "Operate", values: ["admin · clients · content · hosting", "read/update projects/articles; send email/WhatsApp", "business decisions, money"] },
-          { label: "Automate", values: ["Stark dfd_bridge · 22 MCP tools", "non-money, scoped, client-create approval", "owner approval"], emphasis: true }
-        ],
-        footnote: "Tool names from internal/agency/mcpserver; no money operations. Stark uses /api/agent/* with DFD_API_URL/DFD_API_KEY.",
-        emphasisLast: false
-      },
-      {
-        title: "Auth and role boundary",
-        description: "The current committed code and the live deployment are now aligned except for the restore-grants fix.",
-        columns: ["Control", "Current code", "Live e963761 / 7114283"],
-        rows: [
-          { label: "Human session", values: ["httpOnly JWT, 24h max, 7-day cap", "same"] },
-          { label: "SUPERADMIN", values: ["password + 6-digit email OTP", "same"] },
-          { label: "CLIENT", values: ["password or Google", "same"] },
-          { label: "EDITOR", values: ["content routes + content API (articles/packages/projects/promos)", "same after e963761"], emphasis: true },
-          { label: "Agency DB role", values: ["dedicated agency_runtime, NOBYPASSRLS", "included in #166"], emphasis: true },
-          { label: "Mutations", values: ["SameOrigin wrapper", "included in #166"] },
-          { label: "API keys", values: ["lifecycle routes + CIDR", "included in #166"] },
-          { label: "OTP contract", values: ["legacy userId + new otpToken", "frontend e963761 + live API"] }
-        ],
-        footnote: "origin/main ea35267 adds the #178 restore-grants fix; live 7114283 does not include it yet. Both repositories are clean and committed.",
-        emphasisLast: false
-      },
-      {
-        title: "Current live truth",
-        description: "What a visitor and a machine client can actually see at the 30 Nov review.",
-        columns: ["Surface", "Current truth", "Boundary"],
-        rows: [
-          { label: "Frontend", values: ["e963761 live", "bilingual public, portal, admin"] },
-          { label: "API", values: ["7114283 live", "db + redis healthy"] },
-          { label: "Local backend", values: ["6ad765b clean", "origin/main ea35267"] },
-          { label: "Packages", values: ["0", "pricing cards empty"], emphasis: true },
-          { label: "Projects", values: ["0", "Centrum card pending publish"], emphasis: true },
-          { label: "Articles", values: ["0", "no public article proof"], emphasis: true },
-          { label: "Frontend CI", values: ["none", "12 tests pass locally"], emphasis: true },
-          { label: "Payments", values: ["manual invoice", "no online gateway"] }
-        ],
-        footnote: "Live reads captured at the 30 Nov review. A Vercel redeploy may be required for the new project to pass the one-hour ISR cache.",
-        emphasisLast: false
-      },
-      {
-        title: "Honest limitations",
-        description: "The platform is real, but the public proof and several integrations are still incomplete.",
-        columns: ["Area", "Limitation", "Impact"],
-        rows: [
-          { label: "Public packages", values: ["0 live", "pricing section has no cards"], emphasis: true },
-          { label: "Public articles", values: ["0 live", "no long-form proof"], emphasis: true },
-          { label: "Public projects", values: ["0 live", "Centrum card is the next publish"], emphasis: true },
-          { label: "Order create", values: ["authenticated POST 500s with Idempotency-Key", "pgx *int64 into $2::text advisory lock"], emphasis: true },
-          { label: "Contract drift", values: ["PUT vs PATCH, field mismatch", "admin edits can drop data"] },
-          { label: "Shared contracts", values: ["partial runtime adoption", "validation still diverges"] },
-          { label: "Payments", values: ["Midtrans removed", "manual invoice/WhatsApp only"] },
-          { label: "Providers", values: ["WhatsApp/AI copy stubs", "no live automated delivery"] },
-          { label: "Background worker", values: ["disabled on Vercel", "nudges/outbox not guaranteed"] },
-          { label: "Releases", values: ["no Git tags/releases", "commit/deploy is the release marker"] },
-          { label: "Frontend CI", values: ["none", "12 tests never run automatically"], emphasis: true }
-        ],
-        footnote: "One real client proves the model, but the public DFD project card is still pending. The empty projects/packages/articles and the missing CI are visible, not hidden.",
-        emphasisLast: false
-      }
-    ],
-    outcomes: [
-      {
-        title: "A complete four-surface agency product",
-        detail: "Bilingual public site, order intake, client workspace and admin back office are one product with separate role journeys."
-      },
-      {
-        title: "Orders become deliverable projects",
-        detail: "The backend connects orders, projects, milestones, activities, resources, invoices/contracts and client approvals instead of leaving delivery in email threads."
-      },
-      {
-        title: "A real auth contract, committed and live",
-        detail: "Superadmin OTP, client password/Google, editor content routes, JWT cookies, token-version revocation and machine API keys are implemented. Frontend e963761 and live API 7114283 carry the contract; the 12 Node tests and 38 agency tests pass."
-      },
-      {
-        title: "Production API safety",
-        detail: "The frontend pins one API origin and fails previews closed rather than letting a staging build read live agency data."
-      },
-      {
-        title: "A repeatable freelance operating model",
-        detail: "One Go/Postgres runtime, one acquisition-to-portal pipeline and one admin surface remove the per-client infrastructure that makes bespoke freelance delivery expensive."
-      },
-      {
-        title: "Centrum is the first client and first project tenant",
-        detail: "Centrum runs as project_centrum with tenant_id and FORCE RLS on the same runtime. It is the first real client delivery; the DFD public project card is the next publish step, not a seeded logo or a template demo."
-      },
-      {
-        title: "Stark can operate the non-money surface",
-        detail: "Stark's dfd_bridge and the mirrored 22 MCP tools read and update leads, orders, milestones, notes, projects and articles. Money is excluded; client creation needs owner approval."
-      },
-      {
-        title: "The proof is bounded",
-        detail: "The live catalogue starts with one project and zero packages/articles. Contract drift, missing frontend CI, stub providers and the restore-grants deploy gap are disclosed instead of papered over."
-      }
-    ],
-    learnings: [
-      "Multi-tenancy is a route/schema/RLS contract, not a label. The agency plane and the project tenant should not share the same assumption.",
-      "Authorization must live at the backend. A proxy can redirect for UX, but it cannot be the role boundary.",
-      "Deploy ordering matters for auth. A new OTP contract needs the frontend adapter in the same release window.",
-      "A pinned production API and fail-closed previews are cheap insurance against reading live client data from a preview.",
-      "A productized freelance business is an operations problem: acquisition, scoping, delivery, approvals, invoicing and follow-up. The portal is the product; the site is the storefront.",
-      "Agent automation is only safe when the tool surface excludes money and has explicit scopes and approval.",
-      "A shared runtime lowers cost but concentrates blast radius; least privilege and live/local discipline matter.",
-      "Public proof must be real. One real client beats a grid of invented logos.",
-      "Historical performance claims age quickly; current bundle size and latency must be measured separately."
-    ],
-    nextSteps: [
-      "Publish Centrum as the first DFD project, then publish real packages and at least one article; all three public collections are still empty.",
-      "Deploy origin/main ea35267 (#178 restore-grants) through the gate and verify the live API version changes.",
-      "Add a frontend CI workflow for the 12 Node tests.",
-      "Fix the frontend lint gate and keep it as a release check.",
-      "Fix the intake advisory-lock parameter encoding ($2::text receives *int64) and add a store-level order test; authenticated checkout with an Idempotency-Key currently 500s wherever this code runs.",
-      "Reconcile admin contract drift: PATCH package updates, field names, settings, draft/inactive lists and editor API permissions.",
-      "Keep Stark's dfd_bridge non-money and add integration tests for both the live and local targets.",
-      "Implement real WhatsApp/AI-copy providers or remove the administrative stubs from the product promise.",
-      "Decide whether the agency background worker should run on Vercel cron or be removed from the live promise.",
-      "Consider a long-form Centrum article on DFD once the project card has a testimonial or a second client."
-    ],
-    evidence: [
-      { label: "Frontend repository", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite" },
-      { label: "Backend repository", href: "https://github.com/davinakmalyasha/AgentsProxy" },
-      { label: "Frontend README", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/README.md" },
-      { label: "Agency API router", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/router.go" },
-      { label: "AgentsProxy architecture", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/ARCHITECTURE.md" },
-      { label: "MCP server", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/mcpserver/mcpserver.go" },
-      { label: "Agent API contract", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/internal/agency/agent/types.go" },
-      { label: "Stark dfd_bridge", href: "https://github.com/davinakmalyasha/Stark_PersonalAgents/blob/master/backend-rs/crates/stark-tools/src/dfd.rs" },
-      { label: "Centrum repository", href: "https://github.com/davinakmalyasha/CentrumBadminton" },
-      { label: "Centrum live", href: "https://centrum-badminton.vercel.app" },
-      { label: "Shared contracts", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/tree/main/shared/src" },
-      { label: "Next API pin", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/api-origin.mjs" },
-      { label: "Next rewrite", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/next.config.mjs" },
-      { label: "Locale/auth proxy", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/blob/main/client/src/proxy.ts" },
-      { label: "Frontend e963761", href: "https://github.com/davinakmalyasha/DFDAgencyWebsite/commit/e963761" },
-      { label: "Restore-grants ea35267", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/ea35267" },
-      { label: "Security hardening #166", href: "https://github.com/davinakmalyasha/AgentsProxy/pull/166" },
-      { label: "Live site", href: "https://dfdagency.vercel.app/en" },
-      { label: "Live API", href: "https://agents-proxy-nine.vercel.app/healthz" },
-      { label: "Performance baseline", href: "https://github.com/davinakmalyasha/AgentsProxy/blob/main/docs/PERF-BASELINE-2026-11.md" },
-      { label: "Agency migrations", href: "https://github.com/davinakmalyasha/AgentsProxy/tree/main/internal/db/migrations" },
-      { label: "Client signup/ownership", href: "https://github.com/davinakmalyasha/AgentsProxy/commit/b796e12" }
-    ]
-  },
-  {
     id: 10,
     title: "Portfolio — 3D Journey",
     category: "Personal Portfolio · Interactive Web",
@@ -7877,7 +7877,7 @@ export const PROJECTS_DATA: Project[] = [
           "The first five case studies are rebuilt with repository evidence, official media, measured tables and limitations.",
         actions: ["01 Stark", "02 4Ceria", "03 MindEase", "04 HRAgents", "05 AllStuff"],
         decision: "Use current working-tree facts where the repository has moved past its last commit.",
-        evidence: [{ label: "Current branch", href: "https://github.com/davinakmalyasha/Portofolio/tree/feat/portfolio-data-and-2d-sync" }],
+        evidence: [{ label: "Current branch", href: "https://github.com/davinakmalyasha/Portofolio/tree/main" }],
         status: "done"
       },
       {
@@ -7888,7 +7888,7 @@ export const PROJECTS_DATA: Project[] = [
           "VinCommerce, Centrum, Faby Cion, DFD Agency and the portfolio itself receive the same evidence-backed treatment.",
         actions: ["06 VinCommerce", "07 Centrum", "08 Faby Cion", "09 DFD Agency", "10 Portfolio"],
         decision: "The archive should include its own construction, not only client work.",
-        evidence: [{ label: "Project data", href: "https://github.com/davinakmalyasha/Portofolio/blob/feat/portfolio-data-and-2d-sync/client/data/projects.ts" }],
+        evidence: [{ label: "Project data", href: "https://github.com/davinakmalyasha/Portofolio/blob/main/client/data/projects.ts" }],
         status: "done"
       },
       {
@@ -8011,7 +8011,7 @@ export const PROJECTS_DATA: Project[] = [
       { label: "AVIF optimization", href: "https://github.com/davinakmalyasha/Portofolio/commit/3a2b3ce" },
       { label: "WebGL optimization", href: "https://github.com/davinakmalyasha/Portofolio/commit/f11160e" },
       { label: "2D mode", href: "https://github.com/davinakmalyasha/Portofolio/commit/ca1ff84" },
-      { label: "Remote feature branch (older than working tree)", href: "https://github.com/davinakmalyasha/Portofolio/tree/feat/portfolio-data-and-2d-sync" },
+      { label: "Remote feature branch (older than working tree)", href: "https://github.com/davinakmalyasha/Portofolio/tree/main" },
       { label: "Repository history", href: "https://github.com/davinakmalyasha/Portofolio/commits/main" }
     ]
   }
