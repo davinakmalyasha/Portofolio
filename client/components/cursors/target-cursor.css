@@ -14,7 +14,7 @@
   border: 1px solid var(--foreground);
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-space-mono), monospace;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   font-size: 0.55rem;
   font-weight: 700;
   letter-spacing: 1.5px;

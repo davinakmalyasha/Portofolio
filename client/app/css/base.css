@@ -6,7 +6,7 @@
   --text-muted: #666666;
   --accent-color: #0e0e0e;
   --font-heading: var(--font-syne), sans-serif;
-  --font-body: var(--font-outfit), sans-serif;
+  --font-body: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
   /* Theme-stable ink/paper aliases used by inverted 2D sections.
      Resolved at computed-value time, so html.dark flips them too. */
   --p2d-invert-bg: var(--foreground);

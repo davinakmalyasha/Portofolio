@@ -8,6 +8,7 @@
   height: 100%;
   text-align: left;
   margin-top: 50px;
+  font-family: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
 }
 
 /* Left Profile & Stats Panel */
@@ -57,7 +58,7 @@
 }
 
 .github-profile-meta h3 {
-  font-family: var(--font-heading);
+  font-family: inherit;
   font-size: 1.1rem;
   font-weight: 900;
   text-transform: uppercase;
@@ -104,8 +105,18 @@
   background-color: rgba(255, 255, 255, 0.05);
 }
 
+.github-stat-card--link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.github-stat-card--link:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
 .github-stat-value {
-  font-family: var(--font-heading);
+  font-family: inherit;
   font-size: 1.3rem;
   font-weight: 900;
   color: var(--foreground);
@@ -113,7 +124,7 @@
 }
 
 .github-stat-value--text {
-  font-family: var(--font-space-mono), monospace;
+  font-family: inherit;
   font-size: 0.7rem;
   letter-spacing: 0.4px;
 }
@@ -207,7 +218,7 @@
 .github-source-note {
   display: block;
   margin-top: 8px;
-  font-family: var(--font-space-mono), monospace;
+  font-family: inherit;
   font-size: 0.48rem;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -257,17 +268,19 @@
 }
 
 .github-repo-title {
-  font-family: var(--font-heading);
+  font-family: inherit;
   font-size: 1.05rem;
   font-weight: 900;
   letter-spacing: -0.3px;
   text-transform: uppercase;
   color: var(--foreground);
   margin-bottom: 4px;
-  max-width: 80%;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .github-repo-icon {

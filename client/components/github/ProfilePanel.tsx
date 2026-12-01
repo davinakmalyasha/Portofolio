@@ -1,37 +1,37 @@
 "use client";
 
 import React, { useMemo } from "react";
-import Image from "next/image";
-import { GitHubProfile, LanguageStat } from "../../types/github.types";
+import ProgressiveImage from "../ProgressiveImage";
+import { GitHubProfile, LanguageStat, ContributionsSnapshot } from "../../types/github.types";
 
 interface ProfilePanelProps {
   profile: GitHubProfile;
   languages: LanguageStat[];
   totalStars: number;
+  contributions: ContributionsSnapshot;
 }
 
 export default function ProfilePanel({
   profile,
   languages,
   totalStars,
+  contributions,
 }: ProfilePanelProps): React.JSX.Element {
   const topLanguages = useMemo(() => {
     return languages.slice(0, 4);
   }, [languages]);
 
-  const topLanguage = topLanguages[0]?.name ?? "N/A";
-
   return (
     <div className="github-profile-panel">
       {/* HUD corner brackets */}
-      <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} />
-      <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} />
-      <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} />
-      <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} />
+      <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} aria-hidden="true" />
+      <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} aria-hidden="true" />
+      <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} aria-hidden="true" />
+      <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} aria-hidden="true" />
 
       <div className="github-user-info">
         <div className="github-avatar-wrapper">
-          <Image
+          <ProgressiveImage
             src={profile.avatarUrl}
             alt={`${profile.name}'s Avatar`}
             className="github-avatar"
@@ -61,10 +61,18 @@ export default function ProfilePanel({
           <span className="github-stat-value">{totalStars}</span>
           <span className="github-stat-label">Stars Received</span>
         </div>
-        <div className="github-stat-card">
-          <span className="github-stat-value github-stat-value--text">{topLanguage}</span>
-          <span className="github-stat-label">Top Language</span>
-        </div>
+        <a
+          className="github-stat-card github-stat-card--link cursor-target"
+          data-cursor="VISIT"
+          href={contributions.profileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={`${contributions.preciseTotal.toLocaleString("en-US")} contributions in the ${contributions.period} · profile snapshot ${contributions.asOf} · live graph on GitHub`}
+          aria-label={`${contributions.displayTotal} contributions in the ${contributions.period}, snapshot ${contributions.asOf}. Open live contribution graph on GitHub.`}
+        >
+          <span className="github-stat-value">{contributions.displayTotal}</span>
+          <span className="github-stat-label">Contributions</span>
+        </a>
       </div>
 
       <div className="github-languages-wrapper">
@@ -72,14 +80,13 @@ export default function ProfilePanel({
         
         {/* Progress Bar Segmented Map */}
         <div className="github-languages-bar">
-          {languages.map((lang, index) => (
+          {languages.map((lang) => (
             <div
               key={lang.name}
               className="github-lang-segment"
               style={{
                 width: `${lang.percentage}%`,
-                backgroundColor: "var(--foreground)",
-                opacity: 0.18 + Math.min(index * 0.16, 0.62),
+                backgroundColor: lang.color,
               }}
               title={`${lang.name}: ${lang.percentage}%`}
             />
@@ -88,13 +95,12 @@ export default function ProfilePanel({
 
         {/* Chips List */}
         <div className="github-languages-list">
-          {topLanguages.map((lang, index) => (
+          {topLanguages.map((lang) => (
             <div key={lang.name} className="github-lang-chip">
               <span
                 className="github-lang-dot"
                 style={{
-                  backgroundColor: "var(--foreground)",
-                  opacity: 0.28 + Math.min(index * 0.16, 0.6),
+                  backgroundColor: lang.color,
                 }}
               />
               <span>{lang.name}</span>
@@ -103,7 +109,7 @@ export default function ProfilePanel({
           ))}
         </div>
 
-        <span className="github-source-note">LIVE DATA / GITHUB API / 1H CACHE</span>
+        <span className="github-source-note">PROFILE + REPOS LIVE · CONTRIBUTIONS {contributions.asOf.toUpperCase()} SNAPSHOT</span>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@
  */
 export function getThumbnailUrl(src: string): string {
   if (!src) return "";
+  if (src.toLowerCase().endsWith(".svg")) return src;
   if (src.includes("internship_len_itdev_6months.avif")) {
     return "/imgOrIcon/internship_thumb.avif";
   }

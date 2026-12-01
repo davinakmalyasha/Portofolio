@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import ProgressiveImage from "../ProgressiveImage";
 
 interface CertificateThumbProps {
   src?: string;
@@ -26,17 +27,19 @@ export default function CertificateThumb({
     return (
       <div className={`${className} ${className}--empty`} aria-hidden="true">
         <span className="certificate-thumb-mark">{mark ?? "DOC"}</span>
-        <span className="certificate-thumb-caption">SCAN PENDING</span>
+        <span className="certificate-thumb-caption">ON FILE</span>
       </div>
     );
   }
 
   return (
     <div className={className}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <ProgressiveImage
         src={src}
         alt={`${title} certificate preview`}
+        fill
+        sizes="150px"
+        quality={82}
         loading="lazy"
         onError={() => setFailed(true)}
       />

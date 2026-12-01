@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Faby Cion — makeup artist landing page</title>
+  <desc id="desc">The official Faby Cion F monogram on an ivory grid with the product name, static stack, timeline and case study number.</desc>
+  <rect width="1600" height="700" fill="#f7f3eb" />
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#1b1a18" stroke-opacity="0.055" stroke-width="1" /></pattern>
+  <rect width="1600" height="700" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="652" fill="none" stroke="#1b1a18" stroke-opacity="0.17" />
+  <path d="M24 96h210" stroke="#7d5f28" stroke-opacity="0.75" stroke-width="2" />
+  <text x="32" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="4" fill="#1b1a18">CASE STUDY / 08</text>
+  <text x="96" y="258" font-family="Georgia, serif" font-size="112" font-weight="700" letter-spacing="-4" fill="#1b1a18">FABY CION</text>
+  <text x="100" y="320" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="5" fill="#1b1a18">PROFESSIONAL MAKEUP ARTIST</text>
+  <text x="100" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" letter-spacing="2" fill="#7d5f28">JAKARTA / EDITORIAL LANDING PAGE</text>
+  <line x1="100" y1="392" x2="930" y2="392" stroke="#1b1a18" stroke-opacity="0.22" />
+  <text x="100" y="430" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" letter-spacing="1.5" fill="#5f5d58">NEXT.JS 16 / TYPESCRIPT / TAILWIND 4 / MOTION / VERCEL</text>
+  <text x="100" y="536" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#5f5d58">OCT 2026 / STATIC PRERENDER</text>
+  <text x="100" y="566" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.5" fill="#5f5d58">5 COMMITS / 6 SERVICES / 12 LOOKS / 8 FAQ</text>
+  <g transform="translate(1080 118) scale(11.5)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#1B1A18"/>
+  <g fill="#E3CFA4">
+    <rect x="9.5" y="6" width="4.2" height="20"/>
+    <rect x="9.5" y="6" width="13.6" height="4.2"/>
+    <rect x="9.5" y="13.9" width="10.6" height="4.2"/>
+  </g>
+</svg></g>
+  <g fill="#1b1a18" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.4" opacity="0.55">
+    <text x="1350" y="584" text-anchor="end">DEPLOYED / VERCEL</text>
+    <text x="1350" y="606" text-anchor="end">HERO / RATE CARD / GALLERY / FAQ</text>
+  </g>
+</svg>

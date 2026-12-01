@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import ProgressiveImage from "../ProgressiveImage";
 
 interface ProfileColumnProps {
   isNearActive: boolean;
@@ -12,20 +13,16 @@ export default function ProfileColumn({ isNearActive }: ProfileColumnProps): Rea
       {/* Portrait Image Container */}
       <div className="profile-photo-container">
         <div className="hud-corner hud-top-left" />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <ProgressiveImage
           src="/imgOrIcon/d.avif"
           alt="Davin Akmal Yasha"
           className="profile-photo"
-          style={{
-            opacity: isNearActive ? 1 : 0.05,
-            transition: "opacity 0.5s ease"
-          }}
+          fill
+          sizes="240px"
+          quality={85}
+          priority
+          style={{ opacity: isNearActive ? 1 : 0.05 }}
         />
-        <div className="profile-photo-overlay">
-          <span className="overlay-label">Portrait / 2026</span>
-          <span className="overlay-name">Davin Akmal Yasha</span>
-        </div>
       </div>
 
       {/* University & GPA Row */}
@@ -33,11 +30,14 @@ export default function ProfileColumn({ isNearActive }: ProfileColumnProps): Rea
         <div className="detail-box">
           <span className="detail-label">UNIVERSITY</span>
           <span className="detail-value">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <ProgressiveImage
               src="/imgOrIcon/logoTelkom.jpg"
               alt="Telkom University"
               className="university-logo"
+              width={48}
+              height={36}
+              quality={80}
+              loading="lazy"
             />
             <span className="university-name">Telkom University</span>
           </span>
@@ -57,8 +57,8 @@ export default function ProfileColumn({ isNearActive }: ProfileColumnProps): Rea
           <span className="mindset-subtitle">ENGINEERING</span>
         </div>
         <div className="mindset-card">
-          <span className="mindset-title">AI</span>
-          <span className="mindset-subtitle">ORCHESTRATION</span>
+          <span className="mindset-title">MULTI-AGENT</span>
+          <span className="mindset-subtitle">SYSTEMS</span>
         </div>
         <div className="mindset-card">
           <span className="mindset-title">FULL-STACK</span>

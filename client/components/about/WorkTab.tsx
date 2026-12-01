@@ -5,15 +5,15 @@ import React from "react";
 const WORK_EXPERIENCES = [
   {
     role: "IT Development Intern",
-    company: "PT LEN Industri (Persero) | Bandung, Indonesia",
+    company: "PT Len Industri (Persero) | Bandung, Indonesia",
     period: "FEB 2026 - AUG 2026",
-    desc: "Architected multi-agent SDLC automation (LangChain, LangGraph) and procurement BPM proofs-of-concept (Camunda, Formsflow.ai, React); benchmarked Jules and Antigravity + SPARC agents."
+    desc: "Six months across Camunda BPMN, Formsflow.ai, Antigravity/Jules and a LangGraph SDLC prototype; delivered one Camunda proof, one documented low-code failure and a six-role agent prototype that informed Stark."
   },
   {
     role: "Freelance Agentic Software Engineer",
-    company: "Centrum Badminton | Bandung, Indonesia",
+    company: "Centrum Badminton (via DFD Agency) | Cirebon, Indonesia",
     period: "AUG 2026 - PRESENT",
-    desc: "Building multi-tenant Golang + Supabase/PostgreSQL backend with multi-persona AI agents (customer, staff, owner) and automated Excel financial reports."
+    desc: "First DFD client: Next.js PWA + Go/AgentsProxy project tenant (PostgreSQL, Redis, Google ADK) for bookings, payments, kantin, reports and a role-aware assistant."
   }
 ];
 

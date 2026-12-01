@@ -4,7 +4,7 @@ import React from "react";
 
 const SKILLS_ITEMS = [
   { name: "DEEP LEARNING & COMPUTER VISION", percentage: 92 },
-  { name: "LLM ORCHESTRATION & RAG", percentage: 88 },
+  { name: "MULTI-AGENT SYSTEMS & RAG", percentage: 88 },
   { name: "FULL-STACK PRODUCT DEVELOPMENT", percentage: 85 },
   { name: "API DESIGN & DATABASE ARCHITECTURE", percentage: 90 }
 ];

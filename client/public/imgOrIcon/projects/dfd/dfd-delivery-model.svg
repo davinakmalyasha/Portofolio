@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">DFD Agency freelance delivery model</title>
+  <desc id="desc">Six stages of the DFD freelance operating system: acquire through a bilingual site, order through a signed-in brief, deliver through projects and milestones, approve through the client portal, operate through the admin, and automate through Stark's non-money agent bridge. Humans own positioning, scoping, design, money and final approval. The shared Go/Postgres runtime hosts the single-agency plane and the Centrum project tenant.</desc>
+  <rect width="1600" height="900" fill="#f4f2ed" />
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0e0e0e" />
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="852" fill="none" stroke="#0e0e0e" stroke-opacity="0.16" />
+
+  <text x="40" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">DELIVERY MODEL / FREELANCE OPERATING SYSTEM</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="-1.4" fill="#0e0e0e">Sell, deliver, approve and operate on one runtime.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="0.4" fill="#5f5d58">The repeatable pipeline removes overhead; the human keeps positioning, design, money and final approval.</text>
+
+  <!-- stage cards -->
+  <rect x="40" y="210" width="230" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="56" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">01 / ACQUIRE</text>
+  <text x="56" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Public site</text>
+  <text x="56" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">bilingual /en + /id</text>
+  <text x="56" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">services + packages</text>
+  <text x="56" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">WhatsApp consultation</text>
+  <text x="56" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">LIVE SURFACE</text>
+
+  <rect x="290" y="210" width="230" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="306" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">02 / ORDER</text>
+  <text x="306" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Signed-in brief</text>
+  <text x="306" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">package + brief</text>
+  <text x="306" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">currency + summary</text>
+  <text x="306" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">manual invoice state</text>
+  <text x="306" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">OWNERSHIP CHECKED</text>
+
+  <rect x="540" y="210" width="230" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="556" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">03 / DELIVER</text>
+  <text x="556" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Project trail</text>
+  <text x="556" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">order → project</text>
+  <text x="556" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">milestones + notes</text>
+  <text x="556" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">activities + files</text>
+  <text x="556" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">ONE RECORD</text>
+
+  <rect x="790" y="210" width="230" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="806" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">04 / APPROVE</text>
+  <text x="806" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Client portal</text>
+  <text x="806" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">milestone approvals</text>
+  <text x="806" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">documents + requests</text>
+  <text x="806" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">client-only reads</text>
+  <text x="806" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">CLIENT-SCOPED</text>
+
+  <rect x="1040" y="210" width="230" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="1056" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">05 / OPERATE</text>
+  <text x="1056" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Admin / CMS</text>
+  <text x="1056" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">leads + clients</text>
+  <text x="1056" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">projects + articles</text>
+  <text x="1056" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">hosting + API keys</text>
+  <text x="1056" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">SUPERADMIN / EDITOR</text>
+
+  <rect x="1290" y="210" width="230" height="170" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="1306" y="238" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">06 / AUTOMATE</text>
+  <text x="1306" y="266" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#0e0e0e">Stark bridge</text>
+  <text x="1306" y="292" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">20 REST actions</text>
+  <text x="1306" y="312" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">22 MCP tools</text>
+  <text x="1306" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">non-money / scoped</text>
+  <text x="1306" y="360" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">OWNER APPROVAL</text>
+
+  <!-- arrows -->
+  <g stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)">
+    <line x1="270" y1="295" x2="284" y2="295" />
+    <line x1="520" y1="295" x2="534" y2="295" />
+    <line x1="770" y1="295" x2="784" y2="295" />
+    <line x1="1020" y1="295" x2="1034" y2="295" />
+    <line x1="1270" y1="295" x2="1284" y2="295" />
+  </g>
+
+  <!-- runtime bar -->
+  <rect x="40" y="420" width="1480" height="70" fill="#0e0e0e" />
+  <text x="60" y="447" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#f4f2ed">ONE GO / POSTGRES RUNTIME</text>
+  <text x="60" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#c9c5bc">agency plane: /api/v1/* · single-tenant public tables</text>
+  <text x="700" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#c9c5bc">project tenant: /v1/p/centrum · project_centrum · FORCE RLS</text>
+  <text x="1280" y="470" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#c9c5bc">shared Redis + deploy</text>
+
+  <!-- human / agent boundary -->
+  <rect x="40" y="530" width="720" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="58" y="560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5f5d58">HUMAN OWNS</text>
+  <text x="58" y="590" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">Positioning, scope, design, money, approval.</text>
+  <text x="58" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">The client relationship and the actual build do not disappear behind a pipeline.</text>
+  <text x="58" y="644" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Manual invoice/payment remains explicit; no fake checkout or revenue claim.</text>
+  <text x="58" y="664" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">The agency stays small on purpose.</text>
+
+  <rect x="800" y="530" width="720" height="150" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="818" y="560" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5f5d58">STARK OWNS</text>
+  <text x="818" y="590" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#0e0e0e">Leads, orders, milestones, notes, projects, articles, comms.</text>
+  <text x="818" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">20 REST actions through dfd_bridge; the same surface is 22 MCP tools.</text>
+  <text x="818" y="644" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Scoped bearer keys; no money tools; client creation requires owner approval.</text>
+  <text x="818" y="664" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">The boring reads and writes move; the judgment does not.</text>
+
+  <!-- live truth -->
+  <rect x="40" y="720" width="1480" height="110" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="750" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5f5d58">LIVE TRUTH / 30 NOV 2026</text>
+  <text x="58" y="780" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0e0e0e">Frontend e963761 · API 7114283 · 0 projects / 0 packages / 0 articles.</text>
+  <text x="58" y="806" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Centrum is client zero; its DFD project card is the next publish. Packages and articles are still empty; #178 restore-grants is on origin/main but not live.</text>
+  <text x="1500" y="806" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#5f5d58">DFD / 09</text>
+</svg>

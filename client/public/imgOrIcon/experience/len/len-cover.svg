@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="700" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">PT Len Industri internship — six months, four attempts, one prototype</title>
+  <desc id="desc">A paper-grid cover for the PT Len Industri experience: six months across Camunda BPMN, Formsflow.ai, Antigravity and Jules, and a LangGraph SDLC prototype. The right column lists the four phases and their outcomes.</desc>
+  <rect width="1600" height="700" fill="#f4f2ed" />
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0e0e0e" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1600" height="700" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="652" fill="none" stroke="#0e0e0e" stroke-opacity="0.16" />
+
+  <path d="M24 96h190" stroke="#0e0e0e" stroke-opacity="0.5" stroke-width="2" />
+  <text x="32" y="80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="4" fill="#0e0e0e">EXPERIENCE / 01</text>
+  <text x="1568" y="80" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="2" fill="#5f5d58">BANDUNG / FEB — AUG 2026</text>
+
+  <text x="80" y="194" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="900" letter-spacing="-5" fill="#0e0e0e">SIX MONTHS.</text>
+  <text x="80" y="282" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="900" letter-spacing="-5" fill="#0e0e0e">FOUR ATTEMPTS.</text>
+  <text x="80" y="370" font-family="Arial, Helvetica, sans-serif" font-size="86" font-weight="900" letter-spacing="-5" fill="#0e0e0e">ONE PROTOTYPE.</text>
+
+  <line x1="80" y1="414" x2="880" y2="414" stroke="#0e0e0e" stroke-opacity="0.22" />
+  <text x="80" y="448" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="1.6" fill="#5f5d58">BPMN → LOW-CODE → AGENTIC CODING → SDLC AGENTS</text>
+
+  <text x="80" y="574" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#5f5d58">PT LEN INDUSTRI (PERSERO)</text>
+  <text x="80" y="600" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.4" fill="#5f5d58">IT DEVELOPMENT INTERN / AUTOMATION &amp; AGENTIC SYSTEMS</text>
+
+  <text x="1000" y="150" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="2.4" fill="#5f5d58">FOUR PHASES / FOUR DIFFERENT ANSWERS</text>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <line x1="1000" y1="182" x2="1544" y2="182" stroke="#0e0e0e" stroke-opacity="0.35" />
+    <text x="1000" y="220" font-size="12" letter-spacing="1.6" fill="#5f5d58">01 / FEB</text>
+    <text x="1150" y="220" font-size="17" font-weight="700" fill="#0e0e0e">CAMUNDA 7 + BPMN</text>
+    <text x="1544" y="220" text-anchor="end" font-size="11" letter-spacing="1.2" fill="#5f5d58">PROOF</text>
+    <text x="1150" y="244" font-size="11" fill="#5f5d58">React front end · procurement flow</text>
+
+    <line x1="1000" y1="272" x2="1544" y2="272" stroke="#0e0e0e" stroke-opacity="0.16" />
+    <text x="1000" y="310" font-size="12" letter-spacing="1.6" fill="#5f5d58">02 / MAR</text>
+    <text x="1150" y="310" font-size="17" font-weight="700" fill="#0e0e0e">FORMSFLOW.AI</text>
+    <text x="1544" y="310" text-anchor="end" font-size="11" letter-spacing="1.2" fill="#5f5d58">BLOCKED</text>
+    <text x="1150" y="334" font-size="11" fill="#5f5d58">Form.io · Camunda · Keycloak on a local VM</text>
+
+    <line x1="1000" y1="362" x2="1544" y2="362" stroke="#0e0e0e" stroke-opacity="0.16" />
+    <text x="1000" y="400" font-size="12" letter-spacing="1.6" fill="#5f5d58">03–04 / APR–MAY</text>
+    <text x="1150" y="400" font-size="17" font-weight="700" fill="#0e0e0e">ANTIGRAVITY + JULES</text>
+    <text x="1544" y="400" text-anchor="end" font-size="11" letter-spacing="1.2" fill="#5f5d58">2H BUILD</text>
+    <text x="1150" y="424" font-size="11" fill="#5f5d58">SPARC · recorded walkthrough · Jules negative</text>
+
+    <line x1="1000" y1="452" x2="1544" y2="452" stroke="#0e0e0e" stroke-opacity="0.16" />
+    <text x="1000" y="490" font-size="12" letter-spacing="1.6" fill="#5f5d58">05–06 / JUN–JUL</text>
+    <text x="1150" y="490" font-size="17" font-weight="700" fill="#0e0e0e">LANGGRAPH + DEEPSEEK</text>
+    <text x="1544" y="490" text-anchor="end" font-size="11" letter-spacing="1.2" fill="#5f5d58">PROTOTYPE</text>
+    <text x="1150" y="514" font-size="11" fill="#5f5d58">Six SDLC roles · tools · JSON memory · web + Telegram</text>
+    <line x1="1000" y1="542" x2="1544" y2="542" stroke="#0e0e0e" stroke-opacity="0.35" />
+  </g>
+
+  <rect x="1000" y="574" width="544" height="52" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.4" />
+  <text x="1016" y="596" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#0e0e0e">THE PROTOTYPE BECAME STARK'S STARTING POINT</text>
+  <text x="1016" y="614" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">Not production software. A working architecture with visible limits.</text>
+</svg>

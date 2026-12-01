@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import ProgressiveImage from "../ProgressiveImage";
 import useGitHubData from "../../hooks/useGitHubData";
 
 export default function GitHub2D(): React.JSX.Element {
@@ -28,8 +29,16 @@ export default function GitHub2D(): React.JSX.Element {
         <div className="p2d-github-profile">
           <div className="p2d-github-user">
             <div className="p2d-github-avatar-wrap">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={data.profile.avatarUrl} alt={`${data.profile.name}'s Avatar`} className="p2d-github-avatar" loading="lazy" />
+              <ProgressiveImage
+                src={data.profile.avatarUrl}
+                alt={`${data.profile.name}'s Avatar`}
+                className="p2d-github-avatar"
+                width={120}
+                height={120}
+                sizes="60px"
+                quality={80}
+                loading="lazy"
+              />
             </div>
             <div>
               <h3 className="p2d-github-name">{data.profile.name}</h3>

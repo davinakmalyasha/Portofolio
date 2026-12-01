@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Syne, Outfit, Instrument_Serif, Space_Mono } from "next/font/google";
+import { Syne, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_NAME, SITE_URL } from "../constants/site";
 import "./globals.css";
 
@@ -10,23 +10,11 @@ const syne = Syne({
   display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  variable: "--font-space-mono",
+// Detail surfaces (case-study modals, detail cards, credentials) and all
+// body/label text use one readable sans family. Syne remains for display
+// headings only, preserving the 3D concept's identity.
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   display: "swap",
 });
@@ -58,7 +46,7 @@ interface RootLayoutProps {
 
 export default function RootLayout({ children }: RootLayoutProps): React.JSX.Element {
   return (
-    <html lang="en" className={`${syne.variable} ${outfit.variable} ${instrumentSerif.variable} ${spaceMono.variable}`}>
+    <html lang="en" className={`${syne.variable} ${plusJakarta.variable}`}>
       <body className="antialiased">
         {children}
       </body>

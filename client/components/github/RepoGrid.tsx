@@ -20,7 +20,7 @@ export default function RepoGrid({ repos }: RepoGridProps): React.JSX.Element {
   return (
     <div className="github-repos-section">
       <div className="github-section-heading">
-        <span className="github-section-subtitle">LATEST OPEN SOURCE WORK</span>
+        <span className="github-section-subtitle">SELECTED OPEN SOURCE WORK</span>
         <span className="detail-caption">UPDATED {formatUpdated(repos[0]?.updatedAt)}</span>
       </div>
       <div className="github-repos-grid">
@@ -32,12 +32,13 @@ export default function RepoGrid({ repos }: RepoGridProps): React.JSX.Element {
             rel="noopener noreferrer"
             className="github-repo-card cursor-target"
             data-cursor="VISIT"
+            aria-label={`${repo.name} on GitHub — ${repo.language ?? "no primary language"}, ${repo.stargazersCount} stars`}
           >
             {/* HUD corner highlights */}
-            <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} />
-            <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} />
-            <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} />
-            <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} />
+            <div className="tech-corner tech-top-left" style={{ top: "6px", left: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-top-right" style={{ top: "6px", right: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-bottom-left" style={{ bottom: "6px", left: "6px" }} aria-hidden="true" />
+            <div className="tech-corner tech-bottom-right" style={{ bottom: "6px", right: "6px" }} aria-hidden="true" />
 
             <div className="github-repo-header">
               <h4 className="github-repo-title">{repo.name}</h4>
@@ -50,7 +51,11 @@ export default function RepoGrid({ repos }: RepoGridProps): React.JSX.Element {
               </span>
             </div>
 
-            <p className="github-repo-desc">{repo.description || "No description provided."}</p>
+            {repo.description ? (
+              <p className="github-repo-desc">{repo.description}</p>
+            ) : (
+              <p className="github-repo-desc">Updated {formatUpdated(repo.updatedAt)} — see the README on GitHub.</p>
+            )}
 
             <div className="github-repo-footer">
               <span className="github-repo-lang">
@@ -58,7 +63,8 @@ export default function RepoGrid({ repos }: RepoGridProps): React.JSX.Element {
                   <>
                     <span
                       className="github-lang-dot"
-                      style={{ backgroundColor: "var(--foreground)", opacity: 0.55 }}
+                      style={{ backgroundColor: repo.languageColor ?? "var(--foreground)" }}
+                      aria-hidden="true"
                     />
                     <span>{repo.language}</span>
                   </>

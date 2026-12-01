@@ -6,12 +6,12 @@ import { motion } from "framer-motion";
 const SPEC = [
   { k: "NAME", v: "Davin Akmal Yasha" },
   { k: "ROLE", v: "Software Engineer" },
-  { k: "FOCUS", v: "AI Orchestration" },
+  { k: "FOCUS", v: "Multi-Agent Systems" },
   { k: "BASE", v: "Jakarta, ID" },
   { k: "STATUS", v: "Open to work" },
 ];
 
-const TICKER = "SOFTWARE ENGINEERING ✦ AI ORCHESTRATION ✦ FULL-STACK DEVELOPMENT ✦ ";
+const TICKER = "SOFTWARE ENGINEERING ✦ MULTI-AGENT SYSTEMS ✦ FULL-STACK DEVELOPMENT ✦ ";
 
 export default function Hero2D(): React.JSX.Element {
   return (
@@ -50,8 +50,8 @@ export default function Hero2D(): React.JSX.Element {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.65 }}
           >
-            Building products and systems through AI orchestration —
-            full-stack, scalable, monochrome.
+            Building autonomous agents and multi-agent systems —
+            full-stack, production-grade, monochrome.
           </motion.p>
         </div>
 

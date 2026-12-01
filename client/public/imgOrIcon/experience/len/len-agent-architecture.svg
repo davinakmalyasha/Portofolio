@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Six-role SDLC agent prototype architecture</title>
+  <desc id="desc">A web UI or Telegram bot starts a run in a Python service. LangGraph executes a fixed sequence of six role agents: business analyst, system analyst, developer, developer testing, DevOps and analyst. The agents use a small tool layer, JSON project memory and the DeepSeek API. The prototype is sequential, has no verifier or sandbox and was not deployed to production.</desc>
+  <rect width="1600" height="900" fill="#f4f2ed" />
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#0e0e0e" stroke-opacity="0.045" stroke-width="1" />
+    </pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10Z" fill="#0e0e0e" />
+    </marker>
+  </defs>
+  <rect width="1600" height="900" fill="url(#grid)" />
+  <rect x="24" y="24" width="1552" height="852" fill="none" stroke="#0e0e0e" stroke-opacity="0.16" />
+
+  <text x="40" y="52" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" letter-spacing="3.5" fill="#0e0e0e">ARCHITECTURE / FINAL PROTOTYPE</text>
+  <text x="1560" y="52" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">RECONSTRUCTED FROM HANDOVER</text>
+  <text x="40" y="118" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="-1.4" fill="#0e0e0e">Six roles, one fixed graph, a human at the start.</text>
+  <text x="42" y="152" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" letter-spacing="0.4" fill="#5f5d58">Python + LangGraph + Deep Agents + DeepSeek. Built to demonstrate an SDLC workflow, not to run production.</text>
+
+  <!-- entry surfaces -->
+  <rect x="40" y="204" width="230" height="86" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="56" y="232" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">WEB UI</text>
+  <text x="56" y="254" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">start a run · read the artefact</text>
+  <text x="56" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no background trigger</text>
+
+  <rect x="40" y="304" width="230" height="86" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.6" />
+  <text x="56" y="332" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">TELEGRAM BOT</text>
+  <text x="56" y="354" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">second entry surface</text>
+  <text x="56" y="372" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">same Python run path</text>
+
+  <text x="40" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.4" fill="#5f5d58">HUMAN-STARTED / NOT AUTONOMOUS</text>
+
+  <path d="M270 247H300V310H320" fill="none" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+  <path d="M270 347H300V330H320" fill="none" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- python service -->
+  <rect x="330" y="230" width="250" height="170" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="348" y="260" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0e0e0e">PYTHON SERVICE</text>
+  <text x="348" y="280" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.1" fill="#5f5d58">RUN LIFECYCLE + STATE</text>
+  <line x1="348" y1="294" x2="562" y2="294" stroke="#0e0e0e" stroke-opacity="0.18" />
+  <text x="348" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">request validation</text>
+  <text x="348" y="338" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">interface adapters</text>
+  <text x="348" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">graph invocation</text>
+  <text x="348" y="378" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">JSON state writes</text>
+
+  <line x1="580" y1="315" x2="620" y2="315" stroke="#0e0e0e" stroke-width="1.5" marker-end="url(#arrow)" />
+
+  <!-- graph -->
+  <rect x="630" y="200" width="920" height="300" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.7" />
+  <text x="650" y="230" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="800" fill="#0e0e0e">LANGGRAPH / FIXED SEQUENCE</text>
+  <text x="650" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" letter-spacing="1.1" fill="#5f5d58">ONE NODE PER ROLE / DETERMINISTIC EDGES</text>
+
+  <!-- row 1 -->
+  <rect x="650" y="270" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="666" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">01 / BUSINESS ANALYST</text>
+  <text x="666" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">brief → requirements</text>
+
+  <rect x="920" y="270" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="936" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">02 / SYSTEM ANALYST</text>
+  <text x="936" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">requirements → spec</text>
+
+  <rect x="1190" y="270" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="1206" y="296" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">03 / DEVELOPER</text>
+  <text x="1206" y="316" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">spec → implementation</text>
+
+  <line x1="860" y1="306" x2="912" y2="306" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+  <line x1="1130" y1="306" x2="1182" y2="306" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <!-- row 2 -->
+  <rect x="650" y="390" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="666" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">04 / DEVELOPER TESTING</text>
+  <text x="666" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">implementation → checks</text>
+
+  <rect x="920" y="390" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="936" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">05 / DEVOPS</text>
+  <text x="936" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">checks → pipeline notes</text>
+
+  <rect x="1190" y="390" width="210" height="72" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="1206" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#0e0e0e">06 / ANALYST</text>
+  <text x="1206" y="436" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">pipeline → final report</text>
+
+  <path d="M1295 342V366H755V382" fill="none" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+  <text x="1000" y="360" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#5f5d58">fixed handoff</text>
+  <line x1="860" y1="426" x2="912" y2="426" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+  <line x1="1130" y1="426" x2="1182" y2="426" stroke="#0e0e0e" stroke-width="1.4" marker-end="url(#arrow)" />
+
+  <text x="650" y="486" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#5f5d58">NO DYNAMIC ROUTING / NO REPLANNING / NO INDEPENDENT VERIFIER</text>
+
+  <!-- bus -->
+  <path d="M1090 500V532H220M610 532V560M1000 532V560M1090 532V560" fill="none" stroke="#0e0e0e" stroke-width="1.1" stroke-dasharray="5 4" />
+  <path d="M220 532V560" fill="none" stroke="#0e0e0e" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+  <path d="M610 532V560" fill="none" stroke="#0e0e0e" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+  <path d="M1000 532V560" fill="none" stroke="#0e0e0e" stroke-width="1.1" stroke-dasharray="5 4" marker-end="url(#arrow)" />
+
+  <!-- foundations -->
+  <rect x="40" y="566" width="360" height="140" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="58" y="594" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">TOOL LAYER</text>
+  <text x="58" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">functions wired into the run</text>
+  <text x="58" y="638" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">small, explicit surface</text>
+  <text x="58" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">sandbox / policy out of scope</text>
+  <text x="58" y="686" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">CALLED BY THE ROLE NODES</text>
+
+  <rect x="430" y="566" width="360" height="140" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="448" y="594" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">JSON MEMORY</text>
+  <text x="448" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">project state + prior artefacts</text>
+  <text x="448" y="638" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">inspectable between runs</text>
+  <text x="448" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no transactions / concurrency / replay</text>
+  <text x="448" y="686" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">PROTOTYPE STORE</text>
+
+  <rect x="820" y="566" width="360" height="140" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="838" y="594" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">DEEPSEEK API</text>
+  <text x="838" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">generation backend</text>
+  <text x="838" y="638" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">network dependency</text>
+  <text x="838" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">single provider</text>
+  <text x="838" y="686" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">MODEL-AS-A-SERVICE</text>
+
+  <rect x="1210" y="566" width="340" height="140" fill="#f4f2ed" stroke="#0e0e0e" stroke-opacity="0.55" />
+  <text x="1228" y="594" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0e0e0e">BOUNDARIES</text>
+  <text x="1228" y="618" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">sequential by design</text>
+  <text x="1228" y="638" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">auth / queue / monitoring out of scope</text>
+  <text x="1228" y="658" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#5f5d58">no production deployment</text>
+  <text x="1228" y="686" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" font-weight="700" fill="#0e0e0e">PROTOTYPE ONLY</text>
+
+  <!-- carried forward -->
+  <rect x="40" y="738" width="1510" height="106" fill="#ffffff" stroke="#0e0e0e" stroke-opacity="0.5" />
+  <text x="58" y="768" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="2" fill="#5f5d58">WHAT CARRIED FORWARD</text>
+  <text x="58" y="798" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#0e0e0e">Stark keeps the role graph and replaces the weak layers.</text>
+  <text x="58" y="822" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5f5d58">Supervisor + policy + sandbox + durable sessions + replay. The prototype showed the shape; production needs the boundaries.</text>
+  <text x="1532" y="822" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" letter-spacing="1.2" fill="#5f5d58">EXPERIENCE 01 / 2026</text>
+</svg>
